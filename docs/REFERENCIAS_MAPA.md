@@ -57,3 +57,13 @@ So maps are not left empty: what to label and where to get it. Coordinates marke
 **Layers:** boundaries ADM0–ADM2 (geoBoundaries, CC BY 4.0) · active faults (GEM, CC BY-SA 4.0) · roads, ports, airports, coast (OSM, ODbL) · epicentres (USGS) — all via `mapas_base.py`. Pending: grey relief (SRTM/Copernicus DEM, check licence), land cover (ESA WorldCover, CC BY 4.0, Fig. 6), GNSS (CCS1 and neighbours, NGL/IGVSB).
 
 Additional context: the Scripps/UCSD work (`topex.ucsd.edu/VNZ_7.5`) is a **style and comparison reference**, not the basis of our analysis. The BBC Mundo article (`cpv38w3zg2ko`) **could not be read** from the assistant's environment; if used, extract date, figures and zones manually and treat it as journalistic context, not validation.
+
+## Cita UCSD/Scripps (verificada el 30-nov-2026) / UCSD citation (checked 2026-11-30)
+
+**Data and Resources (SRL: las URL van aquí, no en la lista de referencias / URLs go here, not in References):**
+> Line-of-sight displacements from NISAR (T162A, T061A, T054D, T126D; ionosphere corrected with frequencies A and B) and ALOS-2 ScanSAR (T040A, T134D, T135D; **no ionospheric correction**) processed with GMTSAR by R. Garcia Gonzalez, M. Zebker, M. Brandin, B. Wu, Y. Magen, E. Tymofyeyeva, and D. Sandwell (Institute of Geophysics and Planetary Physics, UC San Diego; NASA JPL), "M7.5 Venezuela Earthquake: Line of sight displacement revealed by NISAR, ALOS-2 and Sentinel-1 Interferometry", https://topex.ucsd.edu/VNZ_7.5/index.html (last updated 14 August 2026; last accessed DD Month 2026).
+
+- ⚠️ La página escribe «Yohai, Magen»: confirmar el orden nombre/apellido (probable Yohai Magen) antes de enviar.
+- Sin licencia ni DOI declarados → citar y **no redistribuir** los archivos; solo figuras derivadas con atribución.
+- Coincidencias útiles para la Discusión: UCSD dice que la banda C «no mantiene coherencia suficiente para resolver Este y Vertical» (igual que nuestro resultado); descompone con N = 0 (igual que `descomposicion_C_L.py`); filtro espacial 160 m (NISAR) y 400 m (ALOS-2) → por eso sus mapas se ven más continuos que nuestro producto de 80 m con máscara de coherencia ≥ 0,3.
+- UCSD también procesó Sentinel-1 (T106A, T033A, T025D), pero solo publica figuras, sin archivos.

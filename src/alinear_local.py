@@ -66,18 +66,29 @@ def descargar(car):
         dst = car / f"{nombre}.tif"
         if dst.exists():
             print(f"  ✓ {nombre} ya existe / exists"); continue
-        print(f"  ↓ {lab} … (puede tardar unos minutos / may take a few minutes)", flush=True)
+        print(f"  ↓ {lab}", flush=True)
+        import time
+        from rasterio.windows import Window
+        parte = car / f"{nombre}.parte.tif"                 # se renombra al terminar: un corte no deja un archivo «completo» falso
+        t0 = time.time()
         with rasterio.Env(GDAL_DISABLE_READDIR_ON_OPEN="EMPTY_DIR", CPL_VSIL_CURL_ALLOWED_EXTENSIONS=".tif,.tiff",
                           GDAL_HTTP_MULTIRANGE="YES", GDAL_HTTP_MERGE_CONSECUTIVE_RANGES="YES", GDAL_CACHEMAX=512):
             with rasterio.open(url) as s, WarpedVRT(s, crs="EPSG:32619", transform=tr, width=w, height=h,
                                                     resampling=Resampling.bilinear) as v:
-                bandas = [1, 2, 3] if tipo == "rgb" else [1]
-                a = v.read([b for b in bandas if b <= v.count])
-        perfil = dict(driver="GTiff", width=w, height=h, count=a.shape[0], dtype=a.dtype, crs="EPSG:32619", transform=tr,
-                      compress="deflate", tiled=True)
-        with rasterio.open(dst, "w", **perfil) as d:
-            d.write(a)
-        print(f"    guardado / saved {dst.name} ({dst.stat().st_size / 1e6:.0f} MB)")
+                bandas = [b for b in ([1, 2, 3] if tipo == "rgb" else [1]) if b <= v.count]
+                perfil = dict(driver="GTiff", width=w, height=h, count=len(bandas), dtype=v.dtypes[0], crs="EPSG:32619",
+                              transform=tr, compress="deflate", tiled=True)
+                with rasterio.open(parte, "w", **perfil) as d:
+                    franja = 256
+                    for r0 in range(0, h, franja):                 # por franjas, con porcentaje / in strips, with progress
+                        win = Window(0, r0, w, min(franja, h - r0))
+                        d.write(v.read(bandas, window=win), window=win)
+                        p = min(100, 100 * (r0 + franja) / h); seg = time.time() - t0
+                        falta = seg / max(p, 1e-6) * (100 - p)
+                        print(f"\r    {p:5.1f} %  · {seg / 60:4.1f} min · faltan ~{falta / 60:4.1f} min   ", end="", flush=True)
+        print()
+        os.replace(parte, dst)
+        print(f"    ✓ guardado / saved {dst.name} ({dst.stat().st_size / 1e6:.0f} MB) en {(time.time() - t0) / 60:.1f} min")
     print("Listo / done. Siguiente: python alinear_local.py elegir   (o alinear S1)")
 
 

@@ -76,6 +76,18 @@ def a_celdas(ruta_tgz):
                 S[key] += np.bincount(idx, weights=a[ok, col], minlength=NY * NX)
     with np.errstate(all="ignore"):
         R = {k: np.where(C > 0, v / C, np.nan).reshape(NY, NX).astype("float32") for k, v in S.items()}
+    # Los puntos de UCSD (~500 m) no caen en todas las celdas de 0,0008°: quedaban filas/columnas vacías (cuadrícula blanca).
+    # Se rellena cada celda vacía con la media de sus vecinas 3×3 si al menos 4 tienen dato (no extrapola fuera de la huella).
+    # UCSD points (~500 m) leave empty rows/columns on the 0.0008° grid (white grid lines): fill each empty cell with the
+    # mean of its 3×3 neighbours when at least 4 are valid (no extrapolation beyond the footprint).
+    from scipy.ndimage import uniform_filter
+    for k in R:
+        a = R[k]; v = np.isfinite(a)
+        s = uniform_filter(np.where(v, a, 0).astype("float64"), 3, mode="constant") * 9
+        c = uniform_filter(v.astype("float64"), 3, mode="constant") * 9
+        hueco = ~v & (c >= 3.5)          # ≥ 4 vecinas: hueco interior, no borde de la huella / interior gap, not footprint edge
+        with np.errstate(all="ignore"):
+            a[hueco] = (s[hueco] / c[hueco]).astype("float32")
     return R, n
 
 

@@ -42,9 +42,11 @@ try:
         # LOS, L − C, residuos (centro en 0). UCSD/Scripps usa marrón–blanco–azul (≈ vik) y arcoíris para la fase: aquí se usa
         # OTRA familia perceptual (Crameri «bam», magenta-marrón → verde), recortada 10–90 %; cambiar con PALETA_DIV=nombre.
         # UCSD uses brown–white–blue (≈ vik) and a rainbow for phase: we deliberately use another perceptual family (bam).
-        "divergente": recortar(getattr(_cm, os.environ.get("PALETA_DIV", "bam")), 0.10, 0.90),
+        # 30-nov: se adopta lo que pide docs/ESTILO_FIGURAS.md: «vik» recortada 15–85 % (azul = −, rojo = +; apta para
+        # daltónicos) y «romaO» para la fase. Pie: "colour map truncated 15–85 %". Adopt vik 15–85 % and romaO (CVD-safe).
+        "divergente": recortar(getattr(_cm, os.environ.get("PALETA_DIV", "vik")), 0.15, 0.85),
         "secuencial": _cm.batlow,    # coherencia, retrodispersión, elevación
-        "ciclico": getattr(_cm, os.environ.get("PALETA_CICLICA", "bamO")),   # fase envuelta (familia de «bam»)
+        "ciclico": getattr(_cm, os.environ.get("PALETA_CICLICA", "romaO")),   # fase envuelta / wrapped phase
         "relieve": _cm.grayC,        # sombreado / mapa base tenue
     }
 except Exception:                    # respaldo si falta cmcrameri / fallback

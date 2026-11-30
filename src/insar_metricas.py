@@ -57,7 +57,7 @@ TXT.update({
 
 # ---------------------------------------------------------------- inventario de productos
 filas = []
-for banda, origen, carpeta in (("C", "Sentinel-1", "sentinel1"), ("L", "NISAR", "nisar"), ("L", "MOSAICO", "mosaicos"), ("L", "UCSD", "ucsd")):
+for banda, origen, carpeta in (("C", "Sentinel-1", "sentinel1"), ("L", "NISAR", "nisar"), ("?", "MOSAICO", "mosaicos"), ("L", "UCSD", "ucsd")):
     for f in sorted(glob.glob(f"{RAIZ}/02_procesados/{carpeta}/*_los_m.tif")):
         pref = f[:-len("_los_m.tif")]; nombre = os.path.basename(pref)
         d = re.findall(r"(20\d{6})", nombre)
@@ -74,6 +74,7 @@ for banda, origen, carpeta in (("C", "Sentinel-1", "sentinel1"), ("L", "NISAR", 
             sensor = ("ALOS-2 (UCSD) mosaico" if nombre.startswith("ALOS2UCSD") else "NISAR (UCSD) mosaico" if nombre.startswith("NISARUCSD")
                       else "Sentinel-1 mosaico" if nombre.startswith("S1") else "NISAR mosaico")
             track = "ASC" if "_ASC_" in nombre else "DESC"
+        banda_f = ("C" if nombre.startswith("S1") else "L") if origen == "MOSAICO" else banda   # S-1 mosaico = banda C (antes salía «L»)
         los_f = f
         if origen in ("NISAR",) and USAR_IONO and os.path.exists(pref + "_los_iono_m.tif"):
             los_f = pref + "_los_iono_m.tif"
@@ -86,7 +87,7 @@ for banda, origen, carpeta in (("C", "Sentinel-1", "sentinel1"), ("L", "NISAR", 
         else:
             iono = "corregida (división espectral, GUNW)" if los_f != f else "NO corregida (sin capa ionosférica)"
         rel = "PRE" if sec < SISMO else ("POST" if ref >= SISMO else "CO")
-        filas.append(dict(frame=frame, los=los_f, iono=iono, fuente=fuente, sensor=sensor, banda=banda, track=track, nombre=nombre, pref=pref, ref=ref, sec=sec,
+        filas.append(dict(frame=frame, los=los_f, iono=iono, fuente=fuente, sensor=sensor, banda=banda_f, track=track, nombre=nombre, pref=pref, ref=ref, sec=sec,
                           linea_base_d=(sec - ref).days, relacion=rel))
 prod = pd.DataFrame(filas)
 if prod.empty:
@@ -267,8 +268,13 @@ def _fig_perfil(idioma):
     win = (TRANSECTO_LON - 0.012, TRANSECTO_LON + 0.012, 10.40, 10.74)
     lat = np.linspace(win[3], win[2], int(round((win[3] - win[2]) / DEG)))
     pal = list(OKABE_ITO.values()) if isinstance(OKABE_ITO, dict) else list(OKABE_ITO)
-    for ax, grupo, rot in ((axs[0], "propio", "a"), (axs[1], "ucsd", "b")):
-        sub = prod[prod.fuente == grupo].reset_index(drop=True)
+    # Una línea por sensor y geometría (mosaicos), sin duplicar producto + mosaico ni pares PRE:
+    # (a) propios: Sentinel-1 y NISAR · (b) UCSD: ALOS-2 y NISAR. One line per sensor/geometry (mosaics only).
+    es_mos = prod.nombre.str.contains("_MOSAICO_") & (prod.relacion != "PRE")
+    grupos = ((axs[0], prod[es_mos & (prod.nombre.str.startswith("S1_") | prod.nombre.str.startswith("NISAR_"))], "a"),
+              (axs[1], prod[es_mos & prod.nombre.str.contains("UCSD")], "b"))
+    for ax, sub, rot in grupos:
+        sub = sub.reset_index(drop=True)
         for k, p in sub.iterrows():
             a = _a_ll(p.los, win) * ESC - OFF.get(p.nombre, 0.0)
             c = _a_ll(p.pref + "_coh.tif", win)
@@ -276,6 +282,7 @@ def _fig_perfil(idioma):
                 a = np.where(c >= COH_MIN, a, np.nan)
             with np.errstate(all="ignore"):
                 perf = np.nanmedian(a, axis=1)
+                perf[np.isfinite(a).mean(axis=1) < 0.3] = np.nan     # corta filas casi vacías (borde de costa) / drop near-empty rows (coastline)
             n_ = min(len(perf), len(lat))
             ax.plot(lat[:n_], perf[:n_], color=pal[k % len(pal)], lw=0.9, ls="-" if p.banda == "C" else "--",
                     alpha=0.35 if p.relacion == "PRE" else 1.0, label=_titulo(p, idioma))

@@ -80,6 +80,26 @@ for f in sorted(glob.glob(f"{ENTRADA}/*GUNW*.h5")):
 
         unw = h[p_unw][:].astype("float32")
         unw[(unw == fill) | ~np.isfinite(unw)] = np.nan
+        # Componentes conexos: cada componente se desenvuelve por separado y puede quedar corrido n·2π respecto al principal
+        # (franjas con nivel distinto, p. ej. el borde este de 162A F007). Se conserva solo el componente MAYOR.
+        # Connected components: each one is unwrapped independently and may be offset by n·2π; keep only the LARGEST.
+        # NISAR_CC = "mayor" (defecto / default) · "ninguno" (sin máscara / no mask)
+        if p_cc and str(globals().get("NISAR_CC", "mayor")) == "mayor":
+            cc = h[p_cc][:]
+            cc_fill = h[p_cc].attrs.get("_FillValue", None)
+            ok_cc = (cc > 0) & np.isfinite(unw)
+            if cc_fill is not None:
+                ok_cc &= cc != cc_fill
+            if ok_cc.any():
+                ids, cuenta = np.unique(cc[ok_cc], return_counts=True)
+                mayor = ids[np.argmax(cuenta)]
+                tot = cuenta.sum()
+                print("   componentes conexos / connected components: "
+                      + ", ".join(f"#{int(i)} {100 * c / tot:.1f}%" for i, c in sorted(zip(ids, cuenta), key=lambda t: -t[1])[:6]))
+                quitar = ~((cc == mayor) & ok_cc) & np.isfinite(unw)
+                print(f"   se conserva el #{int(mayor)}; se enmascaran {100 * quitar.sum() / max(np.isfinite(unw).sum(), 1):.1f}% "
+                      f"de los píxeles / kept #{int(mayor)}, masked the rest")
+                unw[quitar] = np.nan
         los = SIGNO * unw * lam / (4 * np.pi)
         guardar(los, x, y, epsg, f"{SALIDA}/{corto}_los_m.tif")
         guardar(h[p_coh][:], x, y, epsg, f"{SALIDA}/{corto}_coh.tif")

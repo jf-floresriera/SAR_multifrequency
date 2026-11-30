@@ -232,7 +232,7 @@ for idioma in ("es", "en"):
         from mascaras import solo_tierra
         mos = solo_tierra(mos, RAIZ, TR); fuente = np.where(np.isfinite(mos), fuente, -1)
         v = mos[np.isfinite(mos)]
-        lim = max(float(np.percentile(np.abs(v), 99)) if v.size else 100.0, 20.0)
+        lim = float(globals().get("LIM_MM") or 400)     # escala COMÚN a todas las filas (antes p99 por fila) / common scale
         ext = [WIN[0], WIN[1], WIN[2], WIN[3]]
         im = axs[i, 0].imshow(mos, extent=ext, cmap=CMAPS["divergente"], vmin=-lim, vmax=lim, interpolation="nearest")
         cb = fig.colorbar(im, ax=axs[i, 0], pad=0.01, fraction=0.03); cb.ax.tick_params(labelsize=6, length=2)
@@ -244,7 +244,7 @@ for idioma in ("es", "en"):
                          vmin=-0.5, vmax=len(nombres) - 0.5, interpolation="nearest")
         axs[i, 1].set_title(f"{fam_} {direc} · {T('mo_b', idioma)}", fontsize=6.5, loc="left", pad=2)
         axs[i, 1].legend(handles=[Patch(facecolor=paleta[k], edgecolor="k", linewidth=0.3, label=f"{_corto(n_)} · {_f(info[k]['ref'], idioma)}→{_f(info[k]['sec'], idioma)} ({info[k]['dias']} d)") for k, n_ in enumerate(nombres)],
-                         loc="lower left", fontsize=5.2, frameon=True, framealpha=1, edgecolor="0.6", handlelength=1.0, borderpad=0.4,
+                         loc="upper right", fontsize=5.2, frameon=True, framealpha=0.9, edgecolor="0.6", handlelength=1.0, borderpad=0.4,   # sobre el mar, no sobre los datos / over the sea
                          title=T("mo_leyenda", idioma), title_fontsize=5.2)
         for ax in axs[i]:
             ax.set_aspect(1 / np.cos(np.radians(10.5))); ax.tick_params(length=2.5, pad=1.5, labelsize=6)

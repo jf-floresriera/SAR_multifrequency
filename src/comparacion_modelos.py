@@ -22,7 +22,7 @@ from rasterio.warp import Resampling, reproject
 
 _sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)) if "__file__" in globals() else globals().get("SRC", "."))
 from comun import T, TXT
-from estilo_figuras import contexto_mapa, CMAPS, aplicar_estilo, etiqueta_panel, exportar, sin_etiquetas
+from estilo_figuras import contexto_mapa, CMAPS, aplicar_estilo, etiqueta_panel, exportar, sin_etiquetas, contornos_signo
 import matplotlib.pyplot as plt
 from matplotlib.colors import TwoSlopeNorm
 
@@ -158,6 +158,21 @@ def _fig(idioma, modo="los"):
                 a, r0, r1, etq = SEL[(fam, d)]
                 if modo == "los":
                     im = ax.imshow(a, extent=ext, cmap=CMAPS["divergente"], norm=TwoSlopeNorm(0, -LIM, LIM), interpolation="nearest", zorder=2)
+                    # Curvas de nivel cada PASO_CONTORNO mm sobre el LOS suavizado (solo para leer; el mapa no se rellena).
+                    # Se leen en gris (continuo +, discontinuo −), como pide SRL. Contours on the smoothed LOS (display only).
+                    try:
+                        from scipy.ndimage import gaussian_filter
+                        v_ = np.isfinite(a)
+                        if v_.sum() > 1000:
+                            s_ = gaussian_filter(np.where(v_, a, 0.0), 4); w_ = gaussian_filter(v_.astype(float), 4)
+                            with np.errstate(all="ignore"):
+                                sm = np.where(w_ > 0.5, s_ / w_, np.nan)
+                            paso = float(globals().get("PASO_CONTORNO") or 100)
+                            niv = [x for x in np.arange(-LIM + paso, LIM, paso) if abs(x) > 1e-6]
+                            contornos_signo(ax, np.linspace(ext[0], ext[1], a.shape[1]), np.linspace(ext[3], ext[2], a.shape[0]), sm,
+                                            niveles=niv, cero=False)
+                    except Exception as e_:
+                        print("   (sin contornos / no contours:", str(e_)[:60], ")")
                 else:                                      # franjas: fase re-envuelta (1 ciclo = λ/2) / fringes
                     fase = np.angle(np.exp(1j * 2 * np.pi * a / (LAMBDA_MM[fam] / 2)))
                     im = ax.imshow(fase, extent=ext, cmap=CMAPS["ciclico"], vmin=-np.pi, vmax=np.pi, interpolation="nearest", zorder=2)

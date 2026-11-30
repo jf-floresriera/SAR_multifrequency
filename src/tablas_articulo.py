@@ -57,11 +57,25 @@ pu = leer(f"{PROC}/metricas_insar/comparacion_propio_vs_ucsd_es.csv")
 aud = leer(f"{RAIZ}/05_documentacion/auditoria_correcciones.csv")
 
 # ---------------------------------------------------------------- Tabla 1 · datos
+# 30-nov: los mosaicos van SOLO en la Tabla S2 (antes se colaban en 1, 2 y S1 con banda/dirección/fuente erróneas) y el
+# track de Sentinel-1 se toma del id de HyP3. Mosaics only in Table S2; S-1 track from the HyP3 job id.
+S1_TRACK = {"9346": "033A", "0B32": "025D", "BC66": "033A", "268C": "025D"}
+def _sin_mosaicos(df, col="producto"):
+    if df is None or col not in df:
+        return df
+    df = df[~df[col].astype(str).str.contains("_MOSAICO_")].copy()
+    if "track" in df:
+        cod = df[col].astype(str).str.extract(r"^S1_\d{8}_\d{8}_(\w{4})")[0]
+        df["track"] = np.where(cod.notna(), cod.map(S1_TRACK), df["track"])
+    return df
+met = _sin_mosaicos(met)
+qc = _sin_mosaicos(qc)
+
 if met is not None:
     t1 = met.copy()
     t1["dirección"] = np.where(t1["track"].astype(str).str.endswith("A"), "ASC",
                                np.where(t1["track"].astype(str).str.endswith("D"), "DESC",
-                                        np.where(t1["mirada_E_media"] < 0, "ASC (S-1)", "DESC (S-1)")))
+                                        np.where(t1["mirada_E_media"] < 0, "ASC", "DESC")))
     t1["λ (cm)"] = t1["banda"].map(LAMBDA_CM)
     t1["días tras el sismo"] = (pd.to_datetime(t1["fecha_sec"]) - SISMO).dt.days.clip(lower=0)
     t1["fuente de datos"] = np.where(t1["fuente"] == "ucsd", "UCSD/Scripps (externo, sin revisión por pares)", "propio")

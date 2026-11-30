@@ -190,11 +190,19 @@ for idi in ("es", "en"):
         ax, ax2 = AX[i]
         ext = rasterio.transform.array_bounds(d.shape[0], d.shape[1], tr)
         x0, y0, x1, y1 = transform_bounds("EPSG:4326", crs, *BBOX)
-        im = ax.imshow(d, extent=[ext[0], ext[2], ext[1], ext[3]], cmap="RdBu_r", norm=TwoSlopeNorm(0, -0.6, 0.6), interpolation="nearest")
+        try:
+            from estilo_figuras import CMAPS as _CM
+            _cmap = _CM["divergente"]
+        except Exception:
+            _cmap = "RdBu_r"
+        im = ax.imshow(d, extent=[ext[0], ext[2], ext[1], ext[3]], cmap=_cmap, norm=TwoSlopeNorm(0, -0.6, 0.6), interpolation="nearest")
         dd = ed.to_crs(crs)
-        for c in ("destruido", "dañado"):
-            g_ = dd[dd.clase == c].geometry.representative_point()
-            ax.scatter(g_.x, g_.y, s=1.5, c=COL[c], lw=0, label=(c if es else CLASES_EN[c]))
+        # Antes los puntos rellenos tapaban el ΔCOH: ahora dañado = punto negro pequeño, destruido = anillo negro hueco.
+        # Filled dots used to hide ΔCOH: now damaged = small black dot, destroyed = hollow black ring.
+        g_ = dd[dd.clase == "dañado"].geometry.representative_point()
+        ax.scatter(g_.x, g_.y, s=0.4, c="k", lw=0, alpha=0.5, label=("dañado" if es else CLASES_EN["dañado"]))
+        g_ = dd[dd.clase == "destruido"].geometry.representative_point()
+        ax.scatter(g_.x, g_.y, s=5, facecolors="none", edgecolors="k", lw=0.4, label=("destruido" if es else CLASES_EN["destruido"]))
         ax.set_xlim(x0, x1); ax.set_ylim(y0, y1); ax.set_xticks([]); ax.set_yticks([]); sin_etiquetas(ax)
         b_, g_ = k
         ax.set_title(f"({'abcdefghijklmnop'[2 * i]}) ΔCOH {('banda' if es else 'band')} {b_} · {('Sentinel-1' if b_ == 'C' else 'NISAR')} {g_}",
@@ -210,7 +218,8 @@ for idi in ("es", "en"):
             bx.set_facecolor(COL[c]); bx.set_alpha(0.75)
         ax2.axhline(0, color="0.5", lw=0.5)
         ax2.set_xticks([1, 2, 3]); ax2.set_xticklabels([c.replace("_", " ") if es else CLASES_EN[c] for c in CLASES], fontsize=6.5)
-        ax2.tick_params(labelsize=6.5); ax2.set_ylabel("ΔCOH = coh pre − coh co", fontsize=6.5)
+        ax2.tick_params(labelsize=6.5); ax2.set_ylabel("ΔCOH", fontsize=6.5)
+        ax2.set_ylim(-0.5, 1.0)      # mismo eje en todas las filas para comparar C con L / same axis in every row
         r_ = R[(R.banda == b_) & (R.geometria == g_)]
         txt = f"δ = {r_.delta_destruido_vs_sin.iloc[0]:+.2f} · AUC = {r_.auc_destruido.iloc[0]:.2f}" if len(r_) else ""
         ax2.set_title(f"({'abcdefghijklmnop'[2 * i + 1]}) " + ("por clase" if es else "by class") + (f"\n{txt}" if txt else ""), fontsize=7, loc="left")

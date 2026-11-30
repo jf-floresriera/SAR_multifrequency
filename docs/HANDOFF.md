@@ -7,6 +7,8 @@
 > 🧭 **Metodología del artículo (P1 desplazamiento C vs L, P2 daño por banda, P3 integración) / paper methodology:** [`METODOLOGIA.md`](METODOLOGIA.md).
 > 📌 **Resumen corto para retomar mañana / short resume-tomorrow summary:** [`RESUMEN_PROCESO_2026-11-26.md`](RESUMEN_PROCESO_2026-11-26.md).
 
+> ⭐ **29-nov-2026: el estado vigente está en [`ESTADO_2026-11-29.md`](ESTADO_2026-11-29.md)** (manda sobre este archivo). Autor en commits: `Jesús Enrique Flores-Riera <jf-floresriera@users.noreply.github.com>`.
+
 ## 0. ⭐ LEER PRIMERO · Estado al cierre del 26-nov-2026 (tarde) / READ FIRST · State at end of 26 Nov 2026
 
 > 🇪🇸 Para el siguiente agente (el autor cambia de agente/modelo). Lo de abajo (§1–§8) es la foto de la mañana; **§0 manda donde haya contradicción**.

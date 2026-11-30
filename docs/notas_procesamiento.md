@@ -40,3 +40,7 @@
 
 | 2026-11-28 | Redescarga del 025D | `hyp3_estado` y `descargas` comparan por par de escenas + resolución y miran también `_duplicados` | El duplicado movido se volvía a bajar (1 GB) en cada corrida |
 | 2026-11-28 | Par pre-sísmico S-1 033A | ref **S1A 2026-06-06 (frame 30, 100 % solape)** → sec S1A 2026-06-18 (12 días) | El S1D del 13-jun vino partido (frames 1213/1218, 50–57 % de solape): GAMMA falló en el corregistro (offset_pwr: no points). Línea base 12 d (025D pre: 5 d; cosísmico: 7 d): declarar al comparar ΔCOH |
+| 2026-11-28 | Vantor completo en Drive | 27 escenas, solo activo `visual` (RGB), 252 GB en `01_datos_crudos/vantor/` | Única banda publicada en el catálogo abierto; CC BY-NC → solo Drive |
+| 2026-11-28 | Pauli / Freeman–Durden / Cloude–Pottier | **no aplicables** | Umbra, S-1 y NISAR GUNW son monopolarización (VV); en X se usan índices de una fecha (Lee, CV, fracciones brillante/sombra, GLCM) |
+| 2026-11-28 | ΔCOH por edificio C vs L | L: δ destruido vs sin daño 0,25–0,32 (AUC 0,63–0,66); C: 0,15–0,19 (AUC 0,57–0,60); dañado ≈ sin daño (|δ|<0,05) | La coherencia detecta colapso, no daño moderado; declarar líneas base 5/7/12 d |
+| 2026-11-28 | `git pull` automático | `comun.correr()` actualiza el repositorio antes de cada script | Una sesión de Colab abierta usó código viejo de Planet (404) |

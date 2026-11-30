@@ -1,5 +1,7 @@
 # Contexto para asistentes de IA / Context for AI assistants
 
+⭐ **Estado más reciente / latest status: [`docs/ESTADO_2026-11-29.md`](docs/ESTADO_2026-11-29.md)** (qué falta, en orden, con las celdas; errores y arreglos). Autor único en git: `Jesús Enrique Flores-Riera`, sin Co-Authored-By.
+
 Lea primero / Read first: **[`docs/HANDOFF.md`](docs/HANDOFF.md) (estado real y qué NO repetir)** · [`docs/PROYECTO.md`](docs/PROYECTO.md) (objetivo, datos, método, reglas SRL, estado) ·
 [`docs/notas_procesamiento.md`](docs/notas_procesamiento.md) (decisiones) · [`manuscrito/`](manuscrito/) (borradores, checklist, requisitos de envío y **guía de estilo SRL**: `manuscrito/GUIA_ESTILO_SRL.md`).
 

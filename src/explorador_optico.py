@@ -722,6 +722,103 @@ class Explorador:
                         *[w.HBox(list(x)) for x in sl], bg, msg, out]))
         dibujar()
 
+    def alinear_facil(self, sitio, lat, lon, lado=500, margen=350, paso=40, px=2.0, umbra_inc=((48, "left"), (27, "right"))):
+        """ALINEACIÓN FÁCIL «elija la mejor de 9»: para cada Umbra muestra 9 superposiciones (SAR magenta / óptico verde) con
+        desplazamientos alrededor del valor actual. Clic en la que se vea más GRIS/BLANCA (calles y bordes coinciden): se
+        recentra ahí; si elige la del centro, el paso se reduce a la mitad (40 → 20 → 10 → 5 m). «Guardar» escribe en
+        alineacion_manual.json (mismo formato que alinear_manual) y pasa a la siguiente Umbra.
+        EASY alignment "pick the best of 9": click the greyest overlay; picking the centre halves the step; save per Umbra."""
+        import ipywidgets as w
+        import matplotlib.pyplot as plt
+        from IPython.display import display, clear_output
+        import re as _re
+        esc = self._escenas(lon, lat)
+        ums = []
+        for inc_, mir_ in umbra_inc:
+            c = [u for u in esc["umbras"] if mir_ in u[0] and abs(float(_re.search(r"inc (\d+)", u[0]).group(1)) - inc_) <= 1.5]
+            if c:
+                ums.append(c[0])
+        if not ums:
+            print(f"{sitio}: no tiene las Umbra pedidas {list(umbra_inc)} / no requested Umbra scenes"); return
+        n = int(round(lado / px)); mpx = int(round(margen / px)); nb = n + 2 * mpx
+        print(f"{sitio}: leyendo imágenes una sola vez ({len(ums)} Umbra)… / reading images once…")
+        og = self._rgb(self._recorte(esc["despues"][1], lon, lat, lado, n=n)[:3]).mean(-1)
+        og = np.clip((og - np.nanpercentile(og, 2)) / max(np.nanpercentile(og, 98) - np.nanpercentile(og, 2), 1e-6), 0, 1)
+        guardada = self._alin_guardada(sitio) or {}
+        U, inicio = [], []
+        for k, (lab, url) in enumerate(ums, start=1):
+            U.append(np.nan_to_num(self._sar(self._recorte(url, lon, lat, nb * px, bandas=(1,), n=nb))))
+            v0 = guardada.get(url) or self._alin_heredada(url, lon, lat) or {}
+            inicio.append([int(v0.get("dE", 0)), int(v0.get("dN", 0))])
+            print(f"   Umbra {k} ({lab.split('·')[-2].strip()}, {lab.split('·')[-1].strip()}): arranca en ΔE {inicio[-1][0]} ΔN {inicio[-1][1]} m"
+                  + (f" (de {v0['heredado_de']})" if v0.get("heredado_de") else " (guardado)" if v0 else " (sin dato previo)"))
+        st = dict(k=0, paso=int(paso), c=list(inicio[0]))
+        out = w.Output(); msg = w.HTML(); titulo = w.HTML()
+
+        def recorte(k, dE, dN):
+            dx = int(round(dE / px)); dy = int(round(-dN / px))
+            dx = int(np.clip(dx, -mpx, mpx)); dy = int(np.clip(dy, -mpx, mpx))
+            return U[k][mpx + dy:mpx + dy + n, mpx + dx:mpx + dx + n]
+
+        def opciones():
+            p = st["paso"]; e0, n0 = st["c"]
+            return [(e0 + (j - 1) * p, n0 + (1 - i) * p) for i in range(3) for j in range(3)]     # 1 arriba-izq … 9 abajo-der
+
+        def dibujar():
+            k = st["k"]
+            titulo.value = (f"<b>{sitio} · Umbra {k + 1} de {len(ums)}</b> ({ums[k][0].split('·')[-2].strip()}, "
+                            f"{ums[k][0].split('·')[-1].strip()}) · paso {st['paso']} m · centro ΔE {st['c'][0]} ΔN {st['c'][1]} m<br>"
+                            "Haga clic en el número de la imagen MÁS GRIS/BLANCA (magenta y verde se tapan). "
+                            "Si la mejor es la <b>5</b> (centro), el paso se reduce solo. Cuando el paso sea 5 m y siga ganando la 5 → <b>Guardar</b>.")
+            with out:
+                clear_output(wait=True)
+                fig, axs = plt.subplots(3, 3, figsize=(11, 11))
+                for idx, (ax, (dE, dN)) in enumerate(zip(axs.ravel(), opciones()), start=1):
+                    s = recorte(k, dE, dN)
+                    ax.imshow(np.dstack([s, og, s]))
+                    ax.set_title(f"{idx}   ΔE {dE} · ΔN {dN} m", fontsize=10, fontweight="bold" if idx == 5 else "normal",
+                                 color="k" if idx != 5 else "#0072B2")
+                    ax.set_xticks([]); ax.set_yticks([])
+                fig.tight_layout(); plt.show()
+
+        def elegir(i):
+            def _f(_):
+                dE, dN = opciones()[i - 1]
+                if i == 5:
+                    st["paso"] = max(5, st["paso"] // 2)
+                st["c"] = [int(dE), int(dN)]
+                msg.value = f"Elegida {i} → centro ΔE {dE} ΔN {dN} m · paso {st['paso']} m"
+                dibujar()
+            return _f
+
+        def cambiar_paso(f):
+            def _f(_):
+                st["paso"] = int(min(160, max(5, st["paso"] * f))); dibujar()
+            return _f
+
+        def guardar(_):
+            k = st["k"]; lab, url = ums[k]
+            todo = json.load(open(self.f_alin, encoding="utf-8")) if os.path.exists(self.f_alin) else {}
+            todo.setdefault(sitio, {})[url] = dict(dE=st["c"][0], dN=st["c"][1], variante="sin", origen="manual-facil",
+                                                   fecha=pd.Timestamp.now().strftime("%Y-%m-%d %H:%M"), lat=lat, lon=lon)
+            json.dump(todo, open(self.f_alin, "w", encoding="utf-8"), ensure_ascii=False, indent=1)
+            msg.value = f"✅ {sitio} · Umbra {k + 1} guardada: ΔE {st['c'][0]} ΔN {st['c'][1]} m"
+            if k + 1 < len(ums):
+                st.update(k=k + 1, paso=int(paso), c=list(inicio[k + 1])); dibujar()
+            else:
+                with out:
+                    clear_output()
+                titulo.value = f"<b>✅ {sitio} terminado.</b> Siga con el siguiente sitio (cambie el índice) o corra la lámina."
+
+        bts = [w.Button(description=str(i), layout=w.Layout(width="60px")) for i in range(1, 10)]
+        for i, b in enumerate(bts, start=1):
+            b.on_click(elegir(i))
+        bfino = w.Button(description="paso ÷2"); bfino.on_click(cambiar_paso(0.5))
+        bgrueso = w.Button(description="paso ×2"); bgrueso.on_click(cambiar_paso(2))
+        bg = w.Button(description="💾 Guardar esta Umbra", button_style="success"); bg.on_click(guardar)
+        display(w.VBox([titulo, w.HBox(bts[:3]), w.HBox(bts[3:6]), w.HBox(bts[6:]), w.HBox([bfino, bgrueso, bg]), msg, out]))
+        dibujar()
+
     def teselas(self, sitios, ventana=500, **kw):
         """Cubre el área de cada sitio con ventanas de `ventana` m (cuadrícula centrada en la coordenada dada).
         sitio = dict(nombre, lat, lon, area=lado total en m (p. ej. 1000 → 2×2 ventanas de 500 m)).

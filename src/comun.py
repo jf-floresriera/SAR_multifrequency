@@ -128,6 +128,11 @@ def guardar_bilingue(dibujar, base, formatos=("pdf", "eps", "tiff", "png"), dpi=
     aunque se pidan menos); muestra solo la ES. Always saves ES and EN in all four formats."""
     import matplotlib.pyplot as plt
     rutas = []
+    _v = os.environ.get("FIG_VARIANTE", "").strip()          # misma regla que estilo_figuras.ruta_variante / same rule
+    if _v:
+        _b = base.replace("\\", "/")
+        base = _b.replace("/04_figuras/", f"/04_figuras/variantes/{_v}/", 1) if "/04_figuras/" in _b else             os.path.join(os.path.dirname(_b), "variantes", _v, os.path.basename(_b))
+        os.makedirs(os.path.dirname(base) or ".", exist_ok=True)
     for idioma in IDIOMAS:
         fig = dibujar(idioma)
         for fmt in dict.fromkeys(tuple(formatos) + ("pdf", "eps", "tiff", "png")):

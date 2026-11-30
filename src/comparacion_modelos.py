@@ -139,9 +139,9 @@ def _fecha(a, b, idioma):
     return f"{f(a)}→{f(b)}"
 
 
-def _fig(idioma, modo="los"):
+def _fig(idioma, modo="los", familias=None):
     aplicar_estilo(7)
-    filas = [k for k, _ in FAM if any((k, d) in SEL for d in ("ASC", "DESC"))]
+    filas = [k for k, _ in FAM if (familias is None or k in familias) and any((k, d) in SEL for d in ("ASC", "DESC"))]
     asp = (WIN[1] - WIN[0]) * np.cos(np.radians((WIN[2] + WIN[3]) / 2)) / (WIN[3] - WIN[2])
     w = 84.0; h = w / asp
     H = len(filas) * (h + 8.0) + 18.0
@@ -207,9 +207,15 @@ def _fig(idioma, modo="los"):
     return fig
 
 
+# 30-nov: texto PRINCIPAL = solo productos propios (Sentinel-1 y NISAR); SUPLEMENTO = con ALOS-2 de UCSD (otros autores).
+# Main text = our own products only; supplement = including UCSD ALOS-2 (other authors).
+FIG_SUP = f"{RAIZ}/04_figuras/suplemento"; os.makedirs(FIG_SUP, exist_ok=True)
 for idioma in ("es", "en"):
     for modo, nombre in (("los", "comparacion_modelos"), ("franjas", "comparacion_franjas")):
-        f = _fig(idioma, modo)
+        f = _fig(idioma, modo, familias=("S1", "NISAR"))
         print(exportar(f, f"{nombre}_{idioma}", FIG, formatos=("pdf", "tiff", "png")))
+        plt.close(f)
+        f = _fig(idioma, modo)
+        print(exportar(f, f"{nombre}_con_ucsd_{idioma}", FIG_SUP, formatos=("pdf", "tiff", "png")))
         plt.close(f)
 print(f"\nFiguras / figures: {FIG}/comparacion_{{modelos,franjas}}_{{es,en}}.*  (escala ±{LIM:g} mm) · decisiones: seleccion_paneles_{{es,en}}.csv")

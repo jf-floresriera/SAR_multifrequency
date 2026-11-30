@@ -44,7 +44,9 @@ try:
         # UCSD uses brown–white–blue (≈ vik) and a rainbow for phase: we deliberately use another perceptual family (bam).
         # 30-nov: se adopta lo que pide docs/ESTILO_FIGURAS.md: «vik» recortada 15–85 % (azul = −, rojo = +; apta para
         # daltónicos) y «romaO» para la fase. Pie: "colour map truncated 15–85 %". Adopt vik 15–85 % and romaO (CVD-safe).
-        "divergente": recortar(getattr(_cm, os.environ.get("PALETA_DIV", "vik")), 0.15, 0.85),
+        # PALETA_DIV=roma_r (multicolor), bam (diseño inicial), cork… · vik se recorta 15–85 %; las demás 5–95 %
+        "divergente": recortar(getattr(_cm, os.environ.get("PALETA_DIV", "vik")),
+                               *((0.15, 0.85) if os.environ.get("PALETA_DIV", "vik") == "vik" else (0.05, 0.95))),
         "secuencial": _cm.batlow,    # coherencia, retrodispersión, elevación
         "ciclico": getattr(_cm, os.environ.get("PALETA_CICLICA", "romaO")),   # fase envuelta / wrapped phase
         "relieve": _cm.grayC,        # sombreado / mapa base tenue
@@ -52,6 +54,23 @@ try:
 except Exception:                    # respaldo si falta cmcrameri / fallback
     CMAPS = {"divergente": mpl.colormaps["RdBu_r"], "secuencial": mpl.colormaps["viridis"],
              "ciclico": mpl.colormaps["twilight"], "relieve": mpl.colormaps["gray"]}
+
+
+
+def ruta_variante(base):
+    """Si FIG_VARIANTE está definida (p. ej. "roma_r"), la figura se guarda en 04_figuras/variantes/<FIG_VARIANTE>/… en vez de
+    sobrescribir la versión actual → se pueden comparar y decidir. Sin la variable, la ruta no cambia.
+    If FIG_VARIANTE is set, save under 04_figuras/variantes/<name>/ instead of overwriting; unchanged otherwise."""
+    v = os.environ.get("FIG_VARIANTE", "").strip()
+    if not v:
+        return base
+    b = base.replace("\\", "/")
+    if "/04_figuras/" in b:
+        b = b.replace("/04_figuras/", f"/04_figuras/variantes/{v}/", 1)
+    else:
+        b = os.path.join(os.path.dirname(b), "variantes", v, os.path.basename(b))
+    os.makedirs(os.path.dirname(b) or ".", exist_ok=True)
+    return b
 
 
 def aplicar_estilo(base=7):
@@ -196,6 +215,7 @@ def guardar_formatos(fig, ruta_sin_ext, formatos=FORMATOS, dpi_png=300):
     """Guarda <ruta_sin_ext>.{pdf,eps,tiff,png}. Siempre incluye los cuatro formatos aunque se pidan menos.
     EPS no admite transparencia (matplotlib la vuelve opaca); si EPS falla, se avisa y siguen los demás.
     Saves all four formats (pdf, eps, tiff, png) even if fewer are requested; an EPS failure only warns."""
+    ruta_sin_ext = ruta_variante(ruta_sin_ext)
     os.makedirs(os.path.dirname(ruta_sin_ext) or ".", exist_ok=True)
     rutas = []
     for f in dict.fromkeys(tuple(formatos) + FORMATOS):

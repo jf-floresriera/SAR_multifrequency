@@ -262,17 +262,19 @@ def _fig_mapas(vent, idioma, sub):
     return fig
 
 
-def _fig_perfil(idioma):
+def _fig_perfil(idioma, con_ucsd=True):
     aplicar_estilo(7)
-    fig, axs = plt.subplots(2, 1, figsize=(180 / 25.4, 120 / 25.4), sharex=True)
+    fig, axs = plt.subplots(2 if con_ucsd else 1, 1, figsize=(180 / 25.4, (120 if con_ucsd else 65) / 25.4), sharex=True, squeeze=False)
+    axs = axs[:, 0]
     win = (TRANSECTO_LON - 0.012, TRANSECTO_LON + 0.012, 10.40, 10.74)
     lat = np.linspace(win[3], win[2], int(round((win[3] - win[2]) / DEG)))
     pal = list(OKABE_ITO.values()) if isinstance(OKABE_ITO, dict) else list(OKABE_ITO)
     # Una línea por sensor y geometría (mosaicos), sin duplicar producto + mosaico ni pares PRE:
     # (a) propios: Sentinel-1 y NISAR · (b) UCSD: ALOS-2 y NISAR. One line per sensor/geometry (mosaics only).
     es_mos = prod.nombre.str.contains("_MOSAICO_") & (prod.relacion != "PRE")
-    grupos = ((axs[0], prod[es_mos & (prod.nombre.str.startswith("S1_") | prod.nombre.str.startswith("NISAR_"))], "a"),
-              (axs[1], prod[es_mos & prod.nombre.str.contains("UCSD")], "b"))
+    grupos = [(axs[0], prod[es_mos & (prod.nombre.str.startswith("S1_") | prod.nombre.str.startswith("NISAR_"))], "a")]
+    if con_ucsd:
+        grupos.append((axs[1], prod[es_mos & prod.nombre.str.contains("UCSD")], "b"))
     for ax, sub, rot in grupos:
         sub = sub.reset_index(drop=True)
         for k, p in sub.iterrows():
@@ -290,7 +292,7 @@ def _fig_perfil(idioma):
         ax.set_ylabel(T("m_perfil_y", idioma)); ax.tick_params(length=2.5)
         ax.legend(fontsize=5.4, frameon=False, loc="upper left", bbox_to_anchor=(1.0, 1.0))
         etiqueta_panel(ax, rot, dx=-0.06, dy=1.0)
-    axs[1].set_xlabel(T("m_perfil", idioma))
+    axs[-1].set_xlabel(T("m_perfil", idioma))
     return fig
 
 
@@ -335,9 +337,13 @@ for idioma in ("es", "en"):
             continue
         for vent in VENT:
             f = _fig_mapas(vent, idioma, sub.reset_index(drop=True))
-            print(exportar(f, f"insar_comparable_{gname}_{vent}_{idioma}", FIG, formatos=("pdf", "tiff", "png")))
+            destino = RAIZ + "/04_figuras/suplemento" if gname == "ucsd" else FIG     # UCSD (otros autores) → suplemento
+            print(exportar(f, f"insar_comparable_{gname}_{vent}_{idioma}", destino, formatos=("pdf", "tiff", "png")))
             plt.close(f)
-    f = _fig_perfil(idioma)
+    f = _fig_perfil(idioma, con_ucsd=False)                 # texto principal: solo productos propios / main: own products only
     print(exportar(f, f"insar_perfil_comparable_{idioma}", FIG, formatos=("pdf", "tiff", "png")))
+    plt.close(f)
+    f = _fig_perfil(idioma, con_ucsd=True)                  # suplemento: + UCSD (otros autores) / supplement: + UCSD
+    print(exportar(f, f"insar_perfil_comparable_con_ucsd_{idioma}", RAIZ + "/04_figuras/suplemento", formatos=("pdf", "tiff", "png")))
     plt.close(f)
 print(f"\nTabla / table: {OUT}/metricas_insar_{{es,en}}.csv · figuras / figures: {FIG}/insar_*_{{es,en}}.*")

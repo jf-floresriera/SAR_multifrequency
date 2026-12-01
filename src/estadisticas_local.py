@@ -72,13 +72,20 @@ def nmi(a, b, bins=32):
 def desfases(car, S):
     f, todo, previo = A._json(car)
     out = {}
+    LADOS.clear()
     for s in S:
         for k in ("umbra1", "umbra2"):
             url = A.CAPAS[k][0]
             v = (todo.get(s, {}) or {}).get(url) or (previo.get(s, {}) or {}).get(url)
             if v:
                 out[(s, k)] = (int(v["dE"]), int(v["dN"]), v.get("origen", ""))
+                if v.get("lado_m"):
+                    LADOS[s] = float(v["lado_m"])                       # tamaño de la zona guardado / saved zone size
     return out
+
+
+LADOS = {}
+LADO_DEF, LADO_FIJO = 700.0, None
 
 
 def edificios(drive):
@@ -103,6 +110,7 @@ def procesar_sitio(car, s, lat, lon, OFF, ed, margen, usados):
     from rasterio.features import rasterize
     from rasterio.transform import from_origin
     D, tr, dir_ = A._datos(car, s)
+    A.LADO = LADOS.get(s, LADO_DEF) if LADO_FIJO is None else LADO_FIJO
     PX = A.PX
     r, c = A._rc(tr, lat, lon); h = int(A.LADO / 2 / PX); n = 2 * h
     q = max(1, int(round(2 / PX)))
@@ -211,37 +219,54 @@ def pruebas(T):
     return R.sort_values(["umbra", "alineacion", "orden"], ascending=[True, True, False]).drop(columns="orden")
 
 
-def lamina(LAM, salida):
+def lamina(LAM, salida, contornos=True):
+    """Lámina por zona (filas) × antes | después | Umbra 48° | Umbra 27° (alineadas). Cada zona con SU tamaño (lado_m).
+    contornos=False → imágenes en crudo (visualización); True → con la clasificación de daño de cada edificio.
+    Rótulo legible: zona y tamaño a la izquierda; coordenadas dentro del primer panel; barra de escala por zona."""
     import matplotlib
     matplotlib.use("Agg")
     import matplotlib.pyplot as plt
+    import matplotlib.patheffects as pe
     from matplotlib.patches import Patch
     from estilo_figuras import guardar_formatos
+    halo = [pe.withStroke(linewidth=2.2, foreground="black")]
+    base = "lamina_zonas_clasificacion" if contornos else "lamina_zonas_crudo"
     rutas = []
     for idi in ("es", "en"):
-        cols = (["Antes (Vantor 21-mar)", "Después (Vantor 29-jun)", "Umbra 48° izq. (alineada)", "Umbra 27° der. (alineada)"]
-                if idi == "es" else ["Before (Vantor 21 Mar)", "After (Vantor 29 Jun)", "Umbra 48° left (aligned)", "Umbra 27° right (aligned)"])
-        fig, axs = plt.subplots(len(LAM), 4, figsize=(7.2, 1.85 * len(LAM) + 0.5), squeeze=False)
+        cols = (["Antes (Vantor 21-mar-2026)", "Después (Vantor 29-jun-2026)", "Umbra 48° izq. (30-jun)", "Umbra 27° der. (2-jul)"]
+                if idi == "es" else ["Before (Vantor 21 Mar 2026)", "After (Vantor 29 Jun 2026)", "Umbra 48° left (30 Jun)",
+                                     "Umbra 27° right (2 Jul)"])
+        fig, axs = plt.subplots(len(LAM), 4, figsize=(7.2, 1.82 * len(LAM) + (0.45 if contornos else 0.25)), squeeze=False)
         for i, L in enumerate(LAM):
             lado = L["lado_m"]; x0, y0 = L["x0"], L["y0"]
             for j, (ax, im) in enumerate(zip(axs[i], L["img"])):
                 ax.imshow(im, cmap="gray" if im.ndim == 2 else None, extent=(0, lado, lado, 0), interpolation="antialiased")
-                for cl in ("sin_daño", "dañado", "destruido"):
-                    for g in L["edificios"][L["edificios"].clase == cl].geometry:
-                        for p_ in getattr(g, "geoms", [g]):
-                            xx, yy = p_.exterior.xy
-                            ax.plot(np.array(xx) - x0, y0 - np.array(yy), color=COL[cl], lw=0.25 if cl == "sin_daño" else 0.45)
+                if contornos:
+                    for cl in ("sin_daño", "dañado", "destruido"):
+                        for g in L["edificios"][L["edificios"].clase == cl].geometry:
+                            for p_ in getattr(g, "geoms", [g]):
+                                xx, yy = p_.exterior.xy
+                                ax.plot(np.array(xx) - x0, y0 - np.array(yy), color=COL[cl], lw=0.3 if cl == "sin_daño" else 0.55)
                 ax.set_xlim(0, lado); ax.set_ylim(lado, 0); ax.set_xticks([]); ax.set_yticks([])
                 if i == 0:
-                    ax.set_title(cols[j], fontsize=6.5)
-            txt = " · ".join(f"U{k[-1]} ΔE {L['off'][k][0]:+d} ΔN {L['off'][k][1]:+d} m" for k in ("umbra1", "umbra2"))
-            axs[i, 0].set_ylabel(f"{L['sitio']}\n{L['lat']:.4f}, {L['lon']:.4f}\n{txt}", fontsize=5.5)
-            axs[i, 0].plot([0.03 * lado, 0.03 * lado + 200], [0.96 * lado] * 2, color="w", lw=2)
-            axs[i, 0].text(0.03 * lado, 0.93 * lado, "200 m", color="w", fontsize=5.5)
-        fig.legend(handles=[Patch(fc="none", ec=COL[c], label=c.replace("_", " ") if idi == "es" else CLASES_EN[c]) for c in CLASES],
-                   loc="lower center", ncol=3, fontsize=6.5, frameon=False)
-        fig.tight_layout(rect=(0, 0.03, 1, 1), h_pad=0.3, w_pad=0.2)
-        rutas += guardar_formatos(fig, str(salida / f"lamina_sitios_alineados_{idi}"))
+                    ax.set_title(cols[j], fontsize=6.5, pad=3)
+            # rótulo: zona y tamaño (izquierda), coordenadas (dentro), escala
+            axs[i, 0].set_ylabel(f"{L['sitio']}\n{lado:.0f} × {lado:.0f} m", fontsize=7.5, fontweight="bold", labelpad=3)
+            ns = "N" if L["lat"] >= 0 else "S"; ew = "W" if L["lon"] < 0 else "E"
+            axs[i, 0].text(0.03 * lado, 0.05 * lado, f"{abs(L['lat']):.4f}° {ns}\n{abs(L['lon']):.4f}° {ew}", color="white",
+                           fontsize=6.3, va="top", ha="left", path_effects=halo)
+            esc = 100 if lado <= 600 else 200
+            axs[i, 0].plot([0.04 * lado, 0.04 * lado + esc], [0.94 * lado] * 2, color="white", lw=2.2, solid_capstyle="butt",
+                           path_effects=[pe.withStroke(linewidth=3.4, foreground="black")])
+            axs[i, 0].text(0.04 * lado, 0.905 * lado, f"{esc} m", color="white", fontsize=6.3, va="bottom", path_effects=halo)
+            axs[i, 1].text(0.97 * lado, 0.05 * lado, "N ↑", color="white", fontsize=6.3, va="top", ha="right", path_effects=halo)
+        if contornos:
+            fig.legend(handles=[Patch(fc="none", ec=COL[c], lw=1.2, label=c.replace("_", " ") if idi == "es" else CLASES_EN[c])
+                                for c in CLASES], loc="lower center", ncol=3, fontsize=7, frameon=False,
+                       title="Clase de daño (HOTOSM / Copernicus EMS)" if idi == "es" else "Damage class (HOTOSM / Copernicus EMS)",
+                       title_fontsize=7)
+        fig.tight_layout(rect=(0, 0.05 if contornos else 0, 1, 1), h_pad=0.35, w_pad=0.25)
+        rutas += guardar_formatos(fig, str(salida / f"{base}_{idi}"))
         plt.close(fig)
     return rutas
 
@@ -296,9 +321,10 @@ if __name__ == "__main__":
     ap.add_argument("--drive", default=r"D:\Mi unidad\InSAR_LaGuaira_Resultados\GUAIRA-SAR")
     ap.add_argument("--margen", type=float, default=10.0, help="margen alrededor de la huella (m), como en Colab")
     ap.add_argument("--boot", type=int, default=2000)
-    ap.add_argument("--lado", type=float, default=A.LADO, help="lado de cada zona en metros (por defecto 700)")
+    ap.add_argument("--lado", type=float, default=None, help="lado de TODAS las zonas en m (por defecto: el guardado con cada zona, o 700)")
+    ap.add_argument("--solo-laminas", action="store_true", help="solo las láminas (crudo y clasificación), sin estadísticas")
     a = ap.parse_args()
-    A.LADO = float(a.lado); _ns["N_BOOT"] = a.boot
+    LADO_FIJO = a.lado; _ns["N_BOOT"] = a.boot
     car = Path(a.carpeta); sal = car / "estadisticas"; sal.mkdir(exist_ok=True)
     S = A._sitios(car); OFF = desfases(car, S)
     completos = [s for s in S if all((s, k) in OFF for k in ("umbra1", "umbra2"))]
@@ -310,6 +336,23 @@ if __name__ == "__main__":
         sys.exit("Primero alinee al menos un sitio y pulse g (guardar). / Align at least one site first.")
 
     ed = edificios(a.drive)
+    if a.solo_laminas:                                               # rápido: solo recortes y láminas / sheets only
+        LAM = []
+        for s_ in completos:
+            D, tr, _ = A._datos(car, s_)
+            A.LADO = LADOS.get(s_, LADO_DEF) if LADO_FIJO is None else LADO_FIJO
+            r, c = A._rc(tr, *S[s_]); h = int(A.LADO / 2 / A.PX); n = 2 * h; x0, y0 = tr * (c - h, r - h); d = max(1, n // 900)
+            lado = n * A.PX
+            dentro = (ed.cen_x >= x0) & (ed.cen_x < x0 + lado) & (ed.cen_y <= y0) & (ed.cen_y > y0 - lado)
+            LAM.append(dict(sitio=s_, lat=S[s_][0], lon=S[s_][1], lado_m=lado, x0=x0, y0=y0,
+                            img=[A._ventana(D["antes"], r, c, h)[::d, ::d], A._ventana(D["despues"], r, c, h)[::d, ::d]] +
+                                [A._ventana(D[k], r, c, h, *OFF[(s_, k)][:2])[::d, ::d] for k in ("umbra1", "umbra2")],
+                            off={k: OFF[(s_, k)][:2] for k in ("umbra1", "umbra2")}, edificios=ed[dentro][["clase", "geometry"]]))
+            del D; gc.collect()
+        for ruta, mb in lamina(LAM, sal, False) + lamina(LAM, sal, True):
+            if ruta.endswith(".png"):
+                print(f"   {ruta} ({mb} MB)")
+        sys.exit(0)
     print("\nPor sitio / per site (registro, índices alineado y sin alinear, recortes) …", flush=True)
     REG, FIL, LAM, usados = [], [], [], set()
     for s in completos:
@@ -348,7 +391,7 @@ if __name__ == "__main__":
     res = sorted(set(G.resolucion_m))
     res_txt = " / ".join(f"{x:g} m/píxel" for x in res)
     print("\n5) Figuras …", flush=True)
-    for ruta, mb in lamina(LAM, sal) + figura_indices(T, R, sal, res_txt):
+    for ruta, mb in lamina(LAM, sal, False) + lamina(LAM, sal, True) + figura_indices(T, R, sal, res_txt):
         if ruta.endswith(".png"):
             print(f"   {ruta} ({mb} MB)")
     print(f"\n✅ Listo / done → {sal}")

@@ -28,19 +28,20 @@ Las URL exactas están en `src/alinear_local.py` (`CAPAS`); son las mismas que e
 
 ## 3. Resultado (01-dic-2026) / Result
 
-| Zona | Lat, lon | Umbra 48° izq. ΔE, ΔN (m) | Umbra 27° der. ΔE, ΔN (m) |
-|---|---|---|---|
-| S1 | 10.608854, −67.008182 | +153, −80 | −15, +105 ¹ |
-| S2 | 10.609191, −67.013954 | +177, −84 | −2, +105 |
-| S3 | 10.611089, −67.019640 | +195, −75 | +35, +120 |
-| S4 | 10.607514, −67.023835 | +175, −85 | +10, +107 |
-| AERO | 10.601500, −67.003000 | +151, −86 | −40, +90 |
+| Zona | Lat, lon | Ventana | Umbra 48° izq. ΔE, ΔN (m) | Umbra 27° der. ΔE, ΔN (m) |
+|---|---|---|---|---|
+| S1 | 10.608854, −67.008182 | 500 m | +153, −80 | −15, +105 ¹ |
+| S2 | 10.609191, −67.013954 | 500 m | +177, −84 | −2, +105 |
+| S3 | 10.611089, −67.019640 | 500 m | +195, −75 | +35, +120 |
+| S4 | 10.607514, −67.023835 | 500 m | +175, −85 | +10, +107 |
+| S5 (aeropuerto de Maiquetía; antes «AERO») | 10.601500, −67.003000 | 1000 m | +151, −86 | −40, +90 |
 
 ¹ El valor manual inicial (−310, −10) quedó fuera del rango de las zonas vecinas y con peor coincidencia (r = 0,086 vs 0,105); se reemplazó por el de las vecinas afinado automáticamente (±40 m). La alineación previa en Colab (27-nov) daba −60, +100, coherente con este valor.
 
 Rangos: Umbra 48° ΔE +151…+195, ΔN −75…−86; Umbra 27° ΔE −40…+35, ΔN +90…+120 → error sistemático por escena, no ajustes al azar.
-**Excluidas:** S5 (lon −66,947) solo la cubre la Umbra 48°; S6 (lon −66,856) no la cubre ninguna de estas escenas.
-Lámina de verificación: `GUAIRA-SAR/05_documentacion/alineacion_local/lamina_sitios_alineados_{es,en}.{png,pdf}`.
+S1–S4 a 500 m: más detalle y sin solaparse (a 700 m S1–S2 y S3–S4 se superponían). S5 a 1000 m: control de alineación con pistas rectas (decisión del autor, 01-dic).
+**Excluidas:** la S5 antigua (lon −66,947) solo la cubre la Umbra 48°; S6 (lon −66,856) no la cubre ninguna de estas escenas.
+Láminas (PC, misma alineación): `GUAIRA-SAR/05_documentacion/alineacion_local/lamina_zonas_crudo_{es,en}` (imágenes en crudo, visualización) y `lamina_zonas_clasificacion_{es,en}` (con la clase de daño de cada edificio), en png, pdf, eps y tiff; zona y tamaño a la izquierda, coordenadas, escala y norte dentro del panel.
 
 ## 4. Limitaciones para el artículo / Limitations
 - **Radiometría**: la Umbra GEC abierta es amplitud de 8 bits, no σ⁰ calibrado → los dB son relativos dentro de cada escena; se comparan clases de daño dentro de la misma escena (textura, CV, fracción brillante/sombra), no valores absolutos entre escenas. σ⁰ calibrado requeriría el producto complejo (SICD); no se usó.
@@ -56,8 +57,9 @@ python alinear_local.py descargar --carpeta <CARPETA>                 # recorte 
 python alinear_local.py elegir AERO --carpeta <CARPETA>               # (opcional) nueva zona: clic + g
 python alinear_local.py descargar_alta --carpeta <CARPETA>            # 0,35 m por zona (~2 min por zona)
 python alinear_local.py ajustar S1 --carpeta <CARPETA>                # botones: Guardar · Cambiar Umbra · Cambiar modo · Guardar y siguiente
-python alinear_local.py ajustar S5 --lado 1000 --carpeta <CARPETA>    # otra ventana (descargar_alta con el mismo --lado)
-python estadisticas_local.py --carpeta <CARPETA>                      # registro, índices X y pruebas (preliminar) + lámina
+python alinear_local.py ajustar S5 --lado 1000 --carpeta <CARPETA>    # zona de 1000 m (descargar_alta S5 --lado 1000 antes)
+python estadisticas_local.py --carpeta <CARPETA>                      # registro, índices X y pruebas (preliminar) + láminas
+python estadisticas_local.py --carpeta <CARPETA> --solo-laminas       # solo las láminas crudo / clasificación (~1 min)
 ```
 Salida: `<CARPETA>/alineacion_manual_local.json` → copiar a `GUAIRA-SAR/05_documentacion/` y correr **D1a** en el cuaderno maestro.
 Las teclas valen en mayúscula o minúscula (con BLOQ MAYÚS «G» no guardaba antes del 01-dic). Cerrar con la X sin «Guardar» pierde los cambios (la terminal avisa).

@@ -37,7 +37,9 @@ RAIZ = globals().get("RAIZ", "/content/drive/My Drive/InSAR_LaGuaira_Resultados/
 TRAB = globals().get("TRABAJO", os.path.join(os.path.dirname(RAIZ), "inventario_2026"))
 FIG = f"{RAIZ}/04_figuras/borradores"
 os.makedirs(FIG, exist_ok=True)
-WIN = globals().get("VENTANA_COBERTURA", None)          # None = se ajusta a todas las huellas (+ margen)
+WIN = globals().get("VENTANA_COBERTURA", (-69.9, -64.9, 9.5, 12.3))   # 01-dic: recorte fijo 9,5–12,3°N (antes: todas las huellas)
+CIUDADES = {"Caracas": (-66.904, 10.488), "La Guaira": (-66.934, 10.601), "Puerto Cabello": (-68.012, 10.473),
+            "Valencia": (-68.004, 10.162), "Maracay": (-67.596, 10.247), "Higuerote": (-66.099, 10.484)}
 ZONA = (-67.32, -66.62, 10.46, 10.70)                       # costa de La Guaira (zona de estudio)
 TXT.update({
     "cv_rel": {"es": "Relieve (DEM GLO-30, sombreado)", "en": "Relief (GLO-30 DEM, hillshade)"},
@@ -51,7 +53,28 @@ TXT.update({
 })
 # familia → (etiqueta, color, estilo)
 FAM = {"S1": ("Sentinel-1 (C)", OKABE_ITO[6], "-"), "NISAR": ("NISAR (L)", OKABE_ITO[3], "-"),
-       "ALOS2": ("ALOS-2 (L) · UCSD", OKABE_ITO[1], "--")}
+       "ALOS2": ("ALOS-2 (L) · UCSD", OKABE_ITO[1], "--"), "UMBRA": ("Umbra (X)", OKABE_ITO[5], "-")}
+VANTOR_COL = "#7B3294"                                     # morado: resalta sobre el relieve gris / purple, stands out on grey relief
+# Geometría de las DOS escenas Umbra usadas (STAC público de Umbra: view:azimuth = suelo→satélite, sat:orbit_state,
+# sar:observation_direction, view:incidence_angle, squint). Rumbo de vuelo típico de la órbita a 10,6°N: DESC ≈ 192°, ASC ≈ 348°.
+UMBRA_USADAS = [("a2612ca3-77b9-4975-a3dd-fcee90c80add", "2026-06-30-16-11-12_UMBRA-10", (311.28, "descending", "left", 48.44, 29.06)),
+                ("8dda6068-d844-4732-b563-89e07eca85a8", "2026-07-02-03-52-47_UMBRA-10", (269.01, "ascending", "right", 26.78, 10.22))]
+
+
+def geometria_umbra():
+    out = []
+    for task, col, resp in UMBRA_USADAS:
+        try:
+            import requests
+            p_ = requests.get("https://umbra-open-data-catalog.s3.us-west-2.amazonaws.com/sar-data/tasks/Venezuela_Earthquake_Support/"
+                              f"{task}/{col}/{col}.stac.v2.json", timeout=30).json()["properties"]
+            az, orb, lado, inc, sq = (p_["view:azimuth"], p_["sat:orbit_state"], p_["sar:observation_direction"],
+                                      p_["view:incidence_angle"], p_["umbra:squint_angle_degrees_off_broadside"])
+        except Exception:
+            az, orb, lado, inc, sq = resp
+        out.append(dict(fecha=col[:10], vuelo=192.0 if orb == "descending" else 348.0, mira=(az + 180) % 360, inc=inc, sq=sq,
+                        direc="DESC" if orb == "descending" else "ASC", lado=lado))
+    return out
 
 
 def huella(ruta, dec=12):
@@ -203,11 +226,11 @@ def _fig(idioma):
     aplicar_estilo(7)
     asp = (WIN[1] - WIN[0]) * np.cos(np.radians((WIN[2] + WIN[3]) / 2)) / (WIN[3] - WIN[2])
     h_map = 168.0 / asp                                     # mm: mapa a todo el ancho (figura de suplemento)
-    H = h_map + 72.0
+    H = h_map + 76.0
     fig = plt.figure(figsize=(180 / 25.4, H / 25.4))
-    b = fig.add_axes([9 / 180, 62 / H, 168 / 180, h_map / H])
+    b = fig.add_axes([9 / 180, 66 / H, 168 / 180, h_map / H])
     c = fig.add_axes([4 / 180, 2 / H, 172 / 180, 36 / H])
-    a = b.inset_axes([0.005, 0.52, 0.30, 0.47])            # ubicación incrustada (más grande) / larger embedded locator
+    a = b.inset_axes([0.735, 0.585, 0.26, 0.41])            # localizador sobre el mar, sin tapar la zona / locator over the sea
     a.set_zorder(20)                                      # por encima de los rótulos del mapa / above map labels
 
     # (a) ubicación
@@ -235,12 +258,11 @@ def _fig(idioma):
         CTX["venezuela_estados"].plot(ax=b, facecolor="#efefec", edgecolor="none", zorder=1)
     contexto_mapa(b, CTX, sitios=False)
     vistos = set()
-    if "alos2_asf" in EXTRA:
-        EXTRA["alos2_asf"].boundary.plot(ax=b, color=FAM["ALOS2"][1], lw=0.5, ls=":", alpha=0.8, zorder=4)
+    # 01-dic: sin las huellas ALOS-2 de ASF (no se usan en el artículo; recargaban el mapa)
     if "planet" in EXTRA:
         EXTRA["planet"].plot(ax=b, facecolor="#CC79A7", edgecolor="#8e3f6f", lw=0.3, alpha=0.45, zorder=5)
     if "vantor" in EXTRA:
-        EXTRA["vantor"].boundary.plot(ax=b, color="#4d4d4d", lw=0.4, alpha=0.7, zorder=5)
+        EXTRA["vantor"].boundary.plot(ax=b, color=VANTOR_COL, lw=0.5, alpha=0.9, zorder=5)
     for it in items:
         lab, col, ls = FAM[it["fam"]]
         geoms = getattr(it["geom"], "geoms", [it["geom"]])
@@ -255,29 +277,46 @@ def _fig(idioma):
         UMBRA.plot(ax=b, facecolor="#56B4E9", edgecolor="#0072B2", lw=0.4, alpha=0.7, zorder=6)
     b.add_patch(Rectangle((ZONA[0], ZONA[2]), ZONA[1] - ZONA[0], ZONA[3] - ZONA[2], fill=False, ec="#F0E442", lw=1.6, zorder=8))
     b.add_patch(Rectangle((ZONA[0], ZONA[2]), ZONA[1] - ZONA[0], ZONA[3] - ZONA[2], fill=False, ec="k", lw=0.4, zorder=8))
+    import matplotlib.patheffects as _pe
+    _halo = [_pe.withStroke(linewidth=2.2, foreground="white")]
+    for nom, (x_, y_) in CIUDADES.items():                    # puntos de referencia / reference towns
+        if WIN[0] < x_ < WIN[1] and WIN[2] < y_ < WIN[3]:
+            b.plot(x_, y_, "s", ms=3.2, mfc="white", mec="k", mew=0.7, zorder=9)
+            dy_ = -0.07 if nom in ("Caracas", "Valencia", "Maracay") else 0.07
+            b.text(x_ + 0.05, y_ + dy_, nom, fontsize=6.2, ha="left", va="center", zorder=9, path_effects=_halo)
+    if CTX.get("epicentros_usgs") is not None:                # rótulo de cada epicentro / label each epicentre
+        for _, e in CTX["epicentros_usgs"].iterrows():
+            _izq = "7.5" in str(e.get("magnitud", ""))              # el Mw 7,5 se rotula a la izquierda (no tapa la zona)
+            b.text(e.geometry.x + (-0.08 if _izq else 0.07), e.geometry.y + (0.12 if _izq else 0.1),
+                   str(e.get("magnitud", "")).replace(".", "," if idioma == "es" else "."), ha="right" if _izq else "left",
+                   fontsize=6.8, fontweight="bold", zorder=9, path_effects=_halo)
     b.set_xlim(WIN[0], WIN[1]); b.set_ylim(WIN[2], WIN[3]); b.set_aspect(1 / np.cos(np.radians(10.5)))
     b.set_xlabel(T("longitud", idioma)); b.set_ylabel(T("latitud", idioma)); b.tick_params(labelsize=6, length=2.5)
     h = [Line2D([], [], color=FAM[k][1], lw=1.2, ls=FAM[k][2], label=FAM[k][0]) for k in FAM if any(i["fam"] == k for i in items)]
     h += [Line2D([], [], color="0.3", lw=1.2, ls="-", label="ASC"), Line2D([], [], color="0.3", lw=1.2, ls=":", label="DESC")]
     if UMBRA is not None:
         h.append(plt.Rectangle((0, 0), 1, 1, fc="#56B4E9", ec="#0072B2", label=T("cv_umbra", idioma)))
-    if "alos2_asf" in EXTRA:
-        h.append(Line2D([], [], color=FAM["ALOS2"][1], lw=0.6, ls=":", label=T("cv_alos_asf", idioma)))
+
     if "planet" in EXTRA:
         h.append(plt.Rectangle((0, 0), 1, 1, fc="#CC79A7", ec="#8e3f6f", alpha=0.45, label=T("cv_planet", idioma)))
     if "vantor" in EXTRA:
-        h.append(Line2D([], [], color="#4d4d4d", lw=0.6, label=T("cv_vantor", idioma)))
-    h += [plt.Rectangle((0, 0), 1, 1, fc="none", ec="#F0E442", lw=1.6, label=T("cv_zona", idioma)),
+        h.append(Line2D([], [], color=VANTOR_COL, lw=0.8, label=T("cv_vantor", idioma)))
+    h += [Line2D([], [], ls="none", marker="s", ms=3.5, mfc="white", mec="k", label="Ciudad" if idioma == "es" else "Town"),
+          Line2D([], [], ls="none", marker="*", ms=8, mfc="#F0E442", mec="k", label="Epicentro (USGS)" if idioma == "es" else "Epicentre (USGS)"),
+          plt.Rectangle((0, 0), 1, 1, fc="none", ec="#F0E442", lw=1.6, label=T("cv_zona", idioma)),
           Line2D([], [], color="#B2182B", lw=0.8, ls="--", label=T("u_fallas", idioma) if "u_fallas" in TXT else "Faults (GEM)")]
     b.legend(handles=h, loc="upper center", bbox_to_anchor=(0.5, -0.08), ncol=4, fontsize=6.2, frameon=False)
     etiqueta_panel(b, "b", dx=-0.02, dy=1.01)
 
     # (c) geometría por sensor y dirección: una «rosa» por familia y dirección
-    c.set_xlim(0, 12); c.set_ylim(0, 3.0); c.set_aspect("equal"); c.axis("off")
     grupos = {}
     for it in items:
         if it["geo"]:
             grupos.setdefault((it["fam"], it["direc"]), it["geo"])
+    for u_ in GEOM_UMBRA:                                         # las dos Umbra usadas / the two Umbra scenes used
+        lado_ = {"left": "izq." if idioma == "es" else "left", "right": "der." if idioma == "es" else "right"}[u_["lado"]]
+        grupos[("UMBRA", f"{u_['direc']} · {lado_}")] = (u_["vuelo"], u_["mira"], u_["inc"])
+    c.set_xlim(0, 2 * len(grupos)); c.set_ylim(0, 3.0); c.set_aspect("equal"); c.axis("off")
     for k, ((fam, direc), (vuelo, mira, inc)) in enumerate(sorted(grupos.items())):
         x0, y0 = 1.0 + k * 2.0, 1.75
         col = FAM[fam][1]
@@ -287,12 +326,14 @@ def _fig(idioma):
         _flecha(c, x0, y0, mira, 0.5, color="0.25", lw=0.8, ls="--")
         texto = FAM[fam][0].split(" ·")[0] + "\n" + direc + " · " + T("cv_inc", idioma) + f" {inc:.0f}°"
         c.text(x0, y0 - 0.9, texto, fontsize=5.6, va="top", ha="center")
-    c.text(11.9, 2.8, "— " + T("cv_vuelo", idioma) + "    - - " + T("cv_mira", idioma), fontsize=5.8, color="0.25", ha="right")
+    c.text(2 * len(grupos) - 0.1, 2.8, "— " + T("cv_vuelo", idioma) + "    - - " + T("cv_mira", idioma), fontsize=5.8, color="0.25", ha="right")
     etiqueta_panel(c, "c", dx=0.0, dy=1.0)
     return fig
 
 
 TXT.setdefault("u_fallas", {"es": "Fallas activas (GEM)", "en": "Active faults (GEM)"})
+GEOM_UMBRA = geometria_umbra()
+print("Umbra (panel c):", [(g["fecha"], g["direc"], g["lado"], round(g["mira"]), round(g["inc"], 1)) for g in GEOM_UMBRA])
 for idioma in ("es", "en"):
     f = _fig(idioma)
     print(exportar(f, f"fig_cobertura_{idioma}", FIG, formatos=("pdf", "tiff", "png")))

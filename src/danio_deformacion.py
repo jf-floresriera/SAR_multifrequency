@@ -223,9 +223,10 @@ for idi in ("es", "en"):
     r0, r1, c0, c1 = int(max(r0, 0)), int(r1), int(max(c0, 0)), int(c1)
     sub = g[r0:r1, c0:c1]
     ext = (tr * (c0, r1))[0], (tr * (c1, r1))[0], (tr * (c0, r1))[1], (tr * (c0, r0))[1]
-    im = ax.imshow(sub, extent=ext, cmap=CMAPS["secuencial"], vmin=0, vmax=np.nanpercentile(sub, 98), interpolation="antialiased")
+    # gradiente en GRISES: no compite con los colores de las clases de daño / greys: does not clash with damage-class colours
+    im = ax.imshow(sub, extent=ext, cmap="Greys", vmin=0, vmax=np.nanpercentile(sub, 98), interpolation="antialiased", alpha=0.85)
     to = Transformer.from_crs(32619, crs, always_xy=True)
-    for cl, ms in (("sin_daño", 0.15), ("dañado", 0.6), ("destruido", 2.2)):
+    for cl, ms in (("sin_daño", 0.12), ("dañado", 0.7), ("destruido", 3.0)):
         s_ = E[E.clase == cl]; xx, yy = to.transform(s_.x.values, s_.y.values)
         ax.scatter(xx, yy, s=ms, c=COL[cl], lw=0, label=T_(cl.replace("_", " "), CLASES_EN[cl]), zorder=3)
     Fl = F.to_crs(crs)

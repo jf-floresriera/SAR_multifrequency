@@ -46,10 +46,13 @@ PASOS = [
     ("danio_coh",   "D Daño",       "danio_coherencia.py",          "Fig. 8 / Tabla 4: ΔCOH = coh pre − coh co, banda C vs L, por clase de daño (δ de Cliff, AUC)", "Fig. 8 / Table 4: ΔCOH C vs L by damage class"),
     ("banda_x",     "D Daño",       "banda_x_final.py",             "Fig. 9 + Tabla 3 + láminas de zonas: MISMO proceso que en la PC (descargar_alta + estadisticas_local) con la alineación de la PC", "Fig. 9 + Table 3 + zone sheets: SAME process as on the PC"),
     ("indices_x",   "D Daño",       "indices_banda_x.py",           "Fig. 9 / Tabla 3: índices de banda X por edificio (Lee, CV, GLCM), Kruskal–Wallis y δ de Cliff", "Fig. 9 / Table 3: X-band per-building indices, Kruskal–Wallis and Cliff's δ"),
+    ("cobertura_coh", "C InSAR",    "coherencia_cobertura.py",      "Fig. 7: coherencia por banda (C, L) y cobertura del suelo (ESA WorldCover)", "Fig. 7: coherence by band and land cover"),
+    ("danio_deform", "D Daño",      "danio_deformacion.py",         "Fig. 10: daño vs distancia a la falla y gradiente LOS (regresión logística, AUC con validación espacial)", "Fig. 10: damage vs fault distance and LOS gradient"),
+    ("tabla3",      "E Salida",     "tabla3_deteccion.py",          "Tabla 3: detección de daño por banda (ΔCOH C/L + índices X)", "Table 3: damage detection by band"),
     ("exportar",    "E Salida",     "exportar_figuras_github.py",   "Preparar figuras para GitHub (sin Planet/Esri)",     "Prepare figures for GitHub (no Planet/Esri)"),
 ]
 IDS = [p[0] for p in PASOS]
-SIEMPRE = {"hyp3_estado", "descargas", "exportar", "auditoria", "qc", "mosaico", "comparacion", "insar_metricas", "tablas", "inventario", "cobertura", "presismico", "verif_iono", "optico", "indices_x", "danio_coh", "banda_x", "nisar_borde"}     # idempotentes por diseño: se pueden correr siempre / idempotent: safe to always run
+SIEMPRE = {"hyp3_estado", "descargas", "exportar", "auditoria", "qc", "mosaico", "comparacion", "insar_metricas", "tablas", "inventario", "cobertura", "presismico", "verif_iono", "optico", "indices_x", "danio_coh", "banda_x", "nisar_borde", "cobertura_coh", "danio_deform", "tabla3"}     # idempotentes por diseño: se pueden correr siempre / idempotent: safe to always run
 
 # Hecho ANTES de este cuaderno (19-nov-2026), con la evidencia encontrada en Drive. Es evidencia de que el paso
 # se ejecutó, no una verificación del contenido de sus salidas. / Done BEFORE this notebook, with Drive evidence.

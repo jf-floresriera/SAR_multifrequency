@@ -16,10 +16,10 @@
 </p>
 
 <p align="center">
-  <img src="https://img.shields.io/badge/figuras%20listas-4%20%2F%2010-2a9d8f?style=for-the-badge" alt="Figuras">
+  <img src="https://img.shields.io/badge/figuras%20listas-6%20%2F%2010-2a9d8f?style=for-the-badge" alt="Figuras">
   <img src="https://img.shields.io/badge/en%20curso-4-e9c46a?style=for-the-badge" alt="En curso">
-  <img src="https://img.shields.io/badge/sin%20c%C3%B3digo-2-e76f51?style=for-the-badge" alt="Sin código">
-  <img src="https://img.shields.io/badge/tablas-2%20%2F%203-2a9d8f?style=for-the-badge" alt="Tablas">
+  <img src="https://img.shields.io/badge/sin%20c%C3%B3digo-0-2a9d8f?style=for-the-badge" alt="Sin código">
+  <img src="https://img.shields.io/badge/tablas-3%20%2F%203-2a9d8f?style=for-the-badge" alt="Tablas">
 </p>
 
 > 🇪🇸 **De la falla a la fachada:** observaciones SAR multifrecuencia (bandas C, L y X) y ópticas de alta resolución del doblete sísmico del 24 de junio de 2026 en Venezuela, a lo largo de la costa de La Guaira. Flujo reproducible con datos abiertos para la sección especial de *Seismological Research Letters* **2026 Venezuela, Colombia and Panama Earthquakes**.
@@ -31,8 +31,8 @@
 ## 🧭 Estado del artículo / *Paper status* · 01-dic-2026
 
 ```text
-Figuras (texto principal)  ████████░░░░░░░░░░░░  4 listas · 4 en curso · 2 sin código
-Tablas                     █████████████░░░░░░░  2 listas · 1 por unir
+Figuras (texto principal)  ████████████░░░░░░░░  6 listas · 4 por regenerar con la paleta final
+Tablas                     ████████████████████  3 listas
 Banda X (alineación+Fig.9) ████████████████████  terminado
 Mosaico NISAR ASC          ████████████████████  corregido y regenerado
 Paletas                    ████████████████████  elegidas: roma_r · romaO · batlow
@@ -47,16 +47,16 @@ Manuscrito                 ███░░░░░░░░░░░░░░�
 | 4 | LOS C vs L · *LOS* | 🟡 | regenerar con roma_r (mosaico NISAR ASC ya corregido) |
 | 5 | Este/Vertical C y L, L − C · *East/Up* | 🟡 | regenerar tras el arreglo NISAR · GNSS CCS1 |
 | 6 | Perfil C vs L (validación cruzada) · *Profile* | ✅ | escalón de 300 mm corregido |
-| 7 | Coherencia por banda y cobertura del suelo · *Coherence by land cover* | ⬜ | **código nuevo** (WorldCover) |
+| 7 | Coherencia por banda y cobertura del suelo · *Coherence by land cover* | ✅ | — |
 | 8 | Pérdida de coherencia C vs L por clase de daño · *ΔCOH* | ✅ | — |
 | 9 | Índices de banda X por edificio (Umbra 48° y 27°) · *X-band indices* | ✅ | — |
-| 10 | Daño vs deformación y distancia a la falla · *Damage vs deformation* | ⬜ | **código nuevo** (regresión logística, AUC) |
+| 10 | Daño vs deformación y distancia a la falla · *Damage vs deformation* | ✅ | — |
 
 | Tabla | Contenido | Estado |
 |:---:|---|:---:|
 | 1 | Datos · *Data* | ✅ |
 | 2 | Procesamiento · *Processing* | ✅ |
-| 3 | Detección de daño por banda (ΔCOH C/L + índices X) · *Damage detection by band* | 🟡 unir |
+| 3 | Detección de daño por banda (ΔCOH C/L + índices X) · *Damage detection by band* | ✅ |
 | S1–S4 | Calidad, mosaicos, comparación con UCSD, ΔCOH completa | ✅ |
 
 ---
@@ -69,6 +69,8 @@ Manuscrito                 ███░░░░░░░░░░░░░░�
 | 🧩 **NISAR** | Productos con corrección ionosférica ≈ UCSD (MAD 13–20 mm). Franja de 8 km mal desenvuelta en el borde este de T162A F007 → recortada; costura 148 → 28 mm. | Iono-corrected products ≈ UCSD; an 8 km mis-unwrapped swath-edge strip was trimmed. |
 | 📉 **ΔCOH** | Coherencia co-sísmica en banda L: 0,21 destruido · 0,41 dañado · 0,55 sin daño. La banda L separa mejor el colapso (δ 0,25–0,32) que la C (0,15–0,19). | L-band separates collapse better than C-band. |
 | 🏚️ **Banda X** | 1 429 edificios (68 destruidos). Umbra 27°: CV local δ = −0,40 y fracción de sombra δ = −0,34 (p_Holm < 0,001). **Sin alinear, el signo se invierte** (+0,18). | Destroyed buildings look more homogeneous and less shadowed; without alignment the result flips. |
+| 🧱 **Daño vs deformación** | La distancia a la falla y el gradiente LOS no predicen el daño edificio por edificio (AUC 0,47–0,52 con validación espacial): manda la vulnerabilidad y el sitio. Por eso hace falta la banda X y la coherencia. | Fault distance and LOS gradient do not predict building damage (spatial-CV AUC ≈ 0.5). |
+| 🌳 **Coherencia** | En bosque la banda L conserva coherencia útil en el 60 % de los píxeles frente al 28 % de la C; en zonas urbanas la C es más alta (7 vs 12 días). | L-band keeps forest coherence; C-band higher in urban areas. |
 | 📐 **Alineación** | Umbra ↔ Vantor a 0,35 m: desfases sistemáticos por escena (48°: +151…+195 E, −75…−86 N m; 27°: −40…+35 E, +90…+120 N m); error residual ≈ 5 m en terreno plano y 20–29 m en ladera urbana. | Systematic per-scene offsets; ≈ 5 m residual on flat ground. |
 
 <table>

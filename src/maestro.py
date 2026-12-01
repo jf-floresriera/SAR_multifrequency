@@ -42,13 +42,14 @@ PASOS = [
     ("optico",      "D Daño",       "optico_explorar.py",           "E: zonas más dañadas y exploración de Vantor/Planet; el autor elige (seleccion_optico.csv)", "E: most damaged zones; author picks optical scenes"),
     ("vantor",      "D Daño",       "vantor_buscar.py",             "Óptico ~0,4 m ANTES/DESPUÉS (Vantor abierto) por sitio",  "~0.4 m optical PRE/POST (Vantor open data) per site"),
     ("danio_sitios", "D Daño",      "umbra_planet_sitios.py",       "Umbra × Planet por sitio (Fig. 8 y suplemento)",     "Umbra × Planet per site (Fig. 8 and supplement)"),
+    ("nisar_borde", "C InSAR",      "nisar_borde.py",               "Recorte de 10 km del borde este de NISAR T162A F007 (desenvolvimiento erróneo; quita el escalón del mosaico ASC)", "Trim 10 km NISAR T162A F007 east swath edge (unwrapping error; removes the ASC mosaic step)"),
     ("danio_coh",   "D Daño",       "danio_coherencia.py",          "Fig. 8 / Tabla 4: ΔCOH = coh pre − coh co, banda C vs L, por clase de daño (δ de Cliff, AUC)", "Fig. 8 / Table 4: ΔCOH C vs L by damage class"),
     ("banda_x",     "D Daño",       "banda_x_final.py",             "Fig. 9 + Tabla 3 + láminas de zonas: MISMO proceso que en la PC (descargar_alta + estadisticas_local) con la alineación de la PC", "Fig. 9 + Table 3 + zone sheets: SAME process as on the PC"),
     ("indices_x",   "D Daño",       "indices_banda_x.py",           "Fig. 9 / Tabla 3: índices de banda X por edificio (Lee, CV, GLCM), Kruskal–Wallis y δ de Cliff", "Fig. 9 / Table 3: X-band per-building indices, Kruskal–Wallis and Cliff's δ"),
     ("exportar",    "E Salida",     "exportar_figuras_github.py",   "Preparar figuras para GitHub (sin Planet/Esri)",     "Prepare figures for GitHub (no Planet/Esri)"),
 ]
 IDS = [p[0] for p in PASOS]
-SIEMPRE = {"hyp3_estado", "descargas", "exportar", "auditoria", "qc", "mosaico", "comparacion", "insar_metricas", "tablas", "inventario", "cobertura", "presismico", "verif_iono", "optico", "indices_x", "danio_coh", "banda_x"}     # idempotentes por diseño: se pueden correr siempre / idempotent: safe to always run
+SIEMPRE = {"hyp3_estado", "descargas", "exportar", "auditoria", "qc", "mosaico", "comparacion", "insar_metricas", "tablas", "inventario", "cobertura", "presismico", "verif_iono", "optico", "indices_x", "danio_coh", "banda_x", "nisar_borde"}     # idempotentes por diseño: se pueden correr siempre / idempotent: safe to always run
 
 # Hecho ANTES de este cuaderno (19-nov-2026), con la evidencia encontrada en Drive. Es evidencia de que el paso
 # se ejecutó, no una verificación del contenido de sus salidas. / Done BEFORE this notebook, with Drive evidence.

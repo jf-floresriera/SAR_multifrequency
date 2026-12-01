@@ -1,5 +1,5 @@
 <!-- Versión de trabajo en español. El envío a SRL es en inglés (manuscrito_SRL_en.md); mantener ambas sincronizadas.
-     Borrador 01-dic-2026: Datos, Métodos y Resultados redactados con las cifras de los análisis (ver docs/notas_procesamiento.md).
+     Borrador 01-dic-2026: Introducción, Datos, Métodos, Resultados, Discusión y Conclusiones redactados con las cifras de los análisis (ver docs/notas_procesamiento.md).
      [VERIFICAR] = dato que hay que confirmar antes del envío. -->
 # De la falla a la fachada: observaciones SAR multifrecuencia (bandas C, L y X) y ópticas de alta resolución del doblete sísmico del 24 de junio de 2026 en Venezuela, a lo largo de la costa de La Guaira
 
@@ -11,10 +11,13 @@
 *(≤ 300 palabras, un párrafo — se escribe al final)*
 
 ## Introducción
-- Doblete Mw 7,2 + 7,5 del 24 de junio de 2026, sistema de fallas San Sebastián–Boconó, daños en La Guaira.
-- Productos rápidos ya publicados (ESA, NASA/JPL NISAR, JAXA, USGS, Scripps/UCSD, LUZ GNSS+DInSAR).
-- Vacío: ningún estudio combina bandas C, L y X y óptico de forma cuantitativa de la falla al edificio.
-- Objetivos y estructura.
+Los sismos de rumbo someros que rompen cerca de zonas urbanas costeras combinan dos problemas que la teledetección suele abordar por separado: medir la deformación del terreno a lo largo de la falla y localizar el daño en los edificios. La interferometría de radar de apertura sintética (InSAR) resuelve el primero con precisión milimétrica sobre cientos de kilómetros (Rosen et al., 2000) y, a través de la pérdida de coherencia entre pares de imágenes, ofrece además una primera aproximación al segundo (Fielding et al., 2005; Yun et al., 2015). La validación cuantitativa de estos mapas de daño sigue siendo un tema abierto (O'Donnell et al., 2025), y las secuencias recientes, como el doblete de Kahramanmaraş de 2023, han mostrado el valor de combinar varias geometrías de adquisición para separar eventos sucesivos (Tong et al., 2023).
+
+La longitud de onda condiciona lo que cada sensor puede ver. La banda C, con revisitas cortas, pierde coherencia rápidamente en la vegetación, mientras que la banda L penetra el dosel y conserva la señal en terrenos boscosos y abruptos (Zebker y Villasenor, 1992; Seppi et al., 2022; Villarroya-Carpio et al., 2022), a costa de una mayor sensibilidad a la ionosfera, que debe corregirse (Gomba et al., 2016; Nagaoka et al., 2025). En el otro extremo, el radar de muy alta resolución en banda X resuelve edificios individuales y permite reconocer el colapso incluso con una sola imagen posterior al evento (Brunner et al., 2010; Wang et al., 2022; Macchiarulo et al., 2024), aunque su geolocalización y su radiometría requieren cuidado. Las revisiones del tema coinciden en que ningún sensor por sí solo cubre todas las escalas del problema (Dell'Acqua y Gamba, 2012; Plank, 2014; Ge et al., 2020; Rao et al., 2023).
+
+El doblete sísmico del 24 de junio de 2026 en la costa central de Venezuela ofrece una oportunidad poco común para comparar estas escalas sobre un mismo evento. El sismo fue registrado en banda C por Sentinel-1, en banda L por NISAR y ALOS-2, y en banda X por imágenes spotlight de Umbra liberadas como datos abiertos, junto con imágenes ópticas submétricas anteriores y posteriores al sismo. Scripps Institution of Oceanography/UC San Diego publicó mapas rápidos del desplazamiento en la línea de vista (ver Datos y recursos), pero no conocemos un análisis que compare cuantitativamente las tres bandas desde la deformación de la falla hasta el daño de cada edificio.
+
+En este trabajo abordamos tres preguntas: (1) cuánto difieren las bandas C y L al medir el desplazamiento cosísmico y por qué; (2) qué banda y qué observable detectan mejor el daño urbano; y (3) si el daño a escala de edificio se relaciona con la deformación medida por InSAR o con la distancia a la falla. Primero describimos los datos y la armonización del procesamiento, luego presentamos la comparación entre bandas, la detección de daño y la relación entre daño y deformación, y finalmente discutimos qué aporta cada banda a la respuesta rápida ante sismos.
 
 ## Datos
 
@@ -22,9 +25,9 @@
 El 24 de junio de 2026 un doblete sísmico de rumbo afectó la costa central de Venezuela: un sismo Mw 7,2 a las 22:04:31 UTC con epicentro en 10,371° N, 68,556° O, seguido 33 s después por un Mw 7,5 a las 22:05:04 UTC en 10,596° N, 67,221° O, ambos a 10 km de profundidad según el Servicio Geológico de los Estados Unidos (USGS; ver Datos y recursos). El segundo evento se localizó frente a la costa del estado La Guaira, junto a la traza costa afuera de la falla de San Sebastián (Fig. 1), y los daños más graves se concentraron entre Catia La Mar y Caraballeda.
 
 ### Radar de apertura sintética
-Usamos tres longitudes de onda de radar (Tabla 1; Fig. 2). En **banda C** (λ = 5,55 cm), dos pares cosísmicos de Sentinel-1 con 7 días de separación (18–25 de junio), uno ascendente (órbita 033) y uno descendente (órbita 025), procesados con el servicio HyP3 de la Alaska Satellite Facility (INSAR_GAMMA; Hogenson et al., 2020) a 40 m. En **banda L** (λ = 23,8 cm), los productos interferométricos geocodificados (GUNW) de NISAR de cuatro pasadas cosísmicas: 162A (13–25 de junio), 061A (18–30 de junio), 054D (17–29 de junio) y 126D (22 de junio–4 de julio), con 12 días de separación y entre 1 y 10 días posteriores al sismo. Para medir la pérdida de coherencia usamos además pares **previos** al sismo con la misma geometría: Sentinel-1 6–18 y 13–18 de junio, y NISAR 162A (1–13 de junio), 061A (6–18 de junio) y 126D (10–22 de junio). Como referencia externa en banda L incluimos en el suplemento los desplazamientos de ALOS-2 y NISAR procesados por Scripps Institution of Oceanography/UC San Diego (UCSD; ver Datos y recursos), que no han pasado revisión por pares y, en el caso de ALOS-2, no tienen corrección ionosférica.
+Usamos tres longitudes de onda de radar (Tabla 1; Fig. 2). En banda C (λ = 5,55 cm), dos pares cosísmicos de Sentinel-1 con 7 días de separación (18–25 de junio), uno ascendente (órbita 033) y uno descendente (órbita 025), procesados con el servicio HyP3 de la Alaska Satellite Facility (INSAR_GAMMA; Hogenson et al., 2020) a 40 m. En banda L (λ = 23,8 cm), los productos interferométricos geocodificados (GUNW) de NISAR de cuatro pasadas cosísmicas: 162A (13–25 de junio), 061A (18–30 de junio), 054D (17–29 de junio) y 126D (22 de junio–4 de julio), con 12 días de separación y entre 1 y 10 días posteriores al sismo. Para medir la pérdida de coherencia usamos además pares previos al sismo con la misma geometría: Sentinel-1 6–18 y 13–18 de junio, y NISAR 162A (1–13 de junio), 061A (6–18 de junio) y 126D (10–22 de junio). Como referencia externa en banda L incluimos en el suplemento los desplazamientos de ALOS-2 y NISAR procesados por Scripps Institution of Oceanography/UC San Diego (UCSD; ver Datos y recursos), que no han pasado revisión por pares y, en el caso de ALOS-2, no tienen corrección ionosférica.
 
-En **banda X** (λ = 3,1 cm) usamos imágenes spotlight de Umbra del programa de datos abiertos (26 adquisiciones entre el 26 de junio y el 2 de julio; todas posteriores al sismo). Para el análisis por edificio seleccionamos las dos escenas que cubren la costa entre Catia La Mar y Caraballeda con geometrías complementarias: 30 de junio 16:11 UTC (órbita descendente, mirada a la izquierda, incidencia 48,4°, desviación de acimut [squint] 29°) y 2 de julio 03:52 UTC (ascendente, mirada a la derecha, incidencia 26,8°, squint 10°). Usamos el producto GEC (geocodificado al elipsoide, amplitud de 8 bits, 0,31 m de píxel); no existe en el catálogo abierto ningún par de Umbra con geometría repetida, por lo que la banda X no admite interferometría en este evento.
+En banda X (λ = 3,1 cm) usamos imágenes spotlight de Umbra del programa de datos abiertos (26 adquisiciones entre el 26 de junio y el 2 de julio; todas posteriores al sismo). Para el análisis por edificio seleccionamos las dos escenas que cubren la costa entre Catia La Mar y Caraballeda con geometrías complementarias: 30 de junio 16:11 UTC (órbita descendente, mirada a la izquierda, incidencia 48,4°, desviación de acimut [squint] 29°) y 2 de julio 03:52 UTC (ascendente, mirada a la derecha, incidencia 26,8°, squint 10°). Usamos el producto GEC (geocodificado al elipsoide, amplitud de 8 bits, 0,31 m de píxel); no existe en el catálogo abierto ningún par de Umbra con geometría repetida, por lo que la banda X no admite interferometría en este evento.
 
 ### Óptico y daño de referencia
 Para interpretar el daño usamos dos imágenes ópticas de Vantor de acceso abierto: 21 de marzo de 2026 (antes del sismo; 0,42 m; 3 % de nubes) y 29 de junio de 2026 (después; 0,48 m) (ver Datos y recursos). El daño de referencia por edificio combina la clasificación del Equipo Humanitario de OpenStreetMap (HOTOSM) y el servicio de cartografía de emergencia Copernicus (activación EMSR884) en tres clases: destruido, dañado y sin daño. En la franja costera analizada hay 46 136 edificios: 415 destruidos, 5749 dañados y 39 972 sin daño. Esta referencia es en parte automática y contiene ruido de etiqueta, lo que tratamos como limitación.
@@ -67,7 +70,7 @@ La banda L conserva mucha más coherencia en la vegetación (Fig. 7). En bosque,
 La pérdida de coherencia es mayor en los edificios destruidos en todas las pasadas (Fig. 8; Tabla 3). La banda L separa mejor el colapso: δ de Cliff de destruido frente a sin daño = 0,26–0,32 (AUC = 0,63–0,66), frente a 0,15–0,19 (AUC = 0,57–0,60) en banda C. Ninguna banda distingue bien los edificios dañados de los intactos (|δ| ≤ 0,05).
 
 ### Daño a escala de edificio en banda X
-En las cinco ventanas co-registradas hay 1429 edificios de referencia (68 destruidos, 266 dañados y 1095 sin daño). Los edificios destruidos aparecen más homogéneos y con menos sombra que los intactos (Fig. 9; Tabla 3), en línea con la pérdida de los dobles rebotes y de la sombra que producen las fachadas en pie (Brunner et al., 2010). En la escena de 27°, el CV local tiene δ = −0,40 (IC 95 %: −0,51 a −0,29; AUC = 0,70) y la fracción de sombra δ = −0,34 (−0,47 a −0,20; AUC = 0,67), ambos con p de Holm < 0,001. La escena de 48° muestra el mismo patrón, más débil: fracción de sombra δ = −0,22 (−0,36 a −0,06). **Sin co-registro, el resultado se invierte o desaparece:** el CV local de la escena de 27° pasa de −0,40 a +0,18 y la fracción de sombra de −0,34 a +0,34.
+En las cinco ventanas co-registradas hay 1429 edificios de referencia (68 destruidos, 266 dañados y 1095 sin daño). Los edificios destruidos aparecen más homogéneos y con menos sombra que los intactos (Fig. 9; Tabla 3), en línea con la pérdida de los dobles rebotes y de la sombra que producen las fachadas en pie (Brunner et al., 2010). En la escena de 27°, el CV local tiene δ = −0,40 (IC 95 %: −0,51 a −0,29; AUC = 0,70) y la fracción de sombra δ = −0,34 (−0,47 a −0,20; AUC = 0,67), ambos con p de Holm < 0,001. La escena de 48° muestra el mismo patrón, más débil: fracción de sombra δ = −0,22 (−0,36 a −0,06). Sin co-registro, el resultado se invierte o desaparece: el CV local de la escena de 27° pasa de −0,40 a +0,18 y la fracción de sombra de −0,34 a +0,34.
 
 ### Detección de daño por banda
 Al reunir las tres bandas (Tabla 3), la capacidad para separar los edificios destruidos aumenta con la resolución y la longitud de onda adecuada: banda C 0,57–0,60, banda L 0,63–0,66 y banda X 0,67–0,70 (AUC de separación).
@@ -76,13 +79,20 @@ Al reunir las tres bandas (Tabla 3), la capacidad para separar los edificios des
 Dentro de la franja costera, ni la distancia a la falla ni el gradiente de deformación explican qué edificios se dañaron (Fig. 10). La proporción de edificios dañados alcanza 15–16 % entre 1 y 2 km de la falla, frente a ≈ 9 % a menos de 1 km, y la de destruidos no supera el 1,5 % en ningún intervalo. Con validación cruzada espacial, el AUC es 0,47–0,53 para todos los modelos (distancia, gradiente en banda C, gradiente en banda L y sus combinaciones), es decir, equivalente al azar. La proporción dañada incluso disminuye donde el gradiente es mayor, lo que interpretamos como un sesgo de muestreo: los píxeles de las zonas más dañadas se decorrelan y quedan fuera de la máscara de coherencia.
 
 ## Discusión
-- Qué resuelve cada banda: C (detalle, urbano, ventana corta), L (vegetación, relieve, campo de desplazamiento, mejor ΔCOH), X (fachada, textura por edificio, solo después del sismo).
-- La deformación medible con InSAR no predice el daño por edificio (Fig. 10): dominan la sacudida, los efectos de sitio y la vulnerabilidad → para el daño se necesitan coherencia y banda X ("de la falla a la fachada").
-- Importancia del co-registro en banda X (inversión del resultado sin alinear).
-- Limitaciones: UCSD sin revisión por pares; ALOS-2 sin corrección ionosférica; NISAR provisional; ventanas temporales distintas (1–10 días tras el sismo); Vertical mal resuelta; Umbra GEC sin σ⁰ calibrado ni par previo; daño de referencia con ruido de etiqueta; rango corto de distancias a la falla.
-- Implicaciones para la respuesta rápida.
+Las bandas C y L describen el mismo campo de desplazamiento cosísmico a lo largo de la costa, y el acuerdo casi exacto entre Sentinel-1 ascendente y NISAR descendente en el perfil de la Figura 6 es una validación independiente, porque ambos sensores difieren en longitud de onda, órbita y lado de mirada. Las diferencias aparecen al descomponer el movimiento: la componente Este es coherente entre bandas, pero la Vertical está mal resuelta con las geometrías y la cobertura común disponibles, un resultado que coincide con el de UCSD. Parte de las diferencias restantes puede deberse a que las ventanas incluyen entre 1 y 10 días posteriores al sismo, de modo que una fracción de la señal en banda L podría ser posísmica temprana.
+
+La coherencia explica buena parte de lo que cada banda puede medir. En la vegetación la banda L conserva coherencia útil en el doble de píxeles que la banda C, como se espera por su mayor penetración (Seppi et al., 2022), mientras que en las zonas urbanas y el suelo desnudo la banda C, con una separación temporal más corta, es más coherente. Esta complementariedad tiene una consecuencia práctica: la banda L es preferible para el campo de desplazamiento en las laderas boscosas de la cordillera de la Costa, y la banda C para el detalle en los centros urbanos cuando la revisita es corta.
+
+Para el daño, la pérdida de coherencia separa mejor el colapso en banda L que en banda C, pero ninguna de las dos distingue los edificios dañados de los intactos. A escala de edificio, la banda X aporta la mejor separación con índices simples de una sola fecha: los edificios destruidos pierden la sombra y la variabilidad que producen las fachadas en pie, en línea con trabajos que usan radar de muy alta resolución y aprendizaje automático para el mismo fin (Macchiarulo et al., 2024). La progresión del AUC de separación de la banda C a la L y a la X resume el argumento del artículo: lo que es suficiente para medir la falla no lo es para ver la fachada.
+
+El co-registro de la banda X resultó crítico. La Umbra GEC estaba desplazada 100–250 m respecto de la imagen óptica, y sin corregir ese desfase los índices por edificio invierten su signo. La precisión de la geolocalización es una limitación conocida incluso en los sensores de banda C y L (Yunjun et al., 2022), y en los productos de muy alta resolución sin corrección de relieve el error supera el tamaño de los edificios. Recomendamos por ello informar siempre el desfase aplicado y un análisis de sensibilidad como el que presentamos.
+
+La ausencia de relación entre el daño y la deformación (Fig. 10) debe interpretarse con cuidado. Dentro de la franja costera, a menos de unos 8 km de la falla, ni la distancia ni el gradiente del desplazamiento en la línea de vista predicen qué edificios se dañaron cuando el modelo se evalúa con validación cruzada espacial. Esto es coherente con que el daño responda sobre todo a la sacudida, a los efectos de sitio y a la vulnerabilidad de cada estructura, y no a la deformación estática de decenas de milímetros por kilómetro. Además, el rango de distancias es corto y las zonas más dañadas pierden coherencia y quedan fuera del cálculo del gradiente, por lo que el resultado no descarta una relación a escala regional.
+
+Este análisis tiene limitaciones. Los productos de UCSD no han pasado revisión por pares y los de ALOS-2 carecen de corrección ionosférica; los productos de NISAR son provisionales; la componente Vertical está mal resuelta; la Umbra GEC abierta no está calibrada radiométricamente y no tiene una imagen previa con la misma geometría; y el daño de referencia es en parte automático, con ruido de etiqueta. Aun así, la combinación de coherencia en banda L para cubrir grandes áreas con radar de banda X dirigido a los sectores críticos, siempre con un co-registro verificado, ofrece una ruta práctica para la evaluación rápida de daño tras futuros sismos en la región.
 
 ## Conclusiones
+Las bandas C y L registran de forma consistente el desplazamiento cosísmico del doblete de 2026 en la costa de La Guaira, y su acuerdo en el perfil costero constituye una validación cruzada independiente; la componente Vertical, en cambio, no queda bien resuelta con los datos disponibles. La banda L conserva coherencia en la vegetación donde la banda C la pierde, y separa mejor el colapso mediante la pérdida de coherencia. La banda X, con índices simples de una sola fecha, ofrece la mejor separación a escala de edificio, siempre que la imagen esté co-registrada. Finalmente, la deformación medida por InSAR no predice el daño edificio por edificio, lo que subraya la necesidad de observables propios del daño para pasar de la falla a la fachada.
 
 ## Datos y recursos (Data and Resources)
 *(todas las URL con mes y año de último acceso)*
@@ -111,9 +121,13 @@ Crameri, F. (2018). *Scientific colour maps* [Software]. Zenodo. https://doi.org
 
 Crameri, F., Shephard, G. E., & Heron, P. J. (2020). The misuse of colour in science communication. *Nature Communications, 11*, Artículo 5444. https://doi.org/10.1038/s41467-020-19160-7
 
+Dell'Acqua, F., & Gamba, P. (2012). Remote sensing and earthquake damage assessment: Experiences, limits, and perspectives. *Proceedings of the IEEE, 100*(10), 2876–2890. https://doi.org/10.1109/JPROC.2012.2196404
+
 Efron, B. (1979). Bootstrap methods: Another look at the jackknife. *The Annals of Statistics, 7*(1), 1–26. https://doi.org/10.1214/aos/1176344552
 
 Fielding, E. J., Talebian, M., Rosen, P. A., Nazari, H., Jackson, J. A., Ghorashi, M., & Walker, R. (2005). Surface ruptures and building damage of the 2003 Bam, Iran, earthquake mapped by satellite synthetic aperture radar interferometric correlation. *Journal of Geophysical Research: Solid Earth, 110*(B3), B03302. https://doi.org/10.1029/2004JB003299
+
+Ge, P., Gokon, H., & Meguro, K. (2020). A review on synthetic aperture radar-based building damage assessment in disasters. *Remote Sensing of Environment, 240*, Artículo 111693. https://doi.org/10.1016/j.rse.2020.111693
 
 Gomba, G., Parizzi, A., De Zan, F., Eineder, M., & Bamler, R. (2016). Toward operational compensation of ionospheric effects in SAR interferograms: The split-spectrum method. *IEEE Transactions on Geoscience and Remote Sensing, 54*(3), 1446–1461. https://doi.org/10.1109/TGRS.2015.2481079
 
@@ -127,7 +141,21 @@ Kruskal, W. H., & Wallis, W. A. (1952). Use of ranks in one-criterion variance a
 
 Lee, J.-S. (1980). Digital image enhancement and noise filtering by use of local statistics. *IEEE Transactions on Pattern Analysis and Machine Intelligence, PAMI-2*(2), 165–168. https://doi.org/10.1109/TPAMI.1980.4766994
 
+Macchiarulo, V., Giardina, G., Milillo, P., Aktas, Y. D., & Whitworth, M. R. Z. (2024). Integrating post-event very high resolution SAR imagery and machine learning for building-level earthquake damage assessment. *Bulletin of Earthquake Engineering, 23*(12), 5021–5047. https://doi.org/10.1007/s10518-024-01877-1
+
+Nagaoka, S., Takada, Y., & Morishita, Y. (2025). Improved application of the split-spectrum method to L-band interferograms for ionospheric phase mitigation: A practical recipe. *Earth, Planets and Space, 77*(1), Artículo 82. https://doi.org/10.1186/s40623-025-02206-9
+
+O'Donnell, T. M., Zimmaro, P., Fielding, E. J., & Stewart, J. P. (2025). Quantitative validation of NASA ARIA damage proxy maps for detection of ground displacement from surface fault rupture from the 2019 Ridgecrest earthquake sequence. *Earthquake Spectra, 41*(5), 3273–3298. https://doi.org/10.1177/87552930251377727
+
+Plank, S. (2014). Rapid damage assessment by means of multi-temporal SAR—A comprehensive review and outlook to Sentinel-1. *Remote Sensing, 6*(6), 4870–4906. https://doi.org/10.3390/rs6064870
+
+Rao, A., Jung, J., Silva, V., Molinario, G., & Yun, S.-H. (2023). Earthquake building damage detection based on synthetic-aperture-radar imagery and machine learning. *Natural Hazards and Earth System Sciences, 23*(2), 789–807. https://doi.org/10.5194/nhess-23-789-2023
+
 Roberts, D. R., Bahn, V., Ciuti, S., Boyce, M. S., Elith, J., Guillera-Arroita, G., Hauenstein, S., Lahoz-Monfort, J. J., Schröder, B., Thuiller, W., Warton, D. I., Wintle, B. A., Hartig, F., & Dormann, C. F. (2017). Cross-validation strategies for data with temporal, spatial, hierarchical, or phylogenetic structure. *Ecography, 40*(8), 913–929. https://doi.org/10.1111/ecog.02881
+
+Rosen, P. A., Hensley, S., Joughin, I. R., Li, F. K., Madsen, S. N., Rodríguez, E., & Goldstein, R. M. (2000). Synthetic aperture radar interferometry. *Proceedings of the IEEE, 88*(3), 333–382. https://doi.org/10.1109/5.838084
+
+Seppi, S. A., López-Martinez, C., & Joseau, M. J. (2022). Assessment of L-band SAOCOM InSAR coherence and its comparison with C-band: A case study over managed forests in Argentina. *Remote Sensing, 14*(22), Artículo 5652. https://doi.org/10.3390/rs14225652
 
 Studholme, C., Hill, D. L. G., & Hawkes, D. J. (1999). An overlap invariant entropy measure of 3D medical image alignment. *Pattern Recognition, 32*(1), 71–86. https://doi.org/10.1016/S0031-3203(98)00091-0
 
@@ -135,15 +163,21 @@ Styron, R., & Pagani, M. (2020). The GEM Global Active Faults Database. *Earthqu
 
 Tomczak, M., & Tomczak, E. (2014). The need to report effect size estimates revisited: An overview of some recommended measures of effect size. *Trends in Sport Sciences, 1*(21), 19–25.
 
+Tong, X., Wang, Y., & Chen, S. (2023). Coseismic deformation of the 2023 Türkiye earthquake doublet from Sentinel-1 InSAR and implications for earthquake hazard. *Seismological Research Letters, 95*(2A), 574–583. https://doi.org/10.1785/0220230282
+
+Villarroya-Carpio, A., Lopez-Sanchez, J. M., & Engdahl, M. E. (2022). Sentinel-1 interferometric coherence as a vegetation index for agriculture. *Remote Sensing of Environment, 280*, Artículo 113208. https://doi.org/10.1016/j.rse.2022.113208
+
+Wang, C., Zhang, Y., Xie, T., Guo, L., Chen, S., Li, J., & Shi, F. (2022). A detection method for collapsed buildings combining post-earthquake high-resolution optical and synthetic aperture radar images. *Remote Sensing, 14*(5), Artículo 1100. https://doi.org/10.3390/rs14051100
+
 Wright, T. J., Parsons, B. E., & Lu, Z. (2004). Toward mapping surface deformation in three dimensions using InSAR. *Geophysical Research Letters, 31*(1), L01607. https://doi.org/10.1029/2003GL018827
 
 Yun, S.-H., Hudnut, K., Owen, S., Webb, F., Simons, M., Sacco, P., Gurrola, E., Manipon, G., Liang, C., Fielding, E., Milillo, P., Hua, H., & Coletta, A. (2015). Rapid damage mapping for the 2015 Mw 7.8 Gorkha earthquake using synthetic aperture radar data from COSMO–SkyMed and ALOS-2 satellites. *Seismological Research Letters, 86*(6), 1549–1556. https://doi.org/10.1785/0220150152
 
+Yunjun, Z., Fattahi, H., Pi, X., Rosen, P., Simons, M., Agram, P., & Aoki, Y. (2022). Range geolocation accuracy of C-/L-band SAR and its implications for operational stack coregistration. *IEEE Transactions on Geoscience and Remote Sensing, 60*, Artículo 5227219. https://doi.org/10.1109/TGRS.2022.3168509
+
 Zanaga, D., Van De Kerchove, R., Daems, D., De Keersmaecker, W., Brockmann, C., Kirches, G., Wevers, J., Cartus, O., Santoro, M., Fritz, S., Lesiv, M., Herold, M., Tsendbazar, N.-E., Xu, P., Ramoino, F., & Arino, O. (2022). *ESA WorldCover 10 m 2021 v200* [Conjunto de datos]. Zenodo. https://doi.org/10.5281/zenodo.7254221
 
 Zebker, H. A., & Villasenor, J. (1992). Decorrelation in interferometric radar echoes. *IEEE Transactions on Geoscience and Remote Sensing, 30*(5), 950–959. https://doi.org/10.1109/36.175330
-
-*Para la Introducción y la Discusión (por citar en el texto):* Dell'Acqua, F., & Gamba, P. (2012). Remote sensing and earthquake damage assessment: Experiences, limits, and perspectives. *Proceedings of the IEEE, 100*(10), 2876–2890. https://doi.org/10.1109/JPROC.2012.2196404 · Ge, P., Gokon, H., & Meguro, K. (2020). A review on synthetic aperture radar-based building damage assessment in disasters. *Remote Sensing of Environment, 240*, Artículo 111693. https://doi.org/10.1016/j.rse.2020.111693 · Plank, S. (2014). Rapid damage assessment by means of multi-temporal SAR—A comprehensive review and outlook to Sentinel-1. *Remote Sensing, 6*(6), 4870–4906. https://doi.org/10.3390/rs6064870 · Rosen, P. A., Hensley, S., Joughin, I. R., Li, F. K., Madsen, S. N., Rodríguez, E., & Goldstein, R. M. (2000). Synthetic aperture radar interferometry. *Proceedings of the IEEE, 88*(3), 333–382. https://doi.org/10.1109/5.838084
 
 ## Pies de figura
 *(borradores automáticos en `*_pie_es.txt`)*

@@ -226,10 +226,10 @@ def _fig(idioma):
     aplicar_estilo(7)
     asp = (WIN[1] - WIN[0]) * np.cos(np.radians((WIN[2] + WIN[3]) / 2)) / (WIN[3] - WIN[2])
     h_map = 168.0 / asp                                     # mm: mapa a todo el ancho (figura de suplemento)
-    H = h_map + 76.0
+    H = h_map + 64.0
     fig = plt.figure(figsize=(180 / 25.4, H / 25.4))
-    b = fig.add_axes([9 / 180, 66 / H, 168 / 180, h_map / H])
-    c = fig.add_axes([4 / 180, 2 / H, 172 / 180, 36 / H])
+    b = fig.add_axes([9 / 180, 56 / H, 168 / 180, h_map / H])
+    c = fig.add_axes([4 / 180, 0 / H, 172 / 180, 34 / H])
     a = b.inset_axes([0.735, 0.585, 0.26, 0.41])            # localizador sobre el mar, sin tapar la zona / locator over the sea
     a.set_zorder(20)                                      # por encima de los rótulos del mapa / above map labels
 

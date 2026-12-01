@@ -324,8 +324,8 @@ def _fig(idioma):
         c.text(x0, y0 + 0.82, "N", fontsize=5, ha="center", color="0.5")
         _flecha(c, x0, y0, vuelo, 0.7, color=col, lw=1.4)
         _flecha(c, x0, y0, mira, 0.5, color="0.25", lw=0.8, ls="--")
-        texto = FAM[fam][0].split(" ·")[0] + "\n" + direc + " · " + T("cv_inc", idioma) + f" {inc:.0f}°"
-        c.text(x0, y0 - 0.9, texto, fontsize=5.6, va="top", ha="center")
+        texto = FAM[fam][0].split(" ·")[0] + "\n" + direc + "\n" + T("cv_inc", idioma) + f" {inc:.0f}°"     # 3 líneas: no se montan
+        c.text(x0, y0 - 0.88, texto, fontsize=5.4, va="top", ha="center", linespacing=1.1)
     c.text(2 * len(grupos) - 0.1, 2.8, "— " + T("cv_vuelo", idioma) + "    - - " + T("cv_mira", idioma), fontsize=5.8, color="0.25", ha="right")
     etiqueta_panel(c, "c", dx=0.0, dy=1.0)
     return fig

@@ -908,7 +908,7 @@ class Explorador:
         for sp in ax.spines.values():
             sp.set_linewidth(0.4)
         if c["img"] is not None:
-            ax.imshow(c["img"], cmap="gray" if c["sar"] else None, extent=ext, interpolation="nearest")
+            ax.imshow(c["img"], cmap="gray" if c["sar"] else None, extent=ext, interpolation="antialiased")   # promedia al reducir: sin «sal y pimienta» del speckle / area-average when downsampling
             if len(dv_):
                 ed = dv_[[not (g.geom_type == "Polygon" and len(g.exterior.coords) == 7) for g in dv_.geometry]]   # sin hexágonos
                 if len(ed):
@@ -1276,7 +1276,7 @@ class Explorador:
                     sp.set_linewidth(0.4)
                 ext = [cx - L_ / 2, cx + L_ / 2, cy - L_ / 2, cy + L_ / 2]
                 if c["img"] is not None:
-                    ax.imshow(c["img"], cmap="gray" if c["sar"] else None, extent=ext, interpolation="nearest")
+                    ax.imshow(c["img"], cmap="gray" if c["sar"] else None, extent=ext, interpolation="antialiased")   # promedia al reducir: sin «sal y pimienta» del speckle / area-average when downsampling
                     if dcont.value and len(dv_):
                         dv_.boundary.plot(ax=ax, color="#FF2A00", linewidth=0.6)
                 else:

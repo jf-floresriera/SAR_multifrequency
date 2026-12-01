@@ -219,20 +219,21 @@ def pruebas(T):
     return R.sort_values(["umbra", "alineacion", "orden"], ascending=[True, True, False]).drop(columns="orden")
 
 
-def _ejes_geograficos(ax, x0, y0, lado, idi):
+def _ejes_geograficos(ax, x0, y0, lado, idi, ultima=True):
     """Marcas de latitud (izquierda) y longitud (abajo) en grados decimales, como en los mapas del artículo; el panel está en
     metros UTM 19N locales (0..lado) y la convergencia de meridianos en 1 km es despreciable."""
     from pyproj import Transformer
     inv = Transformer.from_crs(32619, 4326, always_xy=True); dir_ = Transformer.from_crs(4326, 32619, always_xy=True)
     lon0, lat1 = inv.transform(x0, y0); lon1, lat0 = inv.transform(x0 + lado, y0 - lado)
-    paso = 0.002 if lado <= 600 else 0.004
+    paso = 0.002 if lado <= 800 else 0.004
     lons = np.arange(np.ceil(lon0 / paso) * paso, lon1, paso); lats = np.arange(np.ceil(lat0 / paso) * paso, lat1, paso)
     lc, la = (lon0 + lon1) / 2, (lat0 + lat1) / 2
     ax.set_xticks([dir_.transform(v, la)[0] - x0 for v in lons]); ax.set_xticklabels([f"{v:.3f}" for v in lons])
     ax.set_yticks([y0 - dir_.transform(lc, v)[1] for v in lats]); ax.set_yticklabels([f"{v:.3f}" for v in lats])
     ax.tick_params(labelsize=5.5, length=2, pad=1)
     plt_ = ax.figure
-    ax.set_xlabel("Longitud (°)" if idi == "es" else "Longitude (°)", fontsize=6, labelpad=1)
+    if ultima:
+        ax.set_xlabel("Longitud (°)" if idi == "es" else "Longitude (°)", fontsize=6, labelpad=1)
 
 
 def lamina(LAM, salida, contornos=True):
@@ -252,7 +253,8 @@ def lamina(LAM, salida, contornos=True):
         cols = (["Antes (Vantor 21-mar-2026)", "Después (Vantor 29-jun-2026)", "Umbra 48° izq. (30-jun)", "Umbra 27° der. (2-jul)"]
                 if idi == "es" else ["Before (Vantor 21 Mar 2026)", "After (Vantor 29 Jun 2026)", "Umbra 48° left (30 Jun)",
                                      "Umbra 27° right (2 Jul)"])
-        fig, axs = plt.subplots(len(LAM), 4, figsize=(7.2, 2.0 * len(LAM) + (0.45 if contornos else 0.25)), squeeze=False)
+        H = 1.80 * len(LAM) + 0.25 + (0.55 if contornos else 0.3)       # filas juntas: solo el espacio de las marcas de longitud
+        fig, axs = plt.subplots(len(LAM), 4, figsize=(7.2, H), squeeze=False)
         for i, L in enumerate(LAM):
             lado = L["lado_m"]; x0, y0 = L["x0"], L["y0"]
             for j, (ax, im) in enumerate(zip(axs[i], L["img"])):
@@ -267,11 +269,11 @@ def lamina(LAM, salida, contornos=True):
                 if i == 0:
                     ax.set_title(cols[j], fontsize=6.5, pad=3)
             # rótulo: zona y tamaño (izquierda), coordenadas (dentro), escala
-            _ejes_geograficos(axs[i, 0], x0, y0, lado, idi)
+            _ejes_geograficos(axs[i, 0], x0, y0, lado, idi, ultima=(i == len(LAM) - 1))
             axs[i, 0].set_ylabel(f"{L['sitio']} · {lado:.0f} × {lado:.0f} m\n" + ("Latitud (°)" if idi == "es" else "Latitude (°)"),
                                  fontsize=6.5, labelpad=2)
             axs[i, 0].yaxis.label.set_fontweight("normal")
-            esc = 100 if lado <= 600 else 200                            # barra de escala / scale bar
+            esc = 100 if lado <= 800 else 200                            # barra de escala / scale bar
             axs[i, 0].plot([0.04 * lado, 0.04 * lado + esc], [0.94 * lado] * 2, color="white", lw=2.2, solid_capstyle="butt",
                            path_effects=[pe.withStroke(linewidth=3.4, foreground="black")])
             axs[i, 0].text(0.04 * lado, 0.905 * lado, f"{esc} m", color="white", fontsize=6.3, va="bottom", path_effects=halo)
@@ -281,7 +283,8 @@ def lamina(LAM, salida, contornos=True):
                                 for c in CLASES], loc="lower center", ncol=3, fontsize=7, frameon=False,
                        title="Clase de daño (HOTOSM / Copernicus EMS)" if idi == "es" else "Damage class (HOTOSM / Copernicus EMS)",
                        title_fontsize=7)
-        fig.tight_layout(rect=(0, 0.05 if contornos else 0, 1, 1), h_pad=0.6, w_pad=0.25)
+        fig.subplots_adjust(left=0.105, right=0.995, top=1 - 0.22 / H, bottom=((0.62 if contornos else 0.32) / H),
+                            hspace=0.13, wspace=0.03)
         rutas += guardar_formatos(fig, str(salida / f"{base}_{idi}"))
         plt.close(fig)
     return rutas

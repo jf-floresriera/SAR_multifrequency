@@ -25,6 +25,7 @@ _sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)) if "__file__" in 
 RAIZ = globals().get("RAIZ", "/content/drive/My Drive/InSAR_LaGuaira_Resultados/GUAIRA-SAR")
 COH_MIN = float(globals().get("COH_MIN", 0.3))
 BLOQUE_KM = float(globals().get("BLOQUE_KM", 2.0))
+REUSAR = bool(globals().get("REUSAR", False))          # True: reutiliza edificios_variables.csv (solo rehacer figura/estadística)
 OUT = f"{RAIZ}/03_resultados/danio_deformacion"; FIG = f"{RAIZ}/04_figuras"
 os.makedirs(OUT, exist_ok=True)
 CLASES = ["destruido", "dañado", "sin_daño"]
@@ -58,9 +59,13 @@ from shapely.geometry import Point
 todas = unary_union(F.geometry.values)
 ss = F[F["name"].astype(str).str.contains("San Sebasti", case=False, na=False)]
 ss_u = unary_union(ss.geometry.values) if len(ss) else todas
-pts = [Point(a, b) for a, b in zip(E.x, E.y)]
-E["dist_falla_km"] = [todas.distance(p) / 1000 for p in pts]
-E["dist_san_sebastian_km"] = [ss_u.distance(p) / 1000 for p in pts]
+_csv = f"{OUT}/edificios_variables.csv"
+if REUSAR and os.path.exists(_csv):
+    E = pd.read_csv(_csv); print("   (variables por edificio reutilizadas / reused)")
+else:
+    pts = [Point(a, b) for a, b in zip(E.x, E.y)]
+    E["dist_falla_km"] = [todas.distance(p) / 1000 for p in pts]
+    E["dist_san_sebastian_km"] = [ss_u.distance(p) / 1000 for p in pts]
 
 # ------------------------------------------------------------------ 3) gradiente LOS por banda
 import rasterio
@@ -109,7 +114,8 @@ GR = {}
 for b, (fl, fc, lab) in PRODUCTOS.items():
     g, tr, crs = gradiente(fl, fc)
     GR[b] = (g, tr, crs)
-    E[f"grad_{b}_mm_km"] = muestrear(g, tr, crs)
+    if not (REUSAR and f"grad_{b}_mm_km" in E):
+        E[f"grad_{b}_mm_km"] = muestrear(g, tr, crs)
     print(f"   gradiente {b} ({lab}): {np.isfinite(E[f'grad_{b}_mm_km']).mean():.0%} de los edificios con dato · mediana "
           f"{np.nanmedian(E[f'grad_{b}_mm_km']):.1f} mm/km")
 E["danio"] = (E.clase != "sin_daño").astype(int)
@@ -212,8 +218,8 @@ def por_intervalos(v, objetivo, bordes):
 VENT = (-67.06, -66.84, 10.585, 10.625)                              # costa Catia La Mar – Caraballeda
 for idi in ("es", "en"):
     T_ = (lambda es, en: es if idi == "es" else en)
-    fig = plt.figure(figsize=(7.2, 4.6))
-    gsp = fig.add_gridspec(2, 3, height_ratios=[0.62, 1], hspace=0.38, wspace=0.42, left=0.07, right=0.99, top=0.97, bottom=0.1)
+    fig = plt.figure(figsize=(7.2, 3.95))
+    gsp = fig.add_gridspec(2, 3, height_ratios=[0.56, 1], hspace=0.30, wspace=0.42, left=0.07, right=0.99, top=0.975, bottom=0.115)
     # (a) mapa: gradiente L + edificios destruidos + fallas
     ax = fig.add_subplot(gsp[0, :])
     g, tr, crs = GR["L"]
@@ -224,7 +230,9 @@ for idi in ("es", "en"):
     sub = g[r0:r1, c0:c1]
     ext = (tr * (c0, r1))[0], (tr * (c1, r1))[0], (tr * (c0, r1))[1], (tr * (c0, r0))[1]
     # gradiente en GRISES: no compite con los colores de las clases de daño / greys: does not clash with damage-class colours
-    im = ax.imshow(sub, extent=ext, cmap="Greys", vmin=0, vmax=np.nanpercentile(sub, 98), interpolation="antialiased", alpha=0.85)
+    from matplotlib.colors import ListedColormap
+    _morado = ListedColormap(matplotlib.colormaps["Purples"](np.linspace(0.08, 0.95, 256)))   # claro → morado oscuro
+    im = ax.imshow(sub, extent=ext, cmap=_morado, vmin=0, vmax=np.nanpercentile(sub, 98), interpolation="antialiased")
     to = Transformer.from_crs(32619, crs, always_xy=True)
     for cl, ms in (("sin_daño", 0.12), ("dañado", 0.7), ("destruido", 3.0)):
         s_ = E[E.clase == cl]; xx, yy = to.transform(s_.x.values, s_.y.values)
@@ -234,7 +242,8 @@ for idi in ("es", "en"):
     ax.set_xlim(ext[0], ext[1]); ax.set_ylim(ext[2], ext[3]); ax.set_xticks([]); ax.set_yticks([]); ax.set_aspect("equal")
     cax = ax.inset_axes([0.60, 0.88, 0.22, 0.05])                  # barra sobre el mar / colour bar over the sea
     cb = fig.colorbar(im, cax=cax, orientation="horizontal"); cb.ax.tick_params(labelsize=5.5, length=2, pad=1)
-    cb.set_label(T_("Gradiente LOS banda L (mm/km)", "L-band LOS gradient (mm/km)"), fontsize=6, labelpad=1)
+    cb.set_label(T_("Gradiente LOS banda L (mm/km)", "L-band LOS gradient (mm/km)"), fontsize=6, labelpad=1,
+                 bbox=dict(fc="white", ec="none", pad=0.5, alpha=0.85))
     ax.legend(loc="upper left", fontsize=6, markerscale=4, frameon=False, ncol=3, bbox_to_anchor=(0.0, 1.0), handletextpad=0.2, columnspacing=0.8)
     etiqueta_panel(ax, "a")
     # (b) fracción dañada vs distancia a la falla

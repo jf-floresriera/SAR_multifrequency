@@ -311,12 +311,12 @@ def figura_indices(T, R, salida, res_txt):
                 ax.set_xticklabels([f"{c.replace('_', ' ') if idi == 'es' else CLASES_EN[c]}\nn={len(d)}" for c, d in zip(CLASES, datos)], fontsize=5.5)
                 s0 = R[(R.umbra == k) & (R.alineacion == "sin_alinear") & (R.clave == rr.clave)]
                 d0 = f" ({'sin alinear' if idi == 'es' else 'unaligned'} {s0.delta_destruido_vs_sin.iloc[0]:+.2f})" if len(s0) else ""
-                ax.set_title(f"{rr.indice if idi == 'es' else rr.index}\nδ = {rr.delta_destruido_vs_sin:+.2f}{d0}\n"
-                             f"ε² = {rr.epsilon2:.3f} · p_Holm = {rr.p_holm:.1e}", fontsize=5.8)
+                ax.set_title(f"{rr['indice'] if idi == 'es' else rr['index']}\nδ = {rr.delta_destruido_vs_sin:+.2f}{d0}\n"
+                             f"ε² = {rr.epsilon2:.3f} · p_Holm " + (f"= {rr.p_holm:.1e}" if rr.p_holm >= 1e-4 else "< 1e-04"), fontsize=5.8)
                 ax.tick_params(labelsize=5.5)
             axs[i, 0].set_ylabel(UMB[k][0 if idi == "es" else 1], fontsize=7)
         fig.suptitle(f"Índices de banda X por edificio — δ de Cliff destruido vs sin daño (PRELIMINAR, {res_txt})" if idi == "es" else
-                     f"X-band per-building indices — Cliff's δ destroyed vs undamaged (PRELIMINARY, {res_txt})", fontsize=7.5, x=0.01, ha="left")
+                     f"X-band per-building indices — Cliff's δ destroyed vs undamaged (PRELIMINARY, {res_txt.replace('píxel', 'pixel')})", fontsize=7.5, x=0.01, ha="left")
         fig.tight_layout()
         rutas += guardar_formatos(fig, str(salida / f"fig_indices_x_local_{idi}"))
         plt.close(fig)

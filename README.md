@@ -16,8 +16,8 @@
 </p>
 
 <p align="center">
-  <img src="https://img.shields.io/badge/figuras%20listas-3%20%2F%2010-2a9d8f?style=for-the-badge" alt="Figuras">
-  <img src="https://img.shields.io/badge/en%20curso-5-e9c46a?style=for-the-badge" alt="En curso">
+  <img src="https://img.shields.io/badge/figuras%20listas-4%20%2F%2010-2a9d8f?style=for-the-badge" alt="Figuras">
+  <img src="https://img.shields.io/badge/en%20curso-4-e9c46a?style=for-the-badge" alt="En curso">
   <img src="https://img.shields.io/badge/sin%20c%C3%B3digo-2-e76f51?style=for-the-badge" alt="Sin código">
   <img src="https://img.shields.io/badge/tablas-2%20%2F%203-2a9d8f?style=for-the-badge" alt="Tablas">
 </p>
@@ -31,10 +31,11 @@
 ## 🧭 Estado del artículo / *Paper status* · 01-dic-2026
 
 ```text
-Figuras (texto principal)  ██████░░░░░░░░░░░░░░  3 listas · 5 en curso · 2 sin código
+Figuras (texto principal)  ████████░░░░░░░░░░░░  4 listas · 4 en curso · 2 sin código
 Tablas                     █████████████░░░░░░░  2 listas · 1 por unir
 Banda X (alineación+Fig.9) ████████████████████  terminado
-Mosaico NISAR ASC          ████████████████░░░░  corregido · regenerando figuras
+Mosaico NISAR ASC          ████████████████████  corregido y regenerado
+Paletas                    ████████████████████  elegidas: roma_r · romaO · batlow
 Manuscrito                 ███░░░░░░░░░░░░░░░░░  esquema
 ```
 
@@ -42,10 +43,10 @@ Manuscrito                 ███░░░░░░░░░░░░░░�
 |:---:|---|:---:|---|
 | 1 | Ubicación: Sudamérica, región, costa · *Location* | ✅ | rótulo «Guyana» |
 | 2 | Cobertura de sensores + línea de tiempo · *Coverage + timeline* | 🟡 | recorte 9,5–12,3°N, recuadro, huellas ALOS-2 |
-| 3 | Franjas C vs L · *Fringes* | 🟡 | elegir paleta (vik / **roma_r** / bam) |
-| 4 | LOS C vs L · *LOS* | 🟡 | paleta · mosaico NISAR ASC regenerándose |
+| 3 | Franjas C vs L · *Fringes* | 🟡 | regenerar con la paleta final (roma_r / romaO) |
+| 4 | LOS C vs L · *LOS* | 🟡 | regenerar con roma_r (mosaico NISAR ASC ya corregido) |
 | 5 | Este/Vertical C y L, L − C · *East/Up* | 🟡 | regenerar tras el arreglo NISAR · GNSS CCS1 |
-| 6 | Perfil C vs L (validación cruzada) · *Profile* | 🟡 | regenerar (escalón de 300 mm ya corregido) |
+| 6 | Perfil C vs L (validación cruzada) · *Profile* | ✅ | escalón de 300 mm corregido |
 | 7 | Coherencia por banda y cobertura del suelo · *Coherence by land cover* | ⬜ | **código nuevo** (WorldCover) |
 | 8 | Pérdida de coherencia C vs L por clase de daño · *ΔCOH* | ✅ | — |
 | 9 | Índices de banda X por edificio (Umbra 48° y 27°) · *X-band indices* | ✅ | — |
@@ -163,6 +164,7 @@ python estadisticas_local.py --carpeta <CARPETA>                    # registro, 
 | Banda X | UTM 19N, 0,35 m/píxel · dB relativos (GEC de 8 bits) | relative dB |
 | Hora | UTC (local = UTC − 4 h) | — |
 | Figuras | ES y EN · pdf, eps, tiff, png · sin título interno (SRL) | — |
+| Paletas | roma_r (desplazamiento) · romaO (fase) · batlow (coherencia) · gris (Umbra) · Okabe-Ito (daño) | Crameri, CVD-safe |
 
 ## 🙏 Atribución / *Attribution*
 

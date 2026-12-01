@@ -45,8 +45,10 @@ try:
         # 30-nov: se adopta lo que pide docs/ESTILO_FIGURAS.md: «vik» recortada 15–85 % (azul = −, rojo = +; apta para
         # daltónicos) y «romaO» para la fase. Pie: "colour map truncated 15–85 %". Adopt vik 15–85 % and romaO (CVD-safe).
         # PALETA_DIV=roma_r (multicolor), bam (diseño inicial), cork… · vik se recorta 15–85 %; las demás 5–95 %
-        "divergente": recortar(getattr(_cm, os.environ.get("PALETA_DIV", "vik")),
-                               *((0.15, 0.85) if os.environ.get("PALETA_DIV", "vik") == "vik" else (0.05, 0.95))),
+        # 01-dic: DECISIÓN FINAL del autor = opción B (roma_r 5–95 % · romaO · batlow), elegida comparando con datos reales
+        # (04_figuras/variantes/comparacion_paletas/opciones_paletas_completas). Pie: "colour map roma (reversed), truncated 5–95 %".
+        "divergente": recortar(getattr(_cm, os.environ.get("PALETA_DIV", "roma_r")),
+                               *((0.15, 0.85) if os.environ.get("PALETA_DIV", "roma_r") == "vik" else (0.05, 0.95))),
         "secuencial": _cm.batlow,    # coherencia, retrodispersión, elevación
         "ciclico": getattr(_cm, os.environ.get("PALETA_CICLICA", "romaO")),   # fase envuelta / wrapped phase
         "relieve": _cm.grayC,        # sombreado / mapa base tenue

@@ -1,0 +1,354 @@
+# -*- coding: utf-8 -*-
+"""
+ESTADÍSTICAS EN LA PC TRAS ALINEAR (Umbra ↔ óptico) / Statistics on a local PC after alignment
+================================================================================================
+Usa, por zona, el recorte de ALTA resolución (`alinear_local.py descargar_alta`, 0,35 m/píxel, en <carpeta>/alta/<SITIO>) o, si
+no existe, el de 1 m (`descargar`), y los desfases guardados con `ajustar`/`alinear` (<carpeta>/alineacion_manual_local.json).
+La capa de daño se lee de Drive para escritorio (o --drive).
+
+  python estadisticas_local.py --carpeta E:\\guaira_local
+  python estadisticas_local.py --carpeta E:\\guaira_local --lado 1000 --drive "D:\\Mi unidad\\InSAR_LaGuaira_Resultados\\GUAIRA-SAR"
+
+1) CALIDAD DEL CO-REGISTRO por sitio y Umbra (va en Métodos):
+   desfase aplicado (ΔE, ΔN); correlación de bordes (NCC de magnitud de Sobel, óptico vs SAR, a ~2 m) e información mutua
+   normalizada (NMI; Studholme et al., 1999) SIN mover y ALINEADO; desfase residual en 4 cuadrantes (correlación de bordes,
+   paso 5 m) → RMSE de registro = incertidumbre de la alineación.
+2) ÍNDICES DE BANDA X POR EDIFICIO (mismos que indices_banda_x.py / Fig. 9): σ medio, p90, CV local, fracción brillante y de
+   sombra, GLCM (entropía, contraste, homogeneidad, disimilitud), tras filtro de Lee de ~2,5 m (5 px a 0,5 m en Colab;
+   7 px a 0,35 m aquí), en la huella + MARGEN.
+3) PRUEBAS: Kruskal–Wallis (3 clases) con tamaño de efecto ε² (Tomczak y Tomczak, 2014) y p corregido por Holm (1979) entre
+   índices; δ de Cliff (Cliff, 1993) destruido vs sin daño y dañado vs sin daño con IC 95 % bootstrap; AUC = (δ + 1)/2.
+4) SENSIBILIDAD A LA ALINEACIÓN: las mismas pruebas con desfase 0 (sin alinear) → cuánto cambia δ al alinear.
+
+Salidas en <carpeta>/estadisticas/: registro_alineacion_{es,en}.csv · indices_edificios.csv · tabla_x_kruskal_cliff_{es,en}.csv ·
+sensibilidad_alineacion.csv · lamina_sitios_alineados_{es,en} · fig_indices_x_local_{es,en} (pdf, eps, tiff, png).
+Resultados PRELIMINARES locales; la Fig. 9 / Tabla 3 definitivas salen en Colab (P("indices_x")) con el mismo
+alineacion_manual.json fusionado en Drive.
+"""
+import argparse
+import ast
+import gc
+import sys
+from pathlib import Path
+
+import numpy as np
+import pandas as pd
+
+for _s in (sys.stdout, sys.stderr):
+    try:
+        _s.reconfigure(encoding="utf-8", errors="replace")
+    except Exception:
+        pass
+AQUI = Path(__file__).resolve().parent
+sys.path.insert(0, str(AQUI))
+import alinear_local as A  # noqa: E402
+
+CLASES = ["destruido", "dañado", "sin_daño"]
+CLASES_EN = {"destruido": "destroyed", "dañado": "damaged", "sin_daño": "undamaged"}
+COL = {"destruido": "#D55E00", "dañado": "#E69F00", "sin_daño": "#0072B2"}
+UMB = {"umbra1": ("Umbra 48° izq.", "Umbra 48° left"), "umbra2": ("Umbra 27° der.", "Umbra 27° right")}
+
+# Funciones de indices_banda_x.py (lee, glcm, cliff_delta, magnitud) sin ejecutar ese script, que corre en Colab sobre Drive.
+_mod = ast.parse((AQUI / "indices_banda_x.py").read_text(encoding="utf-8"))
+_ns = {"np": np, "N_BOOT": 2000}
+for _n in _mod.body:
+    if (isinstance(_n, ast.Assign) and any(getattr(t, "id", "") == "INDICES" for t in _n.targets)) or \
+            (isinstance(_n, ast.FunctionDef) and _n.name in ("lee", "glcm", "cliff_delta", "magnitud")):
+        exec(compile(ast.Module([_n], []), "indices_banda_x.py", "exec"), _ns)
+lee, glcm, cliff_delta, magnitud, INDICES = _ns["lee"], _ns["glcm"], _ns["cliff_delta"], _ns["magnitud"], _ns["INDICES"]
+
+
+def nmi(a, b, bins=32):
+    """Información mutua normalizada (H(A)+H(B))/H(A,B): 1 = independientes, 2 = idénticas."""
+    m = (a > 0) & (b > 0)
+    if m.sum() < 100:
+        return np.nan
+    j, _, _ = np.histogram2d(a[m], b[m], bins=bins)
+    j = j / j.sum(); pa, pb = j.sum(1), j.sum(0)
+    H = lambda p: -(p[p > 0] * np.log(p[p > 0])).sum()
+    return float((H(pa) + H(pb)) / H(j.ravel()))
+
+
+def desfases(car, S):
+    f, todo, previo = A._json(car)
+    out = {}
+    for s in S:
+        for k in ("umbra1", "umbra2"):
+            url = A.CAPAS[k][0]
+            v = (todo.get(s, {}) or {}).get(url) or (previo.get(s, {}) or {}).get(url)
+            if v:
+                out[(s, k)] = (int(v["dE"]), int(v["dN"]), v.get("origen", ""))
+    return out
+
+
+def edificios(drive):
+    import geopandas as gpd
+    lon0, lat0, lon1, lat1 = A.CAJA
+    f = Path(drive) / "01_datos_crudos" / "danio_referencia" / "danio_referencia.gpkg"
+    if not f.exists():
+        sys.exit(f"No encuentro la capa de daño: {f}\nIndique --drive con la carpeta GUAIRA-SAR (Drive para escritorio).")
+    ed = gpd.read_file(f, layer="edificios_danio", bbox=(lon0 - 0.02, lat0 - 0.02, lon1 + 0.02, lat1 + 0.02)).to_crs(32619)
+    ed = ed[ed.clase.isin(CLASES)].explode(index_parts=False)
+    ed = ed[[not (g.geom_type == "Polygon" and len(g.exterior.coords) == 7) for g in ed.geometry]]   # sin hexágonos de cuadrícula
+    ed = ed[(ed.area > 20) & (ed.area < 20000)].reset_index(drop=True)
+    ed["id_edificio"] = ed.index
+    ed["cen_x"] = ed.geometry.centroid.x; ed["cen_y"] = ed.geometry.centroid.y
+    return ed
+
+
+def procesar_sitio(car, s, lat, lon, OFF, ed, margen, usados):
+    """Todo lo de un sitio con SUS imágenes (alta resolución si existe): registro, índices (alineado y sin alinear) y recortes
+    para la lámina. Se libera la memoria al terminar."""
+    import rasterio
+    from rasterio.features import rasterize
+    from rasterio.transform import from_origin
+    D, tr, dir_ = A._datos(car, s)
+    PX = A.PX
+    r, c = A._rc(tr, lat, lon); h = int(A.LADO / 2 / PX); n = 2 * h
+    q = max(1, int(round(2 / PX)))
+    kl = max(3, int(round(2.5 / PX)) // 2 * 2 + 1)                 # filtro de Lee de ~2,5 m, impar / odd window
+    x0, y0 = tr * (c - h, r - h)
+
+    # 1) registro
+    reg = []
+    og = A._ventana(D["gris"], r, c, h); eo = A._bordes(og)[::q, ::q]
+    for k in ("umbra1", "umbra2"):
+        dE, dN, orig = OFF[(s, k)]
+        s0 = A._ventana(D[k], r, c, h); s1 = A._ventana(D[k], r, c, h, dE, dN)
+        res = []
+        for fr in (-1, 1):                                           # 4 cuadrantes / four quadrants
+            for fc in (-1, 1):
+                e_, n_ = A._auto(D, k, r + fr * h // 2, c + fc * h // 2, h // 2, (dE, dN), radio=30, ds=q)
+                res.append((e_ - dE, n_ - dN))
+        res = np.array(res, float)
+        reg.append(dict(sitio=s, umbra=k, resolucion_m=PX, dE_m=dE, dN_m=dN, desplazamiento_m=round(float(np.hypot(dE, dN)), 1),
+                        origen=orig, ncc_bordes_sin_mover=round(A._ncc(A._bordes(s0)[::q, ::q], eo), 3),
+                        ncc_bordes_alineado=round(A._ncc(A._bordes(s1)[::q, ::q], eo), 3),
+                        nmi_sin_mover=round(nmi(s0[::q, ::q], og[::q, ::q]), 4), nmi_alineado=round(nmi(s1[::q, ::q], og[::q, ::q]), 4),
+                        residuo_dE_cuadrantes=" ".join(f"{x:+.0f}" for x in res[:, 0]),
+                        residuo_dN_cuadrantes=" ".join(f"{x:+.0f}" for x in res[:, 1]),
+                        rmse_registro_m=round(float(np.sqrt((res ** 2).sum(1).mean())), 1)))
+
+    # 3) recortes para la lámina (≤ ~900 px) / downsampled crops for the sheet
+    d = max(1, n // 900)
+    lam = dict(sitio=s, lat=lat, lon=lon, lado_m=n * PX, x0=x0, y0=y0, px=PX,
+               img=[A._ventana(D["antes"], r, c, h)[::d, ::d], A._ventana(D["despues"], r, c, h)[::d, ::d]] +
+                   [A._ventana(D[k], r, c, h, *OFF[(s, k)][:2])[::d, ::d] for k in ("umbra1", "umbra2")],
+               off={k: OFF[(s, k)][:2] for k in ("umbra1", "umbra2")})
+    del D; gc.collect()
+
+    # 2) índices por edificio, con la amplitud original (sin estirar) / per-building indices on raw amplitude
+    lado = n * PX
+    dentro = (ed.cen_x >= x0) & (ed.cen_x < x0 + lado) & (ed.cen_y <= y0) & (ed.cen_y > y0 - lado) & ~ed.id_edificio.isin(usados)
+    en_v = ed[dentro]
+    usados |= set(en_v.id_edificio)
+    lam["edificios"] = en_v[["clase", "geometry"]].copy()
+    filas = []
+    for k in ("umbra1", "umbra2"):
+        with rasterio.open(dir_ / f"{k}.tif") as s_:
+            raw = s_.read(1).astype("float64")
+        for sin_al in (False, True):
+            dE, dN = (0, 0) if sin_al else OFF[(s, k)][:2]
+            amp = A._ventana(raw, r, c, h, dE, dN)
+            I = lee(np.where(amp > 0, amp ** 2, np.nan), k=kl)
+            db = 10 * np.log10(np.where(I > 0, I, np.nan))
+            p95, p10 = np.nanpercentile(db, 95), np.nanpercentile(db, 10)
+            for _, e in en_v.iterrows():
+                g = e.geometry.buffer(margen)
+                bx0, by0, bx1, by1 = g.bounds
+                c0 = max(int(np.floor((bx0 - x0) / PX)), 0); c1 = min(int(np.ceil((bx1 - x0) / PX)), n)
+                r0 = max(int(np.floor((y0 - by1) / PX)), 0); r1 = min(int(np.ceil((y0 - by0) / PX)), n)
+                if c1 - c0 < 3 or r1 - r0 < 3:
+                    continue
+                m = rasterize([(g, 1)], out_shape=(r1 - r0, c1 - c0), transform=from_origin(x0 + c0 * PX, y0 - r0 * PX, PX, PX),
+                              fill=0, dtype="uint8").astype(bool)
+                dbw, Iw = db[r0:r1, c0:c1], I[r0:r1, c0:c1]
+                m &= np.isfinite(dbw)
+                if m.sum() < 30:
+                    continue
+                v, vl = dbw[m], Iw[m]
+                fila = dict(sitio=s, umbra=k, alineacion="sin_alinear" if sin_al else "alineado", resolucion_m=PX,
+                            id_edificio=int(e.id_edificio), clase=e.clase, fuente=e.get("fuente", ""),
+                            area_m2=round(float(e.geometry.area), 1), n_pix=int(m.sum()),
+                            media_db=float(np.nanmean(v)), mediana_db=float(np.nanmedian(v)), p90_db=float(np.nanpercentile(v, 90)),
+                            cv=float(np.nanstd(vl) / max(np.nanmean(vl), 1e-12)), frac_brillante=float((v > p95).mean()),
+                            frac_sombra=float((v < p10).mean()))
+                fila.update(glcm(dbw, m))
+                filas.append(fila)
+        del raw; gc.collect()
+    print(f"   {s}: {len(en_v)} edificios / buildings · {PX} m/píxel · Lee {kl}×{kl}", flush=True)
+    return reg, filas, lam
+
+
+def pruebas(T):
+    from scipy.stats import kruskal
+    tab = []
+    for (k, al), Tu in T.groupby(["umbra", "alineacion"]):
+        bloque = []
+        for ind, (nes, nen) in INDICES.items():
+            g = [Tu.loc[Tu.clase == c, ind].dropna().values for c in CLASES]
+            if min(len(x) for x in g) < 5:
+                continue
+            H, p = kruskal(*g); N = sum(len(x) for x in g)
+            d1, l1, h1 = cliff_delta(g[0], g[2]); d2, l2, h2 = cliff_delta(g[1], g[2])
+            bloque.append(dict(umbra=k, alineacion=al, clave=ind, indice=nes, index=nen,
+                               n_destruido=len(g[0]), n_danado=len(g[1]), n_sin_dano=len(g[2]),
+                               mediana_destruido=np.median(g[0]), mediana_danado=np.median(g[1]), mediana_sin_dano=np.median(g[2]),
+                               H=H, p=p, epsilon2=(H - 3 + 1) / (N - 3),
+                               delta_destruido_vs_sin=d1, ic95_dest=f"[{l1:.2f}, {h1:.2f}]", auc_destruido=(d1 + 1) / 2,
+                               magnitud_dest=magnitud(d1)[0],
+                               delta_danado_vs_sin=d2, ic95_dan=f"[{l2:.2f}, {h2:.2f}]", auc_danado=(d2 + 1) / 2,
+                               magnitud_dan=magnitud(d2)[0]))
+        if bloque:                                                   # Holm entre índices / Holm across indices
+            ps = np.array([b["p"] for b in bloque]); o = np.argsort(ps); m = len(ps); adj = np.empty(m); run = 0
+            for i, j in enumerate(o):
+                run = max(run, min(1, (m - i) * ps[j])); adj[j] = run
+            for b, a in zip(bloque, adj):
+                b["p_holm"] = a
+            tab += bloque
+    R = pd.DataFrame(tab)
+    R["orden"] = R.delta_destruido_vs_sin.abs()
+    return R.sort_values(["umbra", "alineacion", "orden"], ascending=[True, True, False]).drop(columns="orden")
+
+
+def lamina(LAM, salida):
+    import matplotlib
+    matplotlib.use("Agg")
+    import matplotlib.pyplot as plt
+    from matplotlib.patches import Patch
+    from estilo_figuras import guardar_formatos
+    rutas = []
+    for idi in ("es", "en"):
+        cols = (["Antes (Vantor 21-mar)", "Después (Vantor 29-jun)", "Umbra 48° izq. (alineada)", "Umbra 27° der. (alineada)"]
+                if idi == "es" else ["Before (Vantor 21 Mar)", "After (Vantor 29 Jun)", "Umbra 48° left (aligned)", "Umbra 27° right (aligned)"])
+        fig, axs = plt.subplots(len(LAM), 4, figsize=(7.2, 1.85 * len(LAM) + 0.5), squeeze=False)
+        for i, L in enumerate(LAM):
+            lado = L["lado_m"]; x0, y0 = L["x0"], L["y0"]
+            for j, (ax, im) in enumerate(zip(axs[i], L["img"])):
+                ax.imshow(im, cmap="gray" if im.ndim == 2 else None, extent=(0, lado, lado, 0), interpolation="antialiased")
+                for cl in ("sin_daño", "dañado", "destruido"):
+                    for g in L["edificios"][L["edificios"].clase == cl].geometry:
+                        for p_ in getattr(g, "geoms", [g]):
+                            xx, yy = p_.exterior.xy
+                            ax.plot(np.array(xx) - x0, y0 - np.array(yy), color=COL[cl], lw=0.25 if cl == "sin_daño" else 0.45)
+                ax.set_xlim(0, lado); ax.set_ylim(lado, 0); ax.set_xticks([]); ax.set_yticks([])
+                if i == 0:
+                    ax.set_title(cols[j], fontsize=6.5)
+            txt = " · ".join(f"U{k[-1]} ΔE {L['off'][k][0]:+d} ΔN {L['off'][k][1]:+d} m" for k in ("umbra1", "umbra2"))
+            axs[i, 0].set_ylabel(f"{L['sitio']}\n{L['lat']:.4f}, {L['lon']:.4f}\n{txt}", fontsize=5.5)
+            axs[i, 0].plot([0.03 * lado, 0.03 * lado + 200], [0.96 * lado] * 2, color="w", lw=2)
+            axs[i, 0].text(0.03 * lado, 0.93 * lado, "200 m", color="w", fontsize=5.5)
+        fig.legend(handles=[Patch(fc="none", ec=COL[c], label=c.replace("_", " ") if idi == "es" else CLASES_EN[c]) for c in CLASES],
+                   loc="lower center", ncol=3, fontsize=6.5, frameon=False)
+        fig.tight_layout(rect=(0, 0.03, 1, 1), h_pad=0.3, w_pad=0.2)
+        rutas += guardar_formatos(fig, str(salida / f"lamina_sitios_alineados_{idi}"))
+        plt.close(fig)
+    return rutas
+
+
+def figura_indices(T, R, salida, res_txt):
+    import matplotlib
+    matplotlib.use("Agg")
+    import matplotlib.pyplot as plt
+    from estilo_figuras import guardar_formatos
+    rutas = []
+    Ra = R[R.alineacion == "alineado"]
+    umbras = [k for k in ("umbra1", "umbra2") if k in set(Ra.umbra)]
+    for idi in ("es", "en"):
+        fig, axs = plt.subplots(len(umbras), 4, figsize=(7.2, 2.3 * len(umbras) + 0.4), squeeze=False)
+        for i, k in enumerate(umbras):
+            Tu = T[(T.umbra == k) & (T.alineacion == "alineado")]
+            for ax, (_, rr) in zip(axs[i], Ra[Ra.umbra == k].head(4).iterrows()):
+                datos = [Tu.loc[Tu.clase == c, rr.clave].dropna() for c in CLASES]
+                bp = ax.boxplot(datos, widths=0.6, showfliers=False, patch_artist=True, medianprops=dict(color="k", lw=1))
+                for b_, c in zip(bp["boxes"], CLASES):
+                    b_.set_facecolor(COL[c]); b_.set_alpha(0.75)
+                ax.set_xticks([1, 2, 3])
+                ax.set_xticklabels([f"{c.replace('_', ' ') if idi == 'es' else CLASES_EN[c]}\nn={len(d)}" for c, d in zip(CLASES, datos)], fontsize=5.5)
+                s0 = R[(R.umbra == k) & (R.alineacion == "sin_alinear") & (R.clave == rr.clave)]
+                d0 = f" ({'sin alinear' if idi == 'es' else 'unaligned'} {s0.delta_destruido_vs_sin.iloc[0]:+.2f})" if len(s0) else ""
+                ax.set_title(f"{rr.indice if idi == 'es' else rr.index}\nδ = {rr.delta_destruido_vs_sin:+.2f}{d0}\n"
+                             f"ε² = {rr.epsilon2:.3f} · p_Holm = {rr.p_holm:.1e}", fontsize=5.8)
+                ax.tick_params(labelsize=5.5)
+            axs[i, 0].set_ylabel(UMB[k][0 if idi == "es" else 1], fontsize=7)
+        fig.suptitle(f"Índices de banda X por edificio — δ de Cliff destruido vs sin daño (PRELIMINAR, {res_txt})" if idi == "es" else
+                     f"X-band per-building indices — Cliff's δ destroyed vs undamaged (PRELIMINARY, {res_txt})", fontsize=7.5, x=0.01, ha="left")
+        fig.tight_layout()
+        rutas += guardar_formatos(fig, str(salida / f"fig_indices_x_local_{idi}"))
+        plt.close(fig)
+    return rutas
+
+
+EN_REG = {"sitio": "site", "resolucion_m": "resolution_m", "desplazamiento_m": "shift_m", "origen": "source",
+          "ncc_bordes_sin_mover": "edge_ncc_unshifted", "ncc_bordes_alineado": "edge_ncc_aligned", "nmi_sin_mover": "nmi_unshifted",
+          "nmi_alineado": "nmi_aligned", "residuo_dE_cuadrantes": "residual_dE_quadrants", "residuo_dN_cuadrantes": "residual_dN_quadrants",
+          "rmse_registro_m": "registration_rmse_m"}
+EN_TAB = {"alineacion": "alignment", "n_destruido": "n_destroyed", "n_danado": "n_damaged", "n_sin_dano": "n_undamaged",
+          "mediana_destruido": "median_destroyed", "mediana_danado": "median_damaged", "mediana_sin_dano": "median_undamaged",
+          "delta_destruido_vs_sin": "delta_destroyed_vs_undamaged", "ic95_dest": "ci95_destroyed", "auc_destruido": "auc_destroyed",
+          "magnitud_dest": "magnitude_destroyed", "delta_danado_vs_sin": "delta_damaged_vs_undamaged", "ic95_dan": "ci95_damaged",
+          "auc_danado": "auc_damaged", "magnitud_dan": "magnitude_damaged"}
+
+
+if __name__ == "__main__":
+    ap = argparse.ArgumentParser(description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter)
+    ap.add_argument("--carpeta", default=str(Path.home() / "guaira_local"))
+    ap.add_argument("--drive", default=r"D:\Mi unidad\InSAR_LaGuaira_Resultados\GUAIRA-SAR")
+    ap.add_argument("--margen", type=float, default=10.0, help="margen alrededor de la huella (m), como en Colab")
+    ap.add_argument("--boot", type=int, default=2000)
+    ap.add_argument("--lado", type=float, default=A.LADO, help="lado de cada zona en metros (por defecto 700)")
+    a = ap.parse_args()
+    A.LADO = float(a.lado); _ns["N_BOOT"] = a.boot
+    car = Path(a.carpeta); sal = car / "estadisticas"; sal.mkdir(exist_ok=True)
+    S = A._sitios(car); OFF = desfases(car, S)
+    completos = [s for s in S if all((s, k) in OFF for k in ("umbra1", "umbra2"))]
+    faltan = [s for s in S if s not in completos]
+    print(f"Sitios alineados (las 2 Umbra) / aligned sites: {completos or 'ninguno / none'}")
+    if faltan:
+        print(f"⚠️  Sin alinear (se omiten) / not aligned (skipped): {faltan} → python alinear_local.py ajustar <SITIO> --carpeta {car}")
+    if not completos:
+        sys.exit("Primero alinee al menos un sitio y pulse g (guardar). / Align at least one site first.")
+
+    ed = edificios(a.drive)
+    print("\nPor sitio / per site (registro, índices alineado y sin alinear, recortes) …", flush=True)
+    REG, FIL, LAM, usados = [], [], [], set()
+    for s in completos:
+        reg, fil, lam = procesar_sitio(car, s, *S[s], OFF, ed, a.margen, usados)
+        REG += reg; FIL += fil; LAM.append(lam)
+
+    G = pd.DataFrame(REG)
+    G.to_csv(sal / "registro_alineacion_es.csv", index=False)
+    G.rename(columns=EN_REG).to_csv(sal / "registro_alineacion_en.csv", index=False)
+    print("\n1) Calidad del co-registro / registration quality\n" + G.to_string(index=False))
+
+    T = pd.DataFrame(FIL)
+    T.to_csv(sal / "indices_edificios.csv", index=False)
+    print("\n2) Edificios por clase / buildings per class\n" +
+          T[T.alineacion == "alineado"].groupby(["umbra", "clase"]).size().unstack(fill_value=0).to_string())
+
+    print("\n3) Kruskal–Wallis, ε², Holm, δ de Cliff (IC 95 %), AUC …", flush=True)
+    R = pruebas(T)
+    R.drop(columns=["index", "clave"]).round(4).to_csv(sal / "tabla_x_kruskal_cliff_es.csv", index=False)
+    en = R.drop(columns=["indice", "clave"]).rename(columns=EN_TAB)
+    en["alignment"] = en["alignment"].map({"alineado": "aligned", "sin_alinear": "unaligned"})
+    en["magnitude_destroyed"] = [magnitud(x)[1] for x in R.delta_destruido_vs_sin]
+    en["magnitude_damaged"] = [magnitud(x)[1] for x in R.delta_danado_vs_sin]
+    en.round(4).to_csv(sal / "tabla_x_kruskal_cliff_en.csv", index=False)
+    cols = ["umbra", "indice", "n_destruido", "n_danado", "n_sin_dano", "epsilon2", "p_holm", "delta_destruido_vs_sin", "ic95_dest",
+            "auc_destruido", "delta_danado_vs_sin"]
+    print(R[R.alineacion == "alineado"][cols].round(3).to_string(index=False))
+
+    print("\n4) Sensibilidad a la alineación / alignment sensitivity (δ destruido vs sin daño):")
+    P = R.pivot_table(index=["umbra", "indice"], columns="alineacion", values="delta_destruido_vs_sin")
+    if {"alineado", "sin_alinear"} <= set(P.columns):
+        P["cambio"] = P.alineado.abs() - P.sin_alinear.abs()
+        print(P.round(3).sort_values("cambio", ascending=False).to_string())
+        P.round(4).to_csv(sal / "sensibilidad_alineacion.csv")
+
+    res = sorted(set(G.resolucion_m))
+    res_txt = " / ".join(f"{x:g} m/píxel" for x in res)
+    print("\n5) Figuras …", flush=True)
+    for ruta, mb in lamina(LAM, sal) + figura_indices(T, R, sal, res_txt):
+        if ruta.endswith(".png"):
+            print(f"   {ruta} ({mb} MB)")
+    print(f"\n✅ Listo / done → {sal}")

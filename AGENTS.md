@@ -1,6 +1,6 @@
 # Contexto para asistentes de IA / Context for AI assistants
 
-⭐ **Estado más reciente / latest status: [`docs/ESTADO_2026-11-30.md`](docs/ESTADO_2026-11-30.md)** (qué falta, celdas para Colab, alineación en Colab o en PC, ruta al artículo; el de 29-nov sigue valiendo para detalles). Autor único en git: `Jesús Enrique Flores-Riera`, sin Co-Authored-By.
+⭐ **Estado más reciente / latest status: [`docs/ESTADO_2026-12-01.md`](docs/ESTADO_2026-12-01.md)** (alineación Umbra hecha en PC → D1a; método en [`docs/ALINEACION_LOCAL.md`](docs/ALINEACION_LOCAL.md)) · anterior: [`docs/ESTADO_2026-11-30.md`](docs/ESTADO_2026-11-30.md) (qué falta, celdas para Colab, alineación en Colab o en PC, ruta al artículo; el de 29-nov sigue valiendo para detalles). Autor único en git: `Jesús Enrique Flores-Riera`, sin Co-Authored-By.
 
 Lea primero / Read first: **[`docs/HANDOFF.md`](docs/HANDOFF.md) (estado real y qué NO repetir)** · [`docs/PROYECTO.md`](docs/PROYECTO.md) (objetivo, datos, método, reglas SRL, estado) ·
 [`docs/notas_procesamiento.md`](docs/notas_procesamiento.md) (decisiones) · [`manuscrito/`](manuscrito/) (borradores, checklist, requisitos de envío y **guía de estilo SRL**: `manuscrito/GUIA_ESTILO_SRL.md`).

@@ -315,8 +315,7 @@ def figura_indices(T, R, salida, res_txt):
                              f"ε² = {rr.epsilon2:.3f} · p_Holm " + (f"= {rr.p_holm:.1e}" if rr.p_holm >= 1e-4 else "< 1e-04"), fontsize=5.8)
                 ax.tick_params(labelsize=5.5)
             axs[i, 0].set_ylabel(UMB[k][0 if idi == "es" else 1], fontsize=7)
-        fig.suptitle(f"Índices de banda X por edificio — δ de Cliff destruido vs sin daño (PRELIMINAR, {res_txt})" if idi == "es" else
-                     f"X-band per-building indices — Cliff's δ destroyed vs undamaged (PRELIMINARY, {res_txt.replace('píxel', 'pixel')})", fontsize=7.5, x=0.01, ha="left")
+        # sin título interno (norma SRL); la resolución y el método van en el pie de figura / no internal title (SRL)
         fig.tight_layout()
         rutas += guardar_formatos(fig, str(salida / f"fig_indices_x_local_{idi}"))
         plt.close(fig)

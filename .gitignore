@@ -13,3 +13,6 @@ datos*/
 02_procesados/
 .ipynb_checkpoints/
 __pycache__/
+
+# Word del manuscrito (contiene imágenes Vantor CC BY-NC): solo en Drive
+manuscrito/*.docx

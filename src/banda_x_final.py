@@ -69,7 +69,8 @@ for d in (fig, sup, res):
 copias = []
 for idi in ("es", "en"):
     for ext in ("pdf", "eps", "tiff", "png"):
-        for origen, destino in ((f"fig_indices_x_local_{idi}.{ext}", f"{fig}/fig9_indices_banda_x_{idi}.{ext}"),
+        for origen, destino in ((f"fig9_compuesta_{idi}.{ext}", f"{fig}/fig9_banda_x_compuesta_{idi}.{ext}"),
+                                (f"fig_indices_x_local_{idi}.{ext}", f"{sup}/fig_indices_banda_x_completo_{idi}.{ext}"),
                                 (f"lamina_zonas_crudo_{idi}.{ext}", f"{sup}/lamina_zonas_crudo_{idi}.{ext}"),
                                 (f"lamina_zonas_clasificacion_{idi}.{ext}", f"{sup}/lamina_zonas_clasificacion_{idi}.{ext}")):
             if os.path.exists(os.path.join(est, origen)):
@@ -81,7 +82,7 @@ for idi in ("es", "en"):
 for f_ in ("indices_edificios.csv", "sensibilidad_alineacion.csv"):
     if os.path.exists(os.path.join(est, f_)):
         shutil.copy(os.path.join(est, f_), f"{res}/{f_}"); copias.append(f"{res}/{f_}")
-print(f"\n✅ {len(copias)} archivos / files → 04_figuras (Fig. 9), 04_figuras/suplemento (láminas), 03_resultados/banda_x (tablas)")
+print(f"\n✅ {len(copias)} archivos / files → 04_figuras (Fig. 9 compuesta), 04_figuras/suplemento (láminas, 8 índices), 03_resultados/banda_x (tablas)")
 for c_ in copias:
     if c_.endswith((".png", ".csv")):
         print("   " + c_.replace(RAIZ + "/", ""))

@@ -1,4 +1,5 @@
 <!-- ═══════════════════════════ ENCABEZADO ANIMADO ═══════════════════════════ -->
+<p align="right"><b>🇪🇸 Español</b> · <a href="README.en.md">🇬🇧 English</a></p>
 <p align="center">
   <img src="https://capsule-render.vercel.app/api?type=waving&color=0:0b2545,50:13315c,100:1d7874&height=220&section=header&text=GUAIRA-SAR&fontSize=60&fontColor=ffffff&animation=fadeIn&fontAlignY=36&desc=De%20la%20falla%20a%20la%20fachada%20%C2%B7%20bandas%20C%2C%20L%20y%20X%20%C2%B7%20Venezuela%202026&descAlignY=58&descSize=18" width="100%" alt="GUAIRA-SAR"/>
 </p>
@@ -24,7 +25,7 @@
   <img src="https://img.shields.io/badge/SRL-Focus%20Section%202026-8A2BE2?style=for-the-badge" alt="SRL"/>
   <img src="https://img.shields.io/badge/figuras-10%20%2F%2010-2a9d8f?style=for-the-badge" alt="Figuras"/>
   <img src="https://img.shields.io/badge/tablas-3%20%2F%203-2a9d8f?style=for-the-badge" alt="Tablas"/>
-  <img src="https://img.shields.io/badge/manuscrito-en%20redacci%C3%B3n-eb6834?style=for-the-badge" alt="Manuscrito"/>
+  <img src="https://img.shields.io/badge/manuscrito-ES%20%2B%20EN-2a9d8f?style=for-the-badge" alt="Manuscrito"/>
   <img src="https://img.shields.io/badge/env%C3%ADo-21%20dic%202026-d1495b?style=for-the-badge" alt="Envío"/>
 </p>
 
@@ -67,7 +68,7 @@ Tablas                      █████████████████�
 Banda X (alineación+Fig. 9) ████████████████████  terminado
 Mosaico NISAR ascendente    ████████████████████  corregido (borde de pasada)
 Paletas                     ████████████████████  roma_r · romaO · batlow
-Manuscrito                  █████████░░░░░░░░░░░  Datos, Métodos y Resultados en borrador
+Manuscrito ES / EN          ██████████████████░░  completo · Word SRL · faltan autores y formato SSA
 ```
 
 | Fig. | Contenido | Estado |
@@ -80,10 +81,10 @@ Manuscrito                  █████████░░░░░░░░�
 | 6 | Perfil C vs L (validación cruzada entre bandas) | ✅ |
 | 7 | Coherencia por banda y cobertura del suelo (ESA WorldCover) | ✅ |
 | 8 | Pérdida de coherencia (ΔCOH) por clase de daño, C vs L | ✅ |
-| 9 | Índices de banda X por edificio (Umbra 48° y 27°) | ✅ |
+| 9 | Banda X: óptico antes/después + Umbra co-registrado (S2, S1) y los índices que más separan | ✅ |
 | 10 | Daño frente a deformación y distancia a la falla | ✅ |
 
-**Tablas:** 1 datos · 2 procesamiento · 3 detección de daño por banda · suplemento S1–S6. **Pendiente:** Introducción, Discusión y Resumen; versión en inglés; formato SSA de las referencias.
+**Tablas:** 1 datos · 2 procesamiento · 3 detección de daño por banda. **Suplemento:** Figs. S1–S10 y Tablas S1–S9 (índice en Drive, `06_articulo/INDICE_es.md`). **Pendiente:** autores y afiliaciones, fechas de acceso, formato SSA de las referencias.
 
 ---
 
@@ -120,7 +121,7 @@ Manuscrito                  █████████░░░░░░░░�
 <td><img src="docs/img/articulo/fig08_dcoh_es.jpg" alt="Fig. 8"><br><sub><b>Fig. 8.</b> Pérdida de coherencia por clase de daño, C vs L.</sub></td>
 </tr>
 <tr>
-<td><img src="docs/img/articulo/fig09_banda_x_es.jpg" alt="Fig. 9"><br><sub><b>Fig. 9.</b> Índices de banda X por edificio (Umbra), alineados y sin alinear.</sub></td>
+<td><img src="docs/img/articulo/fig09_banda_x_es.jpg" alt="Fig. 9"><br><sub><b>Fig. 9 (índices).</b> Índices de banda X por edificio (Umbra), alineados y sin alinear. El panel (a) con las imágenes Vantor está solo en Drive.</sub></td>
 <td><img src="docs/img/articulo/fig10_danio_deformacion_es.jpg" alt="Fig. 10"><br><sub><b>Fig. 10.</b> Daño frente a distancia a la falla y gradiente LOS; curvas ROC con validación espacial.</sub></td>
 </tr>
 </table>
@@ -201,7 +202,8 @@ python estadisticas_local.py --carpeta <CARPETA>              # registro, índic
 | 🎯 [`docs/ALINEACION_LOCAL.md`](docs/ALINEACION_LOCAL.md) | Co-registro Umbra ↔ óptico: método, desfases y limitaciones |
 | 📝 [`docs/notas_procesamiento.md`](docs/notas_procesamiento.md) | Bitácora de todas las decisiones de procesamiento |
 | 🗺️ [`docs/REFERENCIAS_MAPA.md`](docs/REFERENCIAS_MAPA.md) | Fuentes de mapas y cita de UCSD |
-| ✍️ [`manuscrito/`](manuscrito/) | Borrador del artículo, guía de estilo y lista de verificación de SRL |
+| ✍️ [`manuscrito/`](manuscrito/) | Manuscrito en español e inglés (`manuscrito_SRL_{es,en}.md`), generador del Word con formato SRL (`hacer_word.py`) y lista de verificación |
+| 📦 [`src/paquete_articulo.py`](src/paquete_articulo.py) | Reúne en Drive `06_articulo/` las Figs. 1–10, Tablas 1–3 y el suplemento con la numeración del manuscrito |
 
 ## 📐 Convenciones
 

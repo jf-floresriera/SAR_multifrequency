@@ -49,10 +49,11 @@ PASOS = [
     ("cobertura_coh", "C InSAR",    "coherencia_cobertura.py",      "Fig. 7: coherencia por banda (C, L) y cobertura del suelo (ESA WorldCover)", "Fig. 7: coherence by band and land cover"),
     ("danio_deform", "D Daño",      "danio_deformacion.py",         "Fig. 10: daño vs distancia a la falla y gradiente LOS (regresión logística, AUC con validación espacial)", "Fig. 10: damage vs fault distance and LOS gradient"),
     ("tabla3",      "E Salida",     "tabla3_deteccion.py",          "Tabla 3: detección de daño por banda (ΔCOH C/L + índices X)", "Table 3: damage detection by band"),
+    ("paquete",     "E Salida",     "paquete_articulo.py",          "Paquete del artículo: Fig. 1–10, Tablas 1–3 y suplemento (Figs. S1–S10, Tablas S1–S9) en 06_articulo", "Article package: Figs. 1–10, Tables 1–3 and supplement in 06_articulo"),
     ("exportar",    "E Salida",     "exportar_figuras_github.py",   "Preparar figuras para GitHub (sin Planet/Esri)",     "Prepare figures for GitHub (no Planet/Esri)"),
 ]
 IDS = [p[0] for p in PASOS]
-SIEMPRE = {"hyp3_estado", "descargas", "exportar", "auditoria", "qc", "mosaico", "comparacion", "insar_metricas", "tablas", "inventario", "cobertura", "presismico", "verif_iono", "optico", "indices_x", "danio_coh", "banda_x", "nisar_borde", "cobertura_coh", "danio_deform", "tabla3"}     # idempotentes por diseño: se pueden correr siempre / idempotent: safe to always run
+SIEMPRE = {"hyp3_estado", "descargas", "exportar", "auditoria", "qc", "mosaico", "comparacion", "insar_metricas", "tablas", "inventario", "cobertura", "presismico", "verif_iono", "optico", "indices_x", "danio_coh", "banda_x", "nisar_borde", "cobertura_coh", "danio_deform", "tabla3", "paquete"}     # idempotentes por diseño: se pueden correr siempre / idempotent: safe to always run
 
 # Hecho ANTES de este cuaderno (19-nov-2026), con la evidencia encontrada en Drive. Es evidencia de que el paso
 # se ejecutó, no una verificación del contenido de sus salidas. / Done BEFORE this notebook, with Drive evidence.

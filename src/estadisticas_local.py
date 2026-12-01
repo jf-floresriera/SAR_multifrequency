@@ -21,7 +21,8 @@ La capa de daño se lee de Drive para escritorio (o --drive).
 4) SENSIBILIDAD A LA ALINEACIÓN: las mismas pruebas con desfase 0 (sin alinear) → cuánto cambia δ al alinear.
 
 Salidas en <carpeta>/estadisticas/: registro_alineacion_{es,en}.csv · indices_edificios.csv · tabla_x_kruskal_cliff_{es,en}.csv ·
-sensibilidad_alineacion.csv · lamina_sitios_alineados_{es,en} · fig_indices_x_local_{es,en} (pdf, eps, tiff, png).
+sensibilidad_alineacion.csv · lamina_zonas_{crudo,clasificacion}_{es,en} · fig_indices_x_local_{es,en} ·
+fig9_compuesta_{es,en} = Fig. 9 del artículo (2 zonas + 4 índices) (pdf, eps, tiff, png).
 Resultados PRELIMINARES locales; la Fig. 9 / Tabla 3 definitivas salen en Colab (P("indices_x")) con el mismo
 alineacion_manual.json fusionado en Drive.
 """
@@ -236,48 +237,51 @@ def _ejes_geograficos(ax, x0, y0, lado, idi, ultima=True):
         ax.set_xlabel("Longitud (°)" if idi == "es" else "Longitude (°)", fontsize=6, labelpad=1)
 
 
+COLS_LAM = {"es": ["Antes (Vantor 21-mar-2026)", "Después (Vantor 29-jun-2026)", "Umbra 48° izq. (30-jun)", "Umbra 27° der. (2-jul)"],
+            "en": ["Before (Vantor 21 Mar 2026)", "After (Vantor 29 Jun 2026)", "Umbra 48° left (30 Jun)", "Umbra 27° right (2 Jul)"]}
+
+
+def _fila_lamina(fila_ax, L, idi, contornos, titulos, ultima, clases=("sin_daño", "dañado", "destruido")):
+    """Una zona (fila): antes | después | Umbra 48° | Umbra 27°, con escala, norte y marcas geográficas."""
+    import matplotlib.patheffects as pe
+    halo = [pe.withStroke(linewidth=2.2, foreground="black")]
+    lado = L["lado_m"]; x0, y0 = L["x0"], L["y0"]
+    for j, (ax, im) in enumerate(zip(fila_ax, L["img"])):
+        ax.imshow(im, cmap="gray" if im.ndim == 2 else None, extent=(0, lado, lado, 0), interpolation="antialiased")
+        if contornos:
+            for cl in clases:
+                for g in L["edificios"][L["edificios"].clase == cl].geometry:
+                    for p_ in getattr(g, "geoms", [g]):
+                        xx, yy = p_.exterior.xy
+                        ax.plot(np.array(xx) - x0, y0 - np.array(yy), color=COL[cl], lw=0.3 if cl == "sin_daño" else 0.55)
+        ax.set_xlim(0, lado); ax.set_ylim(lado, 0); ax.set_xticks([]); ax.set_yticks([])
+        if titulos:
+            ax.set_title(COLS_LAM[idi][j], fontsize=6.5, pad=3)
+    _ejes_geograficos(fila_ax[0], x0, y0, lado, idi, ultima=ultima)
+    fila_ax[0].set_ylabel(f"{L['sitio']} · {lado:.0f} × {lado:.0f} m\n" + ("Latitud (°)" if idi == "es" else "Latitude (°)"),
+                          fontsize=6.5, labelpad=2)
+    esc = 100 if lado <= 800 else 200                                    # barra de escala / scale bar
+    fila_ax[0].plot([0.04 * lado, 0.04 * lado + esc], [0.94 * lado] * 2, color="white", lw=2.2, solid_capstyle="butt",
+                    path_effects=[pe.withStroke(linewidth=3.4, foreground="black")])
+    fila_ax[0].text(0.04 * lado, 0.905 * lado, f"{esc} m", color="white", fontsize=6.3, va="bottom", path_effects=halo)
+    fila_ax[1].text(0.97 * lado, 0.05 * lado, "N ↑", color="white", fontsize=6.3, va="top", ha="right", path_effects=halo)
+
+
 def lamina(LAM, salida, contornos=True):
     """Lámina por zona (filas) × antes | después | Umbra 48° | Umbra 27° (alineadas). Cada zona con SU tamaño (lado_m).
-    contornos=False → imágenes en crudo (visualización); True → con la clasificación de daño de cada edificio.
-    Rótulo legible: zona y tamaño a la izquierda; coordenadas dentro del primer panel; barra de escala por zona."""
+    contornos=False → imágenes en crudo (visualización); True → con la clasificación de daño de cada edificio."""
     import matplotlib
     matplotlib.use("Agg")
     import matplotlib.pyplot as plt
-    import matplotlib.patheffects as pe
     from matplotlib.patches import Patch
     from estilo_figuras import guardar_formatos
-    halo = [pe.withStroke(linewidth=2.2, foreground="black")]
     base = "lamina_zonas_clasificacion" if contornos else "lamina_zonas_crudo"
     rutas = []
     for idi in ("es", "en"):
-        cols = (["Antes (Vantor 21-mar-2026)", "Después (Vantor 29-jun-2026)", "Umbra 48° izq. (30-jun)", "Umbra 27° der. (2-jul)"]
-                if idi == "es" else ["Before (Vantor 21 Mar 2026)", "After (Vantor 29 Jun 2026)", "Umbra 48° left (30 Jun)",
-                                     "Umbra 27° right (2 Jul)"])
         H = 1.80 * len(LAM) + 0.25 + (0.55 if contornos else 0.3)       # filas juntas: solo el espacio de las marcas de longitud
         fig, axs = plt.subplots(len(LAM), 4, figsize=(7.2, H), squeeze=False)
         for i, L in enumerate(LAM):
-            lado = L["lado_m"]; x0, y0 = L["x0"], L["y0"]
-            for j, (ax, im) in enumerate(zip(axs[i], L["img"])):
-                ax.imshow(im, cmap="gray" if im.ndim == 2 else None, extent=(0, lado, lado, 0), interpolation="antialiased")
-                if contornos:
-                    for cl in ("sin_daño", "dañado", "destruido"):
-                        for g in L["edificios"][L["edificios"].clase == cl].geometry:
-                            for p_ in getattr(g, "geoms", [g]):
-                                xx, yy = p_.exterior.xy
-                                ax.plot(np.array(xx) - x0, y0 - np.array(yy), color=COL[cl], lw=0.3 if cl == "sin_daño" else 0.55)
-                ax.set_xlim(0, lado); ax.set_ylim(lado, 0); ax.set_xticks([]); ax.set_yticks([])
-                if i == 0:
-                    ax.set_title(cols[j], fontsize=6.5, pad=3)
-            # rótulo: zona y tamaño (izquierda), coordenadas (dentro), escala
-            _ejes_geograficos(axs[i, 0], x0, y0, lado, idi, ultima=(i == len(LAM) - 1))
-            axs[i, 0].set_ylabel(f"{L['sitio']} · {lado:.0f} × {lado:.0f} m\n" + ("Latitud (°)" if idi == "es" else "Latitude (°)"),
-                                 fontsize=6.5, labelpad=2)
-            axs[i, 0].yaxis.label.set_fontweight("normal")
-            esc = 100 if lado <= 800 else 200                            # barra de escala / scale bar
-            axs[i, 0].plot([0.04 * lado, 0.04 * lado + esc], [0.94 * lado] * 2, color="white", lw=2.2, solid_capstyle="butt",
-                           path_effects=[pe.withStroke(linewidth=3.4, foreground="black")])
-            axs[i, 0].text(0.04 * lado, 0.905 * lado, f"{esc} m", color="white", fontsize=6.3, va="bottom", path_effects=halo)
-            axs[i, 1].text(0.97 * lado, 0.05 * lado, "N ↑", color="white", fontsize=6.3, va="top", ha="right", path_effects=halo)
+            _fila_lamina(axs[i], L, idi, contornos, titulos=(i == 0), ultima=(i == len(LAM) - 1))
         if contornos:
             fig.legend(handles=[Patch(fc="none", ec=COL[c], lw=1.2, label=c.replace("_", " ") if idi == "es" else CLASES_EN[c])
                                 for c in CLASES], loc="lower center", ncol=3, fontsize=7, frameon=False,
@@ -288,6 +292,26 @@ def lamina(LAM, salida, contornos=True):
         rutas += guardar_formatos(fig, str(salida / f"{base}_{idi}"))
         plt.close(fig)
     return rutas
+
+
+def _caja(ax, T, R, k, clave, idi, rotulo_y=None):
+    """Cajas por clase de daño de un índice X (alineado), con δ (y δ sin alinear), ε² y p de Holm en el título."""
+    Tu = T[(T.umbra == k) & (T.alineacion == "alineado")]
+    rr = R[(R.umbra == k) & (R.alineacion == "alineado") & (R.clave == clave)].iloc[0]
+    datos = [Tu.loc[Tu.clase == c, clave].dropna() for c in CLASES]
+    bp = ax.boxplot(datos, widths=0.6, showfliers=False, patch_artist=True, medianprops=dict(color="k", lw=1))
+    for b_, c in zip(bp["boxes"], CLASES):
+        b_.set_facecolor(COL[c]); b_.set_alpha(0.75)
+    ax.set_xticks([1, 2, 3])
+    ax.set_xticklabels([f"{c.replace('_', ' ') if idi == 'es' else CLASES_EN[c]}\nn={len(d)}" for c, d in zip(CLASES, datos)], fontsize=5.5 if idi == "es" else 5.0)
+    s0 = R[(R.umbra == k) & (R.alineacion == "sin_alinear") & (R.clave == clave)]
+    d0 = f" ({'sin alinear' if idi == 'es' else 'unaligned'} {s0.delta_destruido_vs_sin.iloc[0]:+.2f})" if len(s0) else ""
+    ax.set_title((f"{UMB[k][0 if idi == 'es' else 1]} · " if rotulo_y is None else "") +
+                 f"{rr['indice'] if idi == 'es' else rr['index']}\nδ = {rr.delta_destruido_vs_sin:+.2f}{d0}\n"
+                 f"ε² = {rr.epsilon2:.3f} · p_Holm " + (f"= {rr.p_holm:.1e}" if rr.p_holm >= 1e-4 else "< 1e-04"), fontsize=5.8)
+    ax.tick_params(labelsize=5.5)
+    if rotulo_y:
+        ax.set_ylabel(rotulo_y, fontsize=7)
 
 
 def figura_indices(T, R, salida, res_txt):
@@ -301,25 +325,63 @@ def figura_indices(T, R, salida, res_txt):
     for idi in ("es", "en"):
         fig, axs = plt.subplots(len(umbras), 4, figsize=(7.2, 2.3 * len(umbras) + 0.4), squeeze=False)
         for i, k in enumerate(umbras):
-            Tu = T[(T.umbra == k) & (T.alineacion == "alineado")]
-            for ax, (_, rr) in zip(axs[i], Ra[Ra.umbra == k].head(4).iterrows()):
-                datos = [Tu.loc[Tu.clase == c, rr.clave].dropna() for c in CLASES]
-                bp = ax.boxplot(datos, widths=0.6, showfliers=False, patch_artist=True, medianprops=dict(color="k", lw=1))
-                for b_, c in zip(bp["boxes"], CLASES):
-                    b_.set_facecolor(COL[c]); b_.set_alpha(0.75)
-                ax.set_xticks([1, 2, 3])
-                ax.set_xticklabels([f"{c.replace('_', ' ') if idi == 'es' else CLASES_EN[c]}\nn={len(d)}" for c, d in zip(CLASES, datos)], fontsize=5.5)
-                s0 = R[(R.umbra == k) & (R.alineacion == "sin_alinear") & (R.clave == rr.clave)]
-                d0 = f" ({'sin alinear' if idi == 'es' else 'unaligned'} {s0.delta_destruido_vs_sin.iloc[0]:+.2f})" if len(s0) else ""
-                ax.set_title(f"{rr['indice'] if idi == 'es' else rr['index']}\nδ = {rr.delta_destruido_vs_sin:+.2f}{d0}\n"
-                             f"ε² = {rr.epsilon2:.3f} · p_Holm " + (f"= {rr.p_holm:.1e}" if rr.p_holm >= 1e-4 else "< 1e-04"), fontsize=5.8)
-                ax.tick_params(labelsize=5.5)
-            axs[i, 0].set_ylabel(UMB[k][0 if idi == "es" else 1], fontsize=7)
+            for j, (ax, (_, rr)) in enumerate(zip(axs[i], Ra[Ra.umbra == k].head(4).iterrows())):
+                _caja(ax, T, R, k, rr.clave, idi, rotulo_y=UMB[k][0 if idi == "es" else 1] if j == 0 else "")
         # sin título interno (norma SRL); la resolución y el método van en el pie de figura / no internal title (SRL)
         fig.tight_layout()
         rutas += guardar_formatos(fig, str(salida / f"fig_indices_x_local_{idi}"))
         plt.close(fig)
     return rutas
+
+
+ZONAS_FIG9 = ("S2", "S1")              # más edificios destruidos en la escena de 27° (29 y 15) / most destroyed buildings
+
+
+def figura_compuesta(LAM, T, R, salida, zonas=ZONAS_FIG9):
+    """Fig. 9 del artículo: (a) dos zonas con antes/después Vantor y Umbra 48°/27° co-registradas, con el contorno de los
+    edificios DESTRUIDOS; (b) cajas de los dos índices que más separan en cada escena (CV local y fracción de sombra).
+    Las 5 zonas completas y los 8 índices quedan en el suplemento (láminas y fig_indices_x_local)."""
+    import matplotlib
+    matplotlib.use("Agg")
+    import matplotlib.pyplot as plt
+    from matplotlib.lines import Line2D
+    from estilo_figuras import guardar_formatos
+    LZ = [L for z in zonas for L in LAM if L["sitio"] == z]
+    Ra = R[R.alineacion == "alineado"]
+    cajas = []
+    for k in ("umbra2", "umbra1"):                                       # 27° primero: la que más separa / strongest first
+        if k in set(Ra.umbra):
+            cajas += [(k, c) for c in Ra[Ra.umbra == k].head(2).clave]
+    rutas = []
+    for idi in ("es", "en"):
+        alto_a = 1.80 * len(LZ) + 0.35
+        H = alto_a + 2.5
+        fig = plt.figure(figsize=(7.2, H))
+        corte = 1 - alto_a / H                                            # frontera (a)|(b) en fracción de la figura
+        gs1 = fig.add_gridspec(len(LZ), 4, left=0.105, right=0.995, top=1 - 0.22 / H, bottom=corte + 0.18 / H,
+                               hspace=0.13, wspace=0.03)
+        for i, L in enumerate(LZ):
+            _fila_lamina([fig.add_subplot(gs1[i, j]) for j in range(4)], L, idi, True, titulos=(i == 0),
+                         ultima=(i == len(LZ) - 1), clases=("destruido",))
+        gs2 = fig.add_gridspec(1, len(cajas), left=0.075, right=0.995, top=corte - 0.62 / H, bottom=0.36 / H, wspace=0.42)
+        for j, (k, clave) in enumerate(cajas):
+            _caja(fig.add_subplot(gs2[0, j]), T, R, k, clave, idi)
+        fig.text(0.005, 1 - 0.04 / H, "(a)", fontsize=9, fontweight="bold", va="top")
+        fig.text(0.005, corte - 0.12 / H, "(b)", fontsize=9, fontweight="bold", va="top")
+        fig.legend(handles=[Line2D([], [], color=COL["destruido"], lw=1.2,
+                                   label="contorno: edificio destruido (HOTOSM / Copernicus EMS)" if idi == "es"
+                                   else "outline: destroyed building (HOTOSM / Copernicus EMS)")],
+                   loc="upper right", bbox_to_anchor=(0.995, corte - 0.02 / H), fontsize=6.5, frameon=False)
+        rutas += guardar_formatos(fig, str(salida / f"fig9_compuesta_{idi}"))
+        plt.close(fig)
+    return rutas
+
+
+def _cargar_T_R(sal):
+    """Para --solo-laminas: índices por edificio ya calculados; las pruebas se recalculan (la tabla guardada está redondeada,
+    y δ, ε² y p no dependen del bootstrap) / per-building indices reloaded, tests recomputed exactly."""
+    T = pd.read_csv(sal / "indices_edificios.csv")
+    return T, pruebas(T)
 
 
 EN_REG = {"sitio": "site", "resolucion_m": "resolution_m", "desplazamiento_m": "shift_m", "origen": "source",
@@ -367,7 +429,10 @@ if __name__ == "__main__":
                                 [A._ventana(D[k], r, c, h, *OFF[(s_, k)][:2])[::d, ::d] for k in ("umbra1", "umbra2")],
                             off={k: OFF[(s_, k)][:2] for k in ("umbra1", "umbra2")}, edificios=ed[dentro][["clase", "geometry"]]))
             del D; gc.collect()
-        for ruta, mb in lamina(LAM, sal, False) + lamina(LAM, sal, True):
+        rutas_ = lamina(LAM, sal, False) + lamina(LAM, sal, True)
+        if (sal / "indices_edificios.csv").exists():
+            rutas_ += figura_compuesta(LAM, *_cargar_T_R(sal), sal)
+        for ruta, mb in rutas_:
             if ruta.endswith(".png"):
                 print(f"   {ruta} ({mb} MB)")
         sys.exit(0)
@@ -409,7 +474,8 @@ if __name__ == "__main__":
     res = sorted(set(G.resolucion_m))
     res_txt = " / ".join(f"{x:g} m/píxel" for x in res)
     print("\n5) Figuras …", flush=True)
-    for ruta, mb in lamina(LAM, sal, False) + lamina(LAM, sal, True) + figura_indices(T, R, sal, res_txt):
+    for ruta, mb in lamina(LAM, sal, False) + lamina(LAM, sal, True) + figura_indices(T, R, sal, res_txt) + \
+            figura_compuesta(LAM, T, R, sal):
         if ruta.endswith(".png"):
             print(f"   {ruta} ({mb} MB)")
     print(f"\n✅ Listo / done → {sal}")

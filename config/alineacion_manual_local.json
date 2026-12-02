@@ -1,0 +1,115 @@
+{
+ "S1": {
+  "https://umbra-open-data-catalog.s3.us-west-2.amazonaws.com/sar-data/tasks/Venezuela_Earthquake_Support/a2612ca3-77b9-4975-a3dd-fcee90c80add/2026-06-30-16-11-12_UMBRA-10/2026-06-30-16-11-12_UMBRA-10_GEC.tif": {
+   "dE": 153,
+   "dN": -80,
+   "variante": "sin",
+   "origen": "arrastre-local",
+   "fecha": "2026-12-01 11:52",
+   "lat": 10.60885351328413,
+   "lon": -67.00818166155588,
+   "lado_m": 700.0
+  },
+  "https://umbra-open-data-catalog.s3.us-west-2.amazonaws.com/sar-data/tasks/Venezuela_Earthquake_Support/8dda6068-d844-4732-b563-89e07eca85a8/2026-07-02-03-52-47_UMBRA-10/2026-07-02-03-52-47_UMBRA-10_GEC.tif": {
+   "dE": -15,
+   "dN": 105,
+   "variante": "sin",
+   "origen": "vecinas-S2-S4-AERO+auto-local",
+   "fecha": "2026-12-01 12:26",
+   "lat": 10.60885351328413,
+   "lon": -67.00818166155588,
+   "nota": "valor manual previo (-310, -10) descartado: fuera del rango de las zonas vecinas y peor coincidencia",
+   "lado_m": 700.0
+  }
+ },
+ "S2": {
+  "https://umbra-open-data-catalog.s3.us-west-2.amazonaws.com/sar-data/tasks/Venezuela_Earthquake_Support/a2612ca3-77b9-4975-a3dd-fcee90c80add/2026-06-30-16-11-12_UMBRA-10/2026-06-30-16-11-12_UMBRA-10_GEC.tif": {
+   "dE": 177,
+   "dN": -84,
+   "variante": "sin",
+   "origen": "arrastre-local",
+   "fecha": "2026-12-01 12:00",
+   "lat": 10.609190965797584,
+   "lon": -67.01395374731963,
+   "lado_m": 700.0
+  },
+  "https://umbra-open-data-catalog.s3.us-west-2.amazonaws.com/sar-data/tasks/Venezuela_Earthquake_Support/8dda6068-d844-4732-b563-89e07eca85a8/2026-07-02-03-52-47_UMBRA-10/2026-07-02-03-52-47_UMBRA-10_GEC.tif": {
+   "dE": -2,
+   "dN": 105,
+   "variante": "sin",
+   "origen": "arrastre-local",
+   "fecha": "2026-12-01 12:00",
+   "lat": 10.609190965797584,
+   "lon": -67.01395374731963,
+   "lado_m": 700.0
+  }
+ },
+ "S3": {
+  "https://umbra-open-data-catalog.s3.us-west-2.amazonaws.com/sar-data/tasks/Venezuela_Earthquake_Support/a2612ca3-77b9-4975-a3dd-fcee90c80add/2026-06-30-16-11-12_UMBRA-10/2026-06-30-16-11-12_UMBRA-10_GEC.tif": {
+   "dE": 195,
+   "dN": -75,
+   "variante": "sin",
+   "origen": "arrastre-local",
+   "fecha": "2026-12-01 12:03",
+   "lat": 10.61108914244013,
+   "lon": -67.01964005434039,
+   "lado_m": 700.0
+  },
+  "https://umbra-open-data-catalog.s3.us-west-2.amazonaws.com/sar-data/tasks/Venezuela_Earthquake_Support/8dda6068-d844-4732-b563-89e07eca85a8/2026-07-02-03-52-47_UMBRA-10/2026-07-02-03-52-47_UMBRA-10_GEC.tif": {
+   "dE": 35,
+   "dN": 120,
+   "variante": "sin",
+   "origen": "arrastre-local",
+   "fecha": "2026-12-01 12:03",
+   "lat": 10.61108914244013,
+   "lon": -67.01964005434039,
+   "lado_m": 700.0
+  }
+ },
+ "S4": {
+  "https://umbra-open-data-catalog.s3.us-west-2.amazonaws.com/sar-data/tasks/Venezuela_Earthquake_Support/a2612ca3-77b9-4975-a3dd-fcee90c80add/2026-06-30-16-11-12_UMBRA-10/2026-06-30-16-11-12_UMBRA-10_GEC.tif": {
+   "dE": 175,
+   "dN": -85,
+   "variante": "sin",
+   "origen": "arrastre-local",
+   "fecha": "2026-12-01 12:05",
+   "lat": 10.607514241123532,
+   "lon": -67.02383502917355,
+   "lado_m": 700.0
+  },
+  "https://umbra-open-data-catalog.s3.us-west-2.amazonaws.com/sar-data/tasks/Venezuela_Earthquake_Support/8dda6068-d844-4732-b563-89e07eca85a8/2026-07-02-03-52-47_UMBRA-10/2026-07-02-03-52-47_UMBRA-10_GEC.tif": {
+   "dE": 10,
+   "dN": 107,
+   "variante": "sin",
+   "origen": "arrastre-local",
+   "fecha": "2026-12-01 12:05",
+   "lat": 10.607514241123532,
+   "lon": -67.02383502917355,
+   "lado_m": 700.0
+  }
+ },
+ "S5": {
+  "https://umbra-open-data-catalog.s3.us-west-2.amazonaws.com/sar-data/tasks/Venezuela_Earthquake_Support/a2612ca3-77b9-4975-a3dd-fcee90c80add/2026-06-30-16-11-12_UMBRA-10/2026-06-30-16-11-12_UMBRA-10_GEC.tif": {
+   "dE": 151,
+   "dN": -86,
+   "variante": "sin",
+   "origen": "arrastre-local",
+   "fecha": "2026-12-01 12:06",
+   "lat": 10.6015,
+   "lon": -67.003,
+   "lado_m": 1100.0,
+   "nota_nombre": "antes AERO (aeropuerto de Maiquetía)"
+  },
+  "https://umbra-open-data-catalog.s3.us-west-2.amazonaws.com/sar-data/tasks/Venezuela_Earthquake_Support/8dda6068-d844-4732-b563-89e07eca85a8/2026-07-02-03-52-47_UMBRA-10/2026-07-02-03-52-47_UMBRA-10_GEC.tif": {
+   "dE": -40,
+   "dN": 90,
+   "variante": "sin",
+   "origen": "arrastre-local",
+   "fecha": "2026-12-01 12:06",
+   "lat": 10.6015,
+   "lon": -67.003,
+   "lado_m": 1100.0,
+   "nota_nombre": "antes AERO (aeropuerto de Maiquetía)"
+  }
+ }
+}

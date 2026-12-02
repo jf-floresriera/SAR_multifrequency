@@ -122,7 +122,20 @@ def _alt_imagen(pic, alt):
 
 import json as _json
 _CONTACTO = AQUI / "contacto_local.json"          # NO va a GitHub (.gitignore): correo del autor de correspondencia
-CORREO = _json.loads(_CONTACTO.read_text(encoding="utf-8")).get("correo") if _CONTACTO.exists() else None
+CORREO = None
+
+
+def _leer_correo(raiz=None):
+    """Correo desde manuscrito/contacto_local.json (PC) o <raiz>/05_documentacion/contacto_local.json (Drive, para Colab)."""
+    global CORREO
+    for f in (_CONTACTO, Path(raiz) / "05_documentacion" / "contacto_local.json" if raiz else None):
+        if f is not None and f.exists():
+            CORREO = _json.loads(f.read_text(encoding="utf-8")).get("correo")
+            return CORREO
+    return CORREO
+
+
+_leer_correo()
 
 
 ROMPER = [False]
@@ -545,6 +558,7 @@ if __name__ == "__main__":
     ap.add_argument("--salida", default=None, help="carpeta de salida (por defecto <raiz>/06_articulo/manuscrito)")
     ap.add_argument("--fecha", default=None, help="fecha de la carta AAAA-MM-DD (por defecto hoy) / cover-letter date")
     a = ap.parse_args()
+    _leer_correo(a.raiz)
     import datetime as _dt
     _h = _dt.date.fromisoformat(a.fecha) if a.fecha else _dt.date.today()
     _MES = ["enero", "febrero", "marzo", "abril", "mayo", "junio", "julio", "agosto", "septiembre", "octubre", "noviembre", "diciembre"]

@@ -3,7 +3,8 @@
 MANUSCRITO EN WORD CON EL FORMATO DE SRL (español e inglés) / SRL-formatted Word manuscript (Spanish and English)
 ================================================================================================================
 Lee manuscrito_SRL_{es,en}.md, las tablas y las figuras definitivas de <RAIZ>/06_articulo (src/paquete_articulo.py) y escribe
-<RAIZ>/06_articulo/manuscrito/SRL_manuscrito_{es,en}.docx con el formato de envío de Seismological Research Letters:
+<RAIZ>/06_articulo/manuscrito/SRL_manuscrito_{es,en}.docx con el formato de envío de Seismological Research Letters
+y, aparte (SRL publica el suplemento como archivo propio), SRL_suplemento_{es,en}.docx con las Figs. S1–S10 y Tablas S1–S9:
 carta (8,5 × 11 in), márgenes de 1 in, Times New Roman 12 pt, doble espacio, numeración de líneas continua, números de página,
 tablas tras las referencias y cada figura en su propia página con su pie.
 Los .docx NO van a GitHub: la Fig. 9 contiene imágenes Vantor (CC BY-NC 4.0).
@@ -230,6 +231,219 @@ def hacer(idi, raiz, salida):
     return out
 
 
+# ================================================================ MATERIAL SUPLEMENTARIO / SUPPLEMENTAL MATERIAL
+# SRL publica el suplemento como archivo aparte (no dentro del manuscrito); el manuscrito solo lo describe.
+# SRL publishes the supplement as a separate file; the manuscript only describes it.
+FIGS_S = ["FigS1_UCSD_LOS_region", "FigS2_UCSD_LOS_costa", "FigS3_franjas_con_UCSD", "FigS4_LOS_con_UCSD", "FigS5_perfil_con_UCSD",
+          "FigS6_mosaico_NISAR", "FigS7_cronologia_adquisiciones", "FigS8_ventanas_X_crudo", "FigS9_ventanas_X_clases",
+          "FigS10_indices_X_completos"]
+PIES_S = {
+    "es": [
+        "Desplazamiento en la línea de vista (mm; positivo hacia el satélite) de los siete productos procesados por Scripps "
+        "Institution of Oceanography/UC San Diego (UCSD): ALOS-2 040A, 134D y 135D, y NISAR 054D, 061A, 126D y 162A, en la región, con "
+        "las fallas activas de la base GEM (líneas discontinuas), el epicentro del Mw 7,5 (estrella) y los sitios de daño. Los productos "
+        "ALOS-2 no tienen corrección ionosférica. Productos no revisados por pares.",
+        "Igual que la Figura S1, en la costa de La Guaira.",
+        "Franjas interferométricas (fase re-envuelta; un ciclo = λ/2: 27,7 mm en banda C y 119 mm en banda L) de Sentinel-1 (a, b) y NISAR "
+        "(c, d) procesados en este trabajo y de ALOS-2 procesado por UCSD (e, f), en geometrías ascendente y descendente.",
+        "Desplazamiento en la línea de vista (±400 mm; positivo hacia el satélite) de los mismos productos de la Figura S3, con contornos "
+        "cada 100 mm.",
+        "Mediana del desplazamiento en la línea de vista a lo largo del perfil norte–sur de la Figura 6: (a) mosaicos de Sentinel-1 y NISAR "
+        "procesados en este trabajo; (b) mosaicos de ALOS-2 y NISAR procesados por UCSD.",
+        "Mosaicos del desplazamiento en la línea de vista (izquierda) y producto que aporta cada píxel (derecha): ALOS-2 descendente (UCSD), "
+        "NISAR ascendente y descendente (este trabajo) y NISAR ascendente y descendente (UCSD). El mosaico NISAR ascendente se calculó tras "
+        "recortar 10 km del borde este de la pasada 162A (frame 7), donde la fase estaba mal desenvuelta.",
+        "Cronología de las adquisiciones de cada sensor alrededor del sismo (línea vertical discontinua: 24 de junio de 2026), con los pares "
+        "interferométricos usados (líneas continuas) y los pares externos de UCSD (líneas discontinuas).",
+        "Las cinco ventanas de banda X: S1–S4 (700 × 700 m) y S5, aeropuerto de Maiquetía (1100 × 1100 m). Columnas: imagen óptica Vantor "
+        "antes (21 de marzo de 2026) y después del sismo (29 de junio de 2026), y escenas Umbra de 48° (30 de junio) y 27° (2 de julio) "
+        "co-registradas con el desfase medido en cada ventana. Imágenes Vantor bajo CC BY-NC 4.0; Umbra bajo CC BY 4.0.",
+        "Igual que la Figura S8, con el contorno de cada edificio coloreado por clase de daño (HOTOSM y Copernicus EMS).",
+        "Los cuatro índices de banda X con mayor |δ| de Cliff entre edificios destruidos y sin daño en cada escena Umbra (48°, fila superior; "
+        "27°, fila inferior), con el δ sin co-registro entre paréntesis, el tamaño del efecto ε² y el valor p corregido por Holm.",
+    ],
+    "en": [
+        "Line-of-sight displacement (mm; positive toward the satellite) of the seven products processed by Scripps Institution of "
+        "Oceanography/UC San Diego (UCSD): ALOS-2 040A, 134D, and 135D, and NISAR 054D, 061A, 126D, and 162A, over the region, with the "
+        "active faults of the GEM database (dashed lines), the Mw 7.5 epicenter (star), and the damage sites. The ALOS-2 products have no "
+        "ionospheric correction. Products not peer reviewed.",
+        "Same as Figure S1, along the La Guaira coast.",
+        "Interferometric fringes (rewrapped phase; one cycle = λ/2: 27.7 mm in C-band and 119 mm in L-band) of Sentinel-1 (a, b) and NISAR "
+        "(c, d) processed in this study and of ALOS-2 processed by UCSD (e, f), in ascending and descending geometries.",
+        "Line-of-sight displacement (±400 mm; positive toward the satellite) of the same products as in Figure S3, with contours every 100 mm.",
+        "Median line-of-sight displacement along the north–south profile of Figure 6: (a) Sentinel-1 and NISAR mosaics processed in this "
+        "study; (b) ALOS-2 and NISAR mosaics processed by UCSD.",
+        "Line-of-sight displacement mosaics (left) and the product contributing each pixel (right): descending ALOS-2 (UCSD), ascending and "
+        "descending NISAR (this study), and ascending and descending NISAR (UCSD). The ascending NISAR mosaic was computed after trimming "
+        "10 km from the eastern edge of track 162A (frame 7), where the phase was incorrectly unwrapped.",
+        "Timeline of the acquisitions of each sensor around the earthquake (vertical dashed line: 24 June 2026), with the interferometric "
+        "pairs used (solid lines) and the external UCSD pairs (dashed lines).",
+        "The five X-band windows: S1–S4 (700 × 700 m) and S5, Maiquetía airport (1100 × 1100 m). Columns: Vantor optical image before "
+        "(21 March 2026) and after the earthquake (29 June 2026), and Umbra scenes at 48° (30 June) and 27° (2 July) co-registered with the "
+        "offset measured in each window. Vantor imagery under CC BY-NC 4.0; Umbra under CC BY 4.0.",
+        "Same as Figure S8, with the outline of each building colored by damage class (HOTOSM and Copernicus EMS).",
+        "The four X-band indices with the largest Cliff's |δ| between destroyed and undamaged buildings in each Umbra scene (48°, top row; "
+        "27°, bottom row), with δ without co-registration in parentheses, the ε² effect size, and the Holm-corrected p-value.",
+    ],
+}
+TABLAS_S = ["TablaS1_calidad", "TablaS2_mosaicos", "TablaS3_comparaciones", "TablaS4_dcoh_por_pasada", "TablaS5_indices_X_completos",
+            "TablaS6_coregistro_X", "TablaS7_sensibilidad_X", "TablaS8_danio_por_distancia", "TablaS9_regresion_logistica"]
+TIT_S = {
+    "es": ["Calidad de cada producto interferométrico: cobertura, coherencia en tierra y mar, amplitud de las franjas, relación señal/ruido, "
+           "ruido en el campo lejano y diagnóstico.",
+           "Productos que forman cada mosaico, desfase aplicado y diferencia en la zona de solape (RMS y MAD).",
+           "Comparación entre bandas (componentes Este y Vertical, L − C, en los píxeles de tierra comunes) y entre nuestros productos NISAR y "
+           "los de UCSD (sesgo, RMSE, MAD, R² y porcentaje dentro de ±20 mm).",
+           "Pérdida de coherencia (ΔCOH) por pasada y clase de daño: medianas, Kruskal–Wallis, δ de Cliff (IC 95 %) y AUC.",
+           "Los nueve índices de banda X por escena Umbra, con y sin co-registro: medianas por clase, Kruskal–Wallis, ε², δ de Cliff (IC 95 %), "
+           "AUC y p corregido por Holm.",
+           "Desfase aplicado (ΔE, ΔN) y calidad del co-registro por ventana y escena: correlación de bordes (NCC) e información mutua "
+           "normalizada (NMI) sin mover y alineado, residuo por cuadrantes y RMSE del registro.",
+           "Sensibilidad al co-registro: δ de Cliff (destruido frente a sin daño) de cada índice X alineado y sin alinear, y cambio de |δ|.",
+           "Distancia a la falla y gradientes LOS (bandas C y L) por clase de daño: medianas, Kruskal–Wallis y δ de Cliff (IC 95 %).",
+           "Regresiones logísticas del daño y de los edificios destruidos: AUC por validación cruzada espacial (bloques de 2 km), media y "
+           "desviación entre pliegues, razón de momios por desviación estándar y pseudo-R²."],
+    "en": ["Quality of each interferometric product: coverage, coherence over land and sea, fringe amplitude, signal-to-noise ratio, "
+           "far-field noise, and diagnosis.",
+           "Products forming each mosaic, applied offset, and difference in the overlap (RMS and MAD).",
+           "Comparison between bands (East and Up components, L − C, on common land pixels) and between our NISAR products and those of UCSD "
+           "(bias, RMSE, MAD, R², and percentage within ±20 mm).",
+           "Coherence loss (ΔCOH) per track and damage class: medians, Kruskal–Wallis, Cliff's δ (95% CI), and AUC.",
+           "The nine X-band indices per Umbra scene, with and without co-registration: medians per class, Kruskal–Wallis, ε², Cliff's δ "
+           "(95% CI), AUC, and Holm-corrected p.",
+           "Applied offset (ΔE, ΔN) and co-registration quality per window and scene: edge correlation (NCC) and normalized mutual "
+           "information (NMI) unshifted and aligned, residual per quadrant, and registration RMSE.",
+           "Sensitivity to co-registration: Cliff's δ (destroyed versus undamaged) of each X index aligned and unaligned, and change in |δ|.",
+           "Fault distance and LOS gradients (C- and L-band) by damage class: medians, Kruskal–Wallis, and Cliff's δ (95% CI).",
+           "Logistic regressions of damage and of destroyed buildings: AUC from spatial cross-validation (2 km blocks), mean and standard "
+           "deviation across folds, odds ratio per standard deviation, and pseudo-R²."],
+}
+# Encabezados que quedaron en español en las tablas «_en» / headers left in Spanish in the «_en» tables
+COL_EN = {"cobertura_coh0.1_pct": "coverage_coh0.1_pct", "cobertura_coh0.2_pct": "coverage_coh0.2_pct", "cobertura_coh0.3_pct": "coverage_coh0.3_pct",
+          "cobertura_coh0.4_pct": "coverage_coh0.4_pct", "id_en_mosaico": "id_in_mosaic", "familia": "family", "direccion": "direction",
+          "mirada_E_media": "mean_look_E", "mirada_U_media": "mean_look_U", "metodo_desfase": "offset_method", "pix_tierra": "land_pixels",
+          "cobertura_C_tierra_pct": "C_land_coverage_pct", "cobertura_L_tierra_pct": "L_land_coverage_pct", "comun_tierra_pct": "common_land_pct",
+          "n_comun": "n_common", "par": "pair", "n_celdas": "n_cells", "sesgo_UCSD_menos_propio_cm": "bias_UCSD_minus_own_cm",
+          "dentro_20mm_pct": "within_20mm_pct", "indice": "index", "alineado": "aligned", "sin_alinear": "unaligned", "cambio": "change_abs_delta"}
+VAL_EN = {"Este": "East", "Vertical": "Up", "alineado": "aligned", "sin_alinear": "unaligned", "arrastre-local": "manual drag (PC)",
+          "CV local": "local CV", "fracción de sombra": "shadow fraction", "fracción brillante": "bright fraction", "σ medio (dB)": "mean σ (dB)",
+          "GLCM entropía": "GLCM entropy", "GLCM contraste": "GLCM contrast", "GLCM homogeneidad": "GLCM homogeneity",
+          "GLCM disimilitud": "GLCM dissimilarity", "umbra1": "Umbra 48° left", "umbra2": "Umbra 27° right"}
+VAL_EN.update({"campo lejano": "far field", "solape": "overlap", "L − C (Este/Vertical, tierra, píxeles comunes)": "L − C (East/Up, land, common pixels)",
+               "NISAR propio vs UCSD (LOS)": "own NISAR vs UCSD (LOS)", "vecinas-S2-S4-AERO+auto-local": "from neighbors S2–S4 and airport + local automatic"})
+VAL_ES = {"umbra1": "Umbra 48° izq.", "umbra2": "Umbra 27° der."}
+DIAG_EN = [  # diagnóstico automático de la Tabla S1 / automatic diagnosis in Table S1
+    (r"(\d+) % de la huella es MAR \(incoherente\): la cobertura global subestima la de tierra \((\d+) % de la tierra supera coh ≥ 0.3\)",
+     r"\1% of the footprint is SEA (incoherent): overall coverage underestimates land coverage (\2% of land has coh ≥ 0.3)"),
+    (r"solo (\d+) % de los píxeles supera coh ≥ 0.3", r"only \1% of pixels have coh ≥ 0.3"),
+    (r"OK: la señal se distingue del ruido", "OK: signal distinguishable from noise"),
+    (r"menos de 1 franja entre p2 y p98: para un Mw 7,5 se esperan decenas cerca de la falla",
+     "less than 1 fringe between p2 and p98: tens are expected near the fault for an Mw 7.5"),
+]
+
+
+def _diag_en(v):
+    if isinstance(v, str):
+        for a, b in DIAG_EN:
+            v = re.sub(a, b, v)
+    return v
+
+
+def _fmt(v, idi):
+    if isinstance(v, float):
+        if pd.isna(v):
+            return "—"
+        t = f"{v:.0f}" if abs(v) >= 1000 else f"{v:.3g}" if abs(v) < 0.01 and v != 0 else f"{v:.3f}".rstrip("0").rstrip(".")
+        return t.replace(".", ",") if idi == "es" else t
+    return str(v)
+
+
+def _csv_s(T, nombre, idi):
+    for f in (f"{T}/{nombre}_{idi}.csv", f"{T}/{nombre}.csv"):
+        if Path(f).exists():
+            d = pd.read_csv(f)
+            if idi == "en":
+                d = d.rename(columns=COL_EN)
+                d = d.apply(lambda c: c.map(lambda v: _diag_en(VAL_EN.get(v, v))) if c.dtype == object else c)
+            else:
+                d = d.apply(lambda c: c.map(lambda v: VAL_ES.get(v, v)) if c.dtype == object else c)
+            return d
+    raise FileNotFoundError(nombre)
+
+
+def hacer_suplemento(idi, raiz, salida):
+    global TX
+    TX = TXT[idi]
+    md = (AQUI / f"manuscrito_SRL_{idi}.md").read_text(encoding="utf-8")
+    titulo = next(l[2:] for l in md.splitlines() if l.startswith("# "))
+    doc = Document()
+    sec = doc.sections[0]
+    sec.page_width, sec.page_height = Inches(8.5), Inches(11)
+    for m in ("left_margin", "right_margin", "top_margin", "bottom_margin"):
+        setattr(sec, m, Inches(1))
+    st = doc.styles["Normal"]; st.font.name = "Times New Roman"; st.font.size = Pt(12)
+    st.element.rPr.rFonts.set(qn("w:eastAsia"), "Times New Roman")
+    st.paragraph_format.line_spacing = 1.15; st.paragraph_format.space_after = Pt(6)
+    pie = sec.footer.paragraphs[0]; pie.alignment = WD_ALIGN_PARAGRAPH.CENTER; _campo(pie, "PAGE")
+
+    p = doc.add_paragraph(); p.alignment = WD_ALIGN_PARAGRAPH.CENTER
+    r = p.add_run("Material suplementario" if idi == "es" else "Supplemental Material"); r.bold = True; r.font.size = Pt(14)
+    p = doc.add_paragraph(); p.alignment = WD_ALIGN_PARAGRAPH.CENTER; r = p.add_run(titulo); r.italic = True
+    p = doc.add_paragraph(); p.alignment = WD_ALIGN_PARAGRAPH.CENTER
+    p.add_run("[Autores] · Seismological Research Letters" if idi == "es" else "[Authors] · Seismological Research Letters")
+    intro = ("Este suplemento contiene diez figuras y nueve tablas que amplían los métodos y resultados del artículo: los productos "
+             "de UCSD usados como referencia externa en banda L (Figs. S1–S5), los mosaicos NISAR tras el recorte del borde de pasada "
+             "(Fig. S6), la cronología de adquisiciones (Fig. S7), las cinco ventanas de banda X (Figs. S8 y S9) y todos los índices de "
+             "banda X (Fig. S10), y las tablas de calidad, comparación y estadística (Tablas S1–S9). Las tablas también se entregan como "
+             "archivos CSV. El código y el cuaderno que generan todo el material están en https://github.com/jf-floresriera/SAR_multifrequency."
+             if idi == "es" else
+             "This supplement contains ten figures and nine tables that expand the methods and results of the article: the UCSD products "
+             "used as an external L-band reference (Figs. S1–S5), the NISAR mosaics after trimming the track edge (Fig. S6), the acquisition "
+             "timeline (Fig. S7), the five X-band windows (Figs. S8 and S9) and all X-band indices (Fig. S10), and the quality, comparison, "
+             "and statistics tables (Tables S1–S9). The tables are also provided as CSV files. The code and notebook that produce all this "
+             "material are at https://github.com/jf-floresriera/SAR_multifrequency.")
+    doc.add_paragraph(intro)
+
+    S = f"{raiz}/06_articulo/suplementario"
+    etiqueta_f = "Figura" if idi == "es" else "Figure"
+    for i, (nom, pf) in enumerate(zip(FIGS_S, PIES_S[idi]), 1):
+        im = Image.open(f"{S}/{nom}_{idi}.png").convert("RGB")
+        if im.width > 2400:
+            im = im.resize((2400, round(im.height * 2400 / im.width)), Image.LANCZOS)
+        buf = io.BytesIO(); im.save(buf, "JPEG", quality=92, dpi=(300, 300)); buf.seek(0)
+        ancho = min(6.5, 6.6 * im.width / im.height)                     # alto ≤ 6,6 in: el pie cabe en la página / caption fits
+        p = doc.add_paragraph(); p.alignment = WD_ALIGN_PARAGRAPH.CENTER; p.paragraph_format.page_break_before = True
+        p.add_run().add_picture(buf, width=Inches(min(6.5, ancho)))
+        _texto(doc.add_paragraph(), f"**{etiqueta_f} S{i}.** {pf}")
+
+    # tablas en páginas horizontales / tables on landscape pages
+    sec2 = doc.add_section(WD_SECTION.NEW_PAGE)
+    sec2.orientation = 1                                                  # WD_ORIENT.LANDSCAPE
+    sec2.page_width, sec2.page_height = Inches(11), Inches(8.5)
+    for m in ("left_margin", "right_margin", "top_margin", "bottom_margin"):
+        setattr(sec2, m, Inches(0.6))
+    etiqueta_t = "Tabla" if idi == "es" else "Table"
+    for i, (nom, tit) in enumerate(zip(TABLAS_S, TIT_S[idi]), 1):
+        d = _csv_s(S, nom, idi)
+        p = doc.add_paragraph(); _texto(p, f"**{etiqueta_t} S{i}.** {tit}")
+        if i > 1:
+            p.paragraph_format.page_break_before = True
+        tam = 6 if d.shape[1] > 14 else 7
+        t = doc.add_table(rows=1, cols=d.shape[1]); t.style = "Table Grid"; t.alignment = WD_TABLE_ALIGNMENT.CENTER
+        for c, h in zip(t.rows[0].cells, d.columns):
+            c.text = ""; r = c.paragraphs[0].add_run(str(h).replace("_", " ")); r.bold = True; r.font.size = Pt(tam)
+        for _, fila in d.iterrows():
+            for c, v in zip(t.add_row().cells, fila):
+                c.text = ""; r = c.paragraphs[0].add_run(_fmt(v, idi)); r.font.size = Pt(tam)
+        for fila in t.rows:
+            for c in fila.cells:
+                pf = c.paragraphs[0].paragraph_format; pf.line_spacing = 1.0; pf.space_after = Pt(0)
+    salida.mkdir(parents=True, exist_ok=True)
+    out = salida / f"SRL_suplemento_{idi}.docx"
+    doc.save(out)
+    return out
+
+
 if __name__ == "__main__":
     ap = argparse.ArgumentParser(description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter)
     ap.add_argument("--raiz", default=r"D:\Mi unidad\InSAR_LaGuaira_Resultados\GUAIRA-SAR")
@@ -237,5 +451,6 @@ if __name__ == "__main__":
     a = ap.parse_args()
     sal = Path(a.salida) if a.salida else Path(a.raiz) / "06_articulo" / "manuscrito"
     for idi in ("es", "en"):
-        o = hacer(idi, a.raiz, sal)
-        print(f"✅ {o}  ({o.stat().st_size / 1e6:.1f} MB)")
+        for f_ in (hacer, hacer_suplemento):
+            o = f_(idi, a.raiz, sal)
+            print(f"✅ {o}  ({o.stat().st_size / 1e6:.1f} MB)")

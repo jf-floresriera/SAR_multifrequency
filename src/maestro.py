@@ -88,7 +88,7 @@ def estado(raiz):
         if pid in ok:
             u = h[(h.id == pid) & (h.estado == "ok")].iloc[-1]
             s, det = "✅", f"{u.fecha} · {u.origen}"
-        elif pid in HECHO_PREVIO:
+        elif pid in HECHO_PREVIO and len(h):
             s, det = "✅", f"previo / earlier · {HECHO_PREVIO[pid]}"
         elif pid in SIEMPRE:
             s, det = "♻️", "se puede correr siempre / safe to always run"
@@ -125,7 +125,9 @@ def paso(pid, correr, raiz, version="", forzar=False, confirmar=False, variables
     script = next(p[2] for p in PASOS if p[0] == pid)
     h = leer(raiz)
     hecho = (pid in set(h[h.estado == "ok"].id)) if len(h) else False
-    hecho = hecho or pid in HECHO_PREVIO
+    # HECHO_PREVIO vale solo en el Drive del autor (con historial); en un Drive nuevo se corre todo desde cero
+    # HECHO_PREVIO only applies on the author's Drive (with history); on a new Drive everything runs from scratch
+    hecho = hecho or (pid in HECHO_PREVIO and len(h) > 0)
     if hecho and not forzar and pid not in SIEMPRE and _desactualizado(h, pid, script):
         print(f"🔄 {pid}: el código cambió desde la última vez: se repite solo / code changed since the last run: re-running")
         hecho = False

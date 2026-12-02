@@ -43,8 +43,15 @@ def _correr(args):
 
 
 # 1) zonas y alineación hechas en la PC → carpeta de trabajo
-alin = json.load(open(f"{RAIZ}/05_documentacion/alineacion_manual_local.json", encoding="utf-8"))
-shutil.copy(f"{RAIZ}/05_documentacion/alineacion_manual_local.json", f"{CAR}/alineacion_manual_local.json")
+# Copia del repositorio (config/) si el Drive no la tiene: así se reproduce sin la PC del autor
+# repository copy (config/) if Drive lacks it: reproducible without the author's PC
+_alin_drive = f"{RAIZ}/05_documentacion/alineacion_manual_local.json"
+if not os.path.exists(_alin_drive):
+    os.makedirs(os.path.dirname(_alin_drive), exist_ok=True)
+    shutil.copy(os.path.join(SRC_, "..", "config", "alineacion_manual_local.json"), _alin_drive)
+    print("Alineación tomada del repositorio / alignment taken from the repository: config/alineacion_manual_local.json")
+alin = json.load(open(_alin_drive, encoding="utf-8"))
+shutil.copy(_alin_drive, f"{CAR}/alineacion_manual_local.json")
 zonas = {}
 for z, d in alin.items():
     v = next(iter(d.values()))

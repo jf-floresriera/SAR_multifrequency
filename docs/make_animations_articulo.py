@@ -2,8 +2,8 @@
 """
 Animaciones del README a partir de los resultados del artículo / README animations from the paper results
   python docs/make_animations_articulo.py --raiz "<GUAIRA-SAR en Drive>" --local "<carpeta de alinear_local.py>"
-  1) docs/img/franjas_nisar_animadas.gif : franjas de NISAR (banda L, 126D) recorriendo el ciclo de fase (romaO)
-  2) docs/img/alineacion_umbra_animada.gif : la Umbra 27° se desliza de su posición original a la alineada (zona S4) sobre los
+  1) docs/img/franjas_nisar_animadas_{es,en}.gif : franjas de NISAR (banda L, 126D) recorriendo el ciclo de fase (romaO)
+  2) docs/img/alineacion_umbra_animada_{es,en}.gif : la Umbra 27° se desliza de su posición original a la alineada (zona S4) sobre los
      contornos de edificios por clase de daño. Solo datos publicables (NISAR, Umbra CC BY 4.0, HOTOSM/EMS); sin Vantor (CC BY-NC).
 """
 import argparse
@@ -16,7 +16,7 @@ AQUI = os.path.dirname(os.path.abspath(__file__))
 sys.path.insert(0, os.path.join(AQUI, "..", "src"))
 
 
-def franjas(raiz, out):
+def franjas(raiz, out, idi="es"):
     import rasterio
     import matplotlib
     matplotlib.use("Agg")
@@ -41,7 +41,8 @@ def franjas(raiz, out):
         ax.set_facecolor("#dfe9f2")
         ax.imshow(np.angle(np.exp(1j * (fase0 - 2 * np.pi * k / 24))), cmap=cm.romaO, vmin=-np.pi, vmax=np.pi, interpolation="antialiased")
         ax.set_xticks([]); ax.set_yticks([])
-        ax.set_title("NISAR banda L · 126D · 22 jun → 4 jul 2026 · 1 franja = 119 mm en la línea de vista", fontsize=8)
+        ax.set_title("NISAR banda L · 126D · 22 jun → 4 jul 2026 · 1 franja = 119 mm en la línea de vista" if idi == "es" else
+                     "NISAR L-band · 126D · 22 Jun → 4 Jul 2026 · 1 fringe = 119 mm in the line of sight", fontsize=8)
         fig.tight_layout(); fig.canvas.draw()
         frames.append(Image.fromarray(np.asarray(fig.canvas.buffer_rgba())[..., :3]).convert("P", palette=Image.ADAPTIVE, colors=128))
         plt.close(fig)
@@ -49,7 +50,7 @@ def franjas(raiz, out):
     print(out, round(os.path.getsize(out) / 1e6, 2), "MB")
 
 
-def alineacion(raiz, local, out):
+def alineacion(raiz, local, out, idi="es"):
     import json
     import geopandas as gpd
     import matplotlib
@@ -85,8 +86,13 @@ def alineacion(raiz, local, out):
                     xx, yy = p_.exterior.xy
                     ax.plot(np.array(xx) - x0, y0 - np.array(yy), color=COL[cl], lw=0.6 if cl != "sin_daño" else 0.4)
         ax.set_xlim(0, n * A.PX); ax.set_ylim(n * A.PX, 0); ax.set_xticks([]); ax.set_yticks([])
-        estado = "ALINEADA" if t > 0.99 else ("sin alinear" if t < 0.01 else "alineando…")
-        ax.set_title(f"Umbra banda X · 27° der. · zona S4 (700 m)\nΔE {e_:+d} m · ΔN {n_:+d} m · {estado}", fontsize=8.5)
+        if idi == "es":
+            estado = "ALINEADA" if t > 0.99 else ("sin alinear" if t < 0.01 else "alineando…")
+            tit = f"Umbra banda X · 27° der. · zona S4 (700 m)\nΔE {e_:+d} m · ΔN {n_:+d} m · {estado}"
+        else:
+            estado = "ALIGNED" if t > 0.99 else ("unaligned" if t < 0.01 else "aligning…")
+            tit = f"Umbra X-band · 27° right · zone S4 (700 m)\nΔE {e_:+d} m · ΔN {n_:+d} m · {estado}"
+        ax.set_title(tit, fontsize=8.5)
         fig.tight_layout(); fig.canvas.draw()
         frames.append(Image.fromarray(np.asarray(fig.canvas.buffer_rgba())[..., :3]).convert("P", palette=Image.ADAPTIVE, colors=128))
         plt.close(fig)
@@ -99,5 +105,6 @@ if __name__ == "__main__":
     ap.add_argument("--raiz", required=True)
     ap.add_argument("--local", required=True)
     a = ap.parse_args()
-    franjas(a.raiz, os.path.join(AQUI, "img", "franjas_nisar_animadas.gif"))
-    alineacion(a.raiz, a.local, os.path.join(AQUI, "img", "alineacion_umbra_animada.gif"))
+    for idi in ("es", "en"):
+        franjas(a.raiz, os.path.join(AQUI, "img", f"franjas_nisar_animadas_{idi}.gif"), idi)
+        alineacion(a.raiz, a.local, os.path.join(AQUI, "img", f"alineacion_umbra_animada_{idi}.gif"), idi)

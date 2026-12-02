@@ -33,8 +33,8 @@ FIGURAS = [
     ("Fig10_danio_deformacion",    f"{FIG}/fig10_danio_deformacion",            "Daño vs deformación y distancia a la falla", "Damage vs deformation and fault distance"),
 ]
 FIGURAS_S = [
-    ("FigS1_propios_vs_UCSD_region", f"{FIG}/suplemento/insar_comparable_ucsd_region",   "LOS propio vs UCSD (región)", "Own LOS vs UCSD (region)"),
-    ("FigS2_propios_vs_UCSD_costa",  f"{FIG}/suplemento/insar_comparable_ucsd_costa",    "LOS propio vs UCSD (costa)", "Own LOS vs UCSD (coast)"),
+    ("FigS1_UCSD_LOS_region",       f"{FIG}/suplemento/insar_comparable_ucsd_region",   "LOS de los 7 productos de UCSD (región)", "LOS of the 7 UCSD products (region)"),
+    ("FigS2_UCSD_LOS_costa",        f"{FIG}/suplemento/insar_comparable_ucsd_costa",    "LOS de los 7 productos de UCSD (costa)", "LOS of the 7 UCSD products (coast)"),
     ("FigS3_franjas_con_UCSD",       f"{FIG}/suplemento/comparacion_franjas_con_ucsd",   "Franjas incluyendo ALOS-2/NISAR de UCSD", "Fringes including UCSD ALOS-2/NISAR"),
     ("FigS4_LOS_con_UCSD",           f"{FIG}/suplemento/comparacion_modelos_con_ucsd",   "Desplazamiento LOS incluyendo UCSD", "LOS displacement including UCSD"),
     ("FigS5_perfil_con_UCSD",        f"{FIG}/suplemento/insar_perfil_comparable_con_ucsd", "Perfil N–S incluyendo UCSD", "N–S profile including UCSD"),
@@ -57,7 +57,7 @@ TABLAS_S = [
     ("TablaS5_indices_X_completos",  f"{RES}/banda_x/tabla3_banda_x",                      "Todos los índices X (alineado y sin alinear)", "All X indices (aligned and unaligned)"),
     ("TablaS6_coregistro_X",         f"{RES}/banda_x/registro_alineacion",                 "Desfases y calidad del co-registro Umbra–óptico", "Umbra–optical offsets and co-registration quality"),
     ("TablaS7_sensibilidad_X",       f"{RES}/banda_x/sensibilidad_alineacion",             "Sensibilidad de δ al co-registro", "Sensitivity of δ to co-registration"),
-    ("TablaS8_danio_por_distancia",  f"{RES}/danio_deformacion/tabla_clases",              "Daño por intervalo de distancia/gradiente", "Damage by distance/gradient bin"),
+    ("TablaS8_danio_por_distancia",  f"{RES}/danio_deformacion/tabla_clases",              "Distancia a la falla y gradientes LOS por clase de daño", "Fault distance and LOS gradients by damage class"),
     ("TablaS9_regresion_logistica",  f"{RES}/danio_deformacion/tabla_logistica",           "Regresiones logísticas y AUC espacial", "Logistic regressions and spatial AUC"),
 ]
 

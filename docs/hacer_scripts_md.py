@@ -41,7 +41,7 @@ for script, es, en in OTROS:
     if (RAIZ / "src" / script).exists():
         L.append(f"| [`{script}`](../src/{script}) | {es} | {en} |")
 L += ["", "## Manuscrito / Manuscript", "", "| Script | Español | English |", "|---|---|---|",
-      "| [`manuscrito/hacer_word.py`](../manuscrito/hacer_word.py) | Word con formato SRL (es/en) con tablas y figuras | SRL-formatted Word (es/en) with tables and figures |",
-      "| [`docs/make_animations_articulo.py`](make_animations_articulo.py) | GIF animados del README (sin imágenes Vantor) | README animated GIFs (no Vantor imagery) |", ""]
+      "| [`manuscrito/hacer_word.py`](../manuscrito/hacer_word.py) | Word con formato SRL (es/en): manuscrito con tablas y figuras, y suplemento aparte | SRL-formatted Word (es/en): manuscript with tables and figures, and separate supplement |",
+      "| [`docs/make_animations_articulo.py`](make_animations_articulo.py) | GIF animados del README en español e inglés (sin imágenes Vantor) | README animated GIFs in Spanish and English (no Vantor imagery) |", ""]
 (RAIZ / "docs" / "SCRIPTS.md").write_text("\n".join(L), encoding="utf-8")
 print(f"docs/SCRIPTS.md: {len(PASOS)} pasos + {len(OTROS)} módulos")

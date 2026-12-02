@@ -171,7 +171,7 @@ def hacer(idi, raiz, salida):
         elif l.startswith("### "):
             p = doc.add_paragraph(); r = p.add_run(l[4:]); r.bold = True; r.italic = True
             p.paragraph_format.keep_with_next = True
-        elif l.startswith(("**Authors:**", "**Autores:**")):           # «*» = autor de correspondencia, no cursiva
+        elif l.startswith(("**Authors:**", "**Autores:**", "**Author:**", "**Autor:**")):           # «*» = autor de correspondencia, no cursiva
             p = doc.add_paragraph(); r = p.add_run(l.split("**")[1]); r.bold = True; p.add_run(l.split("**", 2)[2])
         elif l.startswith("- "):
             p = doc.add_paragraph(style="List Bullet"); _texto(p, l[2:])
@@ -257,7 +257,7 @@ PIES_S = {
         "interferométricos usados (líneas continuas) y los pares externos de UCSD (líneas discontinuas).",
         "Las cinco ventanas de banda X: S1–S4 (700 × 700 m) y S5, aeropuerto de Maiquetía (1100 × 1100 m). Columnas: imagen óptica Vantor "
         "antes (21 de marzo de 2026) y después del sismo (29 de junio de 2026), y escenas Umbra de 48° (30 de junio) y 27° (2 de julio) "
-        "co-registradas con el desfase medido en cada ventana. Imágenes Vantor bajo CC BY-NC 4.0; Umbra bajo CC BY 4.0.",
+        "co-registradas con el desfase medido en cada ventana. Imágenes ópticas © 2026 Vantor, Open Data Program, CC BY-NC 4.0; Umbra Open Data, CC BY 4.0.",
         "Igual que la Figura S8, con el contorno de cada edificio coloreado por clase de daño (HOTOSM y Copernicus EMS).",
         "Los cuatro índices de banda X con mayor |δ| de Cliff entre edificios destruidos y sin daño en cada escena Umbra (48°, fila superior; "
         "27°, fila inferior), con el δ sin co-registro entre paréntesis, el tamaño del efecto ε² y el valor p corregido por Holm.",
@@ -280,7 +280,7 @@ PIES_S = {
         "pairs used (solid lines) and the external UCSD pairs (dashed lines).",
         "The five X-band windows: S1–S4 (700 × 700 m) and S5, Maiquetía airport (1100 × 1100 m). Columns: Vantor optical image before "
         "(21 March 2026) and after the earthquake (29 June 2026), and Umbra scenes at 48° (30 June) and 27° (2 July) co-registered with the "
-        "offset measured in each window. Vantor imagery under CC BY-NC 4.0; Umbra under CC BY 4.0.",
+        "offset measured in each window. Optical imagery © 2026 Vantor, Open Data Program, CC BY-NC 4.0; Umbra Open Data, CC BY 4.0.",
         "Same as Figure S8, with the outline of each building colored by damage class (HOTOSM and Copernicus EMS).",
         "The four X-band indices with the largest Cliff's |δ| between destroyed and undamaged buildings in each Umbra scene (48°, top row; "
         "27°, bottom row), with δ without co-registration in parentheses, the ε² effect size, and the Holm-corrected p-value.",
@@ -390,7 +390,7 @@ def hacer_suplemento(idi, raiz, salida):
     r = p.add_run("Material suplementario" if idi == "es" else "Supplemental Material"); r.bold = True; r.font.size = Pt(14)
     p = doc.add_paragraph(); p.alignment = WD_ALIGN_PARAGRAPH.CENTER; r = p.add_run(titulo); r.italic = True
     p = doc.add_paragraph(); p.alignment = WD_ALIGN_PARAGRAPH.CENTER
-    p.add_run("[Autores] · Seismological Research Letters" if idi == "es" else "[Authors] · Seismological Research Letters")
+    p.add_run("Jesús Enrique Flores Riera · Seismological Research Letters")
     intro = ("Este suplemento contiene diez figuras y nueve tablas que amplían los métodos y resultados del artículo: los productos "
              "de UCSD usados como referencia externa en banda L (Figs. S1–S5), los mosaicos NISAR tras el recorte del borde de pasada "
              "(Fig. S6), la cronología de adquisiciones (Fig. S7), las cinco ventanas de banda X (Figs. S8 y S9) y todos los índices de "

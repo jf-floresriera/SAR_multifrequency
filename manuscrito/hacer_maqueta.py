@@ -27,7 +27,8 @@ from docx.oxml import OxmlElement
 from docx.oxml.ns import qn
 from docx.shared import Inches, Pt, RGBColor
 
-from hacer_word import AQUI, CORREO, FIGS, TXT, _alt_imagen, _campo, _pies_y_alt, _tablas_datos, _texto
+import hacer_word as _hw
+from hacer_word import AQUI, FIGS, TXT, _alt_imagen, _campo, _pies_y_alt, _tablas_datos, _texto
 
 AZUL = RGBColor(0x1F, 0x3A, 0x5F)
 GRIS = RGBColor(0x55, 0x55, 0x55)
@@ -120,8 +121,9 @@ def hacer(idi, raiz, salida):
     md = re.sub(r"<!--.*?-->", "", md, flags=re.S)
     cuerpo, pies = md.split(TXT[idi]["pies"])
     pies_fig, alts = _pies_y_alt(pies)
-    if CORREO:
-        cuerpo = cuerpo.replace("[correo]", CORREO).replace("[e-mail]", CORREO)
+    correo = _hw._leer_correo(raiz)
+    if correo:
+        cuerpo = cuerpo.replace("[correo]", correo).replace("[e-mail]", correo)
     tablas = {t[0]: t for t in _tablas_datos(idi, raiz)}
     pat_f = r"Fig(?:s?\.|uras?|ures?)\s+((?:\d+[a-z]?(?:\s*(?:,|–|-|y|and|e)\s*)?)+)"
     pat_t = r"Tab(?:las?|les?)\s+((?:\d+(?:\s*(?:,|–|-|y|and)\s*)?)+)"

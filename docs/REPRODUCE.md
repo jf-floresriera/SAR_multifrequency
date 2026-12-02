@@ -10,7 +10,7 @@ All input data are open. You do not need the author's computer or Drive.
 
 | | |
 |---|---|
-| Google account | Colab (free tier works; a session with more RAM helps in section C) and Google Drive with enough free space for the raw data (NISAR, Sentinel-1 and Umbra products; the optional full optical download in D5, not needed for the article, adds Planet alone ~38 GB plus Vantor) |
+| Google account | Colab (free tier works; a session with more RAM helps in section C) and Google Drive with about **75 GB** free (author's run: NISAR 20 GB, Sentinel-1 16 GB, Umbra 21 GB, work folder 8 GB, the rest < 10 GB). The optional full optical download in D5 is **not** needed for the article and adds ~255 GB (Vantor 219 GB, Planet 35 GB) |
 | NASA Earthdata account (free) | https://urs.earthdata.nasa.gov — used for ASF search, NISAR downloads and HyP3 (Sentinel-1 processing) |
 | HyP3 credits | Sentinel-1 interferograms are processed by ASF HyP3 with **your** account: 2 coseismic + 2 pre-event pairs (INSAR_GAMMA, 15 credits each), within the free monthly allowance |
 | Time | Several hours in total, mostly waiting for HyP3 (~1 h) and downloads |
@@ -77,7 +77,7 @@ Todos los datos de entrada son abiertos. No hace falta la computadora ni el Driv
 
 | | |
 |---|---|
-| Cuenta de Google | Colab (sirve la versión gratuita; una sesión con más RAM ayuda en la sección C) y Google Drive con espacio suficiente para los datos crudos (productos NISAR, Sentinel-1 y Umbra; la descarga opcional del óptico completo en D5, que el artículo no necesita, suma ~38 GB solo de Planet más Vantor) |
+| Cuenta de Google | Colab (sirve la versión gratuita; una sesión con más RAM ayuda en la sección C) y Google Drive con unos **75 GB** libres (corrida del autor: NISAR 20 GB, Sentinel-1 16 GB, Umbra 21 GB, carpeta de trabajo 8 GB, el resto < 10 GB). La descarga opcional del óptico completo en D5 **no** es necesaria para el artículo y suma ~255 GB (Vantor 219 GB, Planet 35 GB) |
 | Cuenta NASA Earthdata (gratuita) | https://urs.earthdata.nasa.gov — para buscar en ASF, bajar NISAR y usar HyP3 (procesamiento de Sentinel-1) |
 | Créditos de HyP3 | Los interferogramas de Sentinel-1 los procesa HyP3 de ASF con **su** cuenta: 2 pares cosísmicos + 2 previos (INSAR_GAMMA, 15 créditos cada uno), dentro de la cuota mensual gratuita |
 | Tiempo | Varias horas en total, sobre todo esperando a HyP3 (~1 h) y las descargas |

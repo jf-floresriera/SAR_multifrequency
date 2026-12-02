@@ -210,7 +210,7 @@ print(f"\nLímite de color común / common colour limit: ±{LIM:g} mm")
 
 # ---------------------------------------------------------------- figuras
 def _titulo(p, idioma):
-    f = lambda t: f"{t.day} {['ene','feb','mar','abr','may','jun','jul','ago','sep','oct','nov','dic'][t.month-1] if idioma=='es' else t.strftime('%b').lower()}"
+    f = lambda t: f"{t.day} {['ene','feb','mar','abr','may','jun','jul','ago','sep','oct','nov','dic'][t.month-1] if idioma=='es' else t.strftime('%b')}"
     tr = f" {p.track}" if p.track else ""
     if p.frame:
         tr += f" F{p.frame}"
@@ -220,7 +220,8 @@ def _titulo(p, idioma):
     aviso = ""
     if p.iono.startswith("NO"):
         aviso = " · SIN corr. iono." if idioma == "es" else " · NO iono. corr."
-    return f"{p.sensor} ({p.banda}){tr} · {f(p.ref)}→{f(p.sec)} · {T('m_' + p.relacion.lower(), idioma)}{aviso}"
+    sensor = p.sensor if idioma == "es" else p.sensor.replace(" mosaico", " mosaic")
+    return f"{sensor} ({p.banda}){tr} · {f(p.ref)}→{f(p.sec)} · {T('m_' + p.relacion.lower(), idioma)}{aviso}"
 
 
 def _fig_mapas(vent, idioma, sub):

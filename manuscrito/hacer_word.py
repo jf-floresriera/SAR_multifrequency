@@ -4,7 +4,8 @@ MANUSCRITO EN WORD CON EL FORMATO DE SRL (español e inglés) / SRL-formatted Wo
 ================================================================================================================
 Lee manuscrito_SRL_{es,en}.md, las tablas y las figuras definitivas de <RAIZ>/06_articulo (src/paquete_articulo.py) y escribe
 <RAIZ>/06_articulo/manuscrito/SRL_manuscrito_{es,en}.docx con el formato de envío de Seismological Research Letters
-y, aparte (SRL publica el suplemento como archivo propio), SRL_suplemento_{es,en}.docx con las Figs. S1–S10 y Tablas S1–S9:
+y, aparte (SRL publica el suplemento como archivo propio), SRL_suplemento_es.docx / SRL_supplement_en.docx con las Figs. S1–S10 y
+Tablas S1–S9, y la carta al editor (SRL_carta_editor_es.docx / SRL_cover_letter_en.docx). Formato del manuscrito:
 carta (8,5 × 11 in), márgenes de 1 in, Times New Roman 12 pt, doble espacio, numeración de líneas continua, números de página,
 tablas tras las referencias y cada figura en su propia página con su pie.
 Los .docx NO van a GitHub: la Fig. 9 contiene imágenes Vantor (CC BY-NC 4.0).
@@ -101,6 +102,29 @@ def _texto(par, s, cursiva_base=False):
     return par
 
 
+def _pies_y_alt(pies):
+    """Pies de figura y su texto alternativo (línea «Alt-text:» / «Texto alternativo:» tras cada pie)."""
+    cap, alt = [], []
+    for l in pies.strip().splitlines():
+        l = l.strip()
+        if l.startswith("**"):
+            cap.append(l); alt.append("")
+        elif l.startswith(("Alt-text:", "Texto alternativo:")) and cap:
+            alt[-1] = l
+    return cap, alt
+
+
+def _alt_imagen(pic, alt):
+    """Guarda el texto alternativo también en la imagen (accesibilidad de Word) / alt-text stored in the picture too."""
+    if alt:
+        pic._inline.docPr.set("descr", alt.split(":", 1)[1].strip())
+
+
+import json as _json
+_CONTACTO = AQUI / "contacto_local.json"          # NO va a GitHub (.gitignore): correo del autor de correspondencia
+CORREO = _json.loads(_CONTACTO.read_text(encoding="utf-8")).get("correo") if _CONTACTO.exists() else None
+
+
 ROMPER = [False]
 
 
@@ -133,6 +157,34 @@ def _tabla(doc, num, titulo, cab, filas, tam=8, anchos=None):
     _salto(doc)
 
 
+def _tablas_datos(idi, raiz):
+    """Filas de las Tablas 1–3 / rows of Tables 1–3: [(num, título, cabecera, filas, anchos)]."""
+    TX = TXT[idi]
+    T = f"{raiz}/06_articulo/tablas"
+    t1 = pd.read_csv(f"{T}/Tabla1_datos_es.csv")
+    filas = [[r.sensor, r.banda, r["dirección"], r.track + ("" if "UCSD" in r.sensor else " " + r.producto.split("_")[2] if r.producto.startswith("NISAR") else ""),
+              r.fecha_ref, r.fecha_sec, r.linea_base_dias, r["días tras el sismo"],
+              TX["propio"] if r["fuente de datos"] == "propio" else TX["ucsd"]] for _, r in t1.iterrows()]
+    out = [(1, TX["t1"], TX["c1"], filas, [1.0, 0.45, 0.65, 0.8, 0.85, 0.85, 0.5, 0.7, 0.7])]
+    t2 = pd.read_csv(f"{T}/Tabla2_procesamiento_es.csv")
+    filas = [[r.sensor, r.track + (" " + r.producto.split("_")[2] if r.producto.startswith("NISAR") else ""),
+              r.ionosfera if idi == "es" else IONO_EN.get(r.ionosfera, r.ionosfera),
+              f"{r.offset_referencia_mm:.1f}".replace(".", "," if idi == "es" else "."),
+              "—" if pd.isna(r.coh_ge_umbral_pct) else f"{r.coh_ge_umbral_pct:.1f}".replace(".", "," if idi == "es" else ".")]
+             for _, r in t2.iterrows()]
+    out.append((2, TX["t2"], TX["c2"], filas, [1.1, 0.9, 2.6, 0.9, 1.0]))
+    t3 = pd.read_csv(f"{T}/Tabla3_deteccion_danio_{idi}.csv")
+    c = t3.columns
+    dec = (lambda v: f"{v:+.2f}".replace(".", ",")) if idi == "es" else (lambda v: f"{v:+.2f}")
+    filas = [[r[c[0]], r[c[1]], r[c[2]], f"{r[c[3]]} / {r[c[4]]} / {r[c[5]]}", dec(r[c[6]]),
+              r[c[7]].replace(".", ",").replace(", ", "; ") if idi == "es" else r[c[7]],
+              f"{r[c[8]]:.2f}".replace(".", "," if idi == "es" else "."), dec(r[c[10]]),
+              "< 0,001" if (idi == "es" and r[c[11]] < 1e-3) else "< 0.001" if r[c[11]] < 1e-3
+              else f"{r[c[11]]:.3f}".replace(".", "," if idi == "es" else ".")] for _, r in t3.iterrows()]
+    out.append((3, TX["t3"], TX["c3"], filas, [0.45, 1.3, 1.2, 1.0, 0.65, 0.85, 0.45, 0.6, 0.55]))
+    return out
+
+
 # ---------------------------------------------------------------- documento / document
 def hacer(idi, raiz, salida):
     global TX
@@ -140,7 +192,9 @@ def hacer(idi, raiz, salida):
     md = (AQUI / f"manuscrito_SRL_{idi}.md").read_text(encoding="utf-8")
     md = re.sub(r"<!--.*?-->", "", md, flags=re.S)
     cuerpo, pies = md.split(TX["pies"])
-    pies_fig = [l.strip() for l in pies.strip().splitlines() if l.strip().startswith("**")]
+    pies_fig, alts = _pies_y_alt(pies)
+    md = cuerpo.replace("[correo]", CORREO or "[correo]").replace("[e-mail]", CORREO or "[e-mail]")
+    cuerpo = md
 
     doc = Document()
     sec = doc.sections[0]
@@ -186,33 +240,15 @@ def hacer(idi, raiz, salida):
 
     # ---- tablas / tables
     _salto(doc)
-    T = f"{raiz}/06_articulo/tablas"
-    t1 = pd.read_csv(f"{T}/Tabla1_datos_es.csv")
-    filas = [[r.sensor, r.banda, r["dirección"], r.track + ("" if "UCSD" in r.sensor else " " + r.producto.split("_")[2] if r.producto.startswith("NISAR") else ""),
-              r.fecha_ref, r.fecha_sec, r.linea_base_dias, r["días tras el sismo"],
-              TX["propio"] if r["fuente de datos"] == "propio" else TX["ucsd"]] for _, r in t1.iterrows()]
-    _tabla(doc, 1, TX["t1"], TX["c1"], filas, 8, [1.0, 0.45, 0.65, 0.8, 0.85, 0.85, 0.5, 0.7, 0.7])
-    t2 = pd.read_csv(f"{T}/Tabla2_procesamiento_es.csv")
-    filas = [[r.sensor, r.track + (" " + r.producto.split("_")[2] if r.producto.startswith("NISAR") else ""),
-              r.ionosfera if idi == "es" else IONO_EN.get(r.ionosfera, r.ionosfera),
-              f"{r.offset_referencia_mm:.1f}".replace(".", "," if idi == "es" else "."),
-              "—" if pd.isna(r.coh_ge_umbral_pct) else f"{r.coh_ge_umbral_pct:.1f}".replace(".", "," if idi == "es" else ".")]
-             for _, r in t2.iterrows()]
-    _tabla(doc, 2, TX["t2"], TX["c2"], filas, 8, [1.1, 0.9, 2.6, 0.9, 1.0])
-    t3 = pd.read_csv(f"{T}/Tabla3_deteccion_danio_{idi}.csv")
-    c = t3.columns
-    dec = (lambda v: f"{v:+.2f}".replace(".", ",")) if idi == "es" else (lambda v: f"{v:+.2f}")
-    filas = [[r[c[0]], r[c[1]], r[c[2]], f"{r[c[3]]} / {r[c[4]]} / {r[c[5]]}", dec(r[c[6]]),
-              r[c[7]].replace(".", ",").replace(", ", "; ") if idi == "es" else r[c[7]],
-              f"{r[c[8]]:.2f}".replace(".", "," if idi == "es" else "."), dec(r[c[10]]),
-              "< 0,001" if (idi == "es" and r[c[11]] < 1e-3) else "< 0.001" if r[c[11]] < 1e-3
-              else f"{r[c[11]]:.3f}".replace(".", "," if idi == "es" else ".")] for _, r in t3.iterrows()]
-    _tabla(doc, 3, TX["t3"], TX["c3"], filas, 8, [0.45, 1.3, 1.2, 1.0, 0.65, 0.85, 0.45, 0.6, 0.55])
+    for num, tit, cab, filas, anchos in _tablas_datos(idi, raiz):
+        _tabla(doc, num, tit, cab, filas, 8, anchos)
 
     # ---- pies y figuras / captions and figures
     p = _par(doc); r = p.add_run(TX["pies"][3:]); r.bold = True
-    for pf in pies_fig:
+    for pf, al in zip(pies_fig, alts):
         _texto(doc.add_paragraph(), pf)
+        if al:
+            doc.add_paragraph(al)                                        # SSA: alt-text en línea aparte tras el pie
     F = f"{raiz}/06_articulo/figuras"
     for i, (nom, pf) in enumerate(zip(FIGS, pies_fig), 1):
         _salto(doc)
@@ -223,8 +259,11 @@ def hacer(idi, raiz, salida):
         ancho = 6.5 if im.height / im.width <= 1.25 else 6.5 * 1.25 * im.width / im.height   # cabe en la página / fits page
         p = _par(doc); p.alignment = WD_ALIGN_PARAGRAPH.CENTER
         p.paragraph_format.line_spacing = 1.0
-        p.add_run().add_picture(buf, width=Inches(min(6.5, ancho)))
+        pic = p.add_run().add_picture(buf, width=Inches(min(6.5, ancho)))
+        _alt_imagen(pic, alts[i - 1])
         q = doc.add_paragraph(); q.paragraph_format.line_spacing = 1.0; _texto(q, pf)
+        if alts[i - 1]:
+            q = doc.add_paragraph(alts[i - 1]); q.paragraph_format.line_spacing = 1.0
     salida.mkdir(parents=True, exist_ok=True)
     out = salida / f"SRL_manuscrito_{idi}.docx"
     doc.save(out)
@@ -390,7 +429,7 @@ def hacer_suplemento(idi, raiz, salida):
     r = p.add_run("Material suplementario" if idi == "es" else "Supplemental Material"); r.bold = True; r.font.size = Pt(14)
     p = doc.add_paragraph(); p.alignment = WD_ALIGN_PARAGRAPH.CENTER; r = p.add_run(titulo); r.italic = True
     p = doc.add_paragraph(); p.alignment = WD_ALIGN_PARAGRAPH.CENTER
-    p.add_run("Jesús Enrique Flores Riera · Seismological Research Letters")
+    p.add_run("Jesús Enrique Flores-Riera, Ivan Lizarazo · Seismological Research Letters")
     intro = ("Este suplemento contiene diez figuras y nueve tablas que amplían los métodos y resultados del artículo: los productos "
              "de UCSD usados como referencia externa en banda L (Figs. S1–S5), los mosaicos NISAR tras el recorte del borde de pasada "
              "(Fig. S6), la cronología de adquisiciones (Fig. S7), las cinco ventanas de banda X (Figs. S8 y S9) y todos los índices de "
@@ -439,7 +478,63 @@ def hacer_suplemento(idi, raiz, salida):
             for c in fila.cells:
                 pf = c.paragraphs[0].paragraph_format; pf.line_spacing = 1.0; pf.space_after = Pt(0)
     salida.mkdir(parents=True, exist_ok=True)
-    out = salida / f"SRL_suplemento_{idi}.docx"
+    out = salida / f"SRL_{'suplemento' if idi == 'es' else 'supplement'}_{idi}.docx"   # SSA: «supplement» en el nombre
+    doc.save(out)
+    return out
+
+
+CARTA = {
+"en": dict(nombre="SRL_cover_letter_en.docx", cuerpo=[
+"Bogotá, {fecha}",
+"To the Editor-in-Chief",
+"Seismological Research Letters",
+"Dear Editor,",
+"We submit the manuscript \u201c{titulo}\u201d for consideration as a regular article in Seismological Research Letters.",
+"The 24 June 2026 earthquake doublet (Mw 7.2 and 7.5) on the central coast of Venezuela was observed by synthetic aperture radar at three wavelengths and by sub-meter optical imagery, almost all openly released during the emergency. We use these data to compare, along one coastal strip, what each band shows from the fault to individual buildings. Sentinel-1 (C-band) and NISAR (L-band) agree almost line by line in a coastal profile; L-band keeps useful coherence in forest and separates collapsed buildings better than C-band; Umbra X-band images separate destroyed buildings best, but only after correcting a 100\u2013250 m offset that otherwise reverses the result; and the InSAR deformation field does not predict building damage within the coastal strip. We think these results are useful to the SRL readership for planning rapid damage assessment after future earthquakes.",
+"The manuscript is original, has not been published, and is not under consideration elsewhere. Both authors approved the submission and declare no competing interests. All data are openly available from their providers, and the code and a reproducible notebook are at https://github.com/jf-floresriera/SAR_multifrequency (Zenodo DOI to be added before publication).",
+"Figure 9 and Figures S8\u2013S9 of the electronic supplement contain Vantor Open Data imagery released under the Creative Commons Attribution-NonCommercial 4.0 license (CC BY-NC 4.0). We credit it as \u201c\u00a9 2026 Vantor\u201d and would appreciate the editorial office\u2019s guidance on whether this license is compatible with the publication option we select.",
+"As described in Data and Resources, we used an AI assistant (Claude, Anthropic) to help write the processing code and to draft, translate and format parts of the text. We re-ran the full processing chain, checked every number in the text and tables against the code outputs, and revised the wording ourselves; we take full responsibility for the content.",
+"Submission metadata: Flinn\u2013Engdahl region: Near coast of Venezuela (region 97); earthquake: 24 June 2026 Venezuela earthquake doublet (Mw 7.2 and Mw 7.5, USGS events us6000t7zc and us6000t7zp); suggested classification terms (to be matched to the journal\u2019s list): InSAR, remote sensing, earthquake damage, strike-slip faulting.",
+"Sincerely,",
+"Jes\u00fas Enrique Flores-Riera (corresponding author; ORCID 0000-0002-8167-4212) and Ivan Lizarazo (ORCID 0000-0002-9954-6921)",
+"Departamento de Agronom\u00eda, Facultad de Ciencias Agrarias, Universidad Nacional de Colombia, Bogot\u00e1, Colombia \u00b7 {correo}",
+]),
+"es": dict(nombre="SRL_carta_editor_es.docx", cuerpo=[
+"Bogot\u00e1, {fecha}",
+"Al Editor en Jefe",
+"Seismological Research Letters",
+"Estimado Editor:",
+"Sometemos el manuscrito \u00ab{titulo}\u00bb para su consideraci\u00f3n como art\u00edculo regular en Seismological Research Letters.",
+"El doblete s\u00edsmico del 24 de junio de 2026 (Mw 7,2 y 7,5) en la costa central de Venezuela fue observado por radar de apertura sint\u00e9tica en tres longitudes de onda y por im\u00e1genes \u00f3pticas subm\u00e9tricas, casi todas liberadas en acceso abierto durante la emergencia. Con estos datos comparamos, en una misma franja costera, lo que muestra cada banda desde la falla hasta los edificios. Sentinel-1 (banda C) y NISAR (banda L) coinciden casi l\u00ednea por l\u00ednea en un perfil costero; la banda L conserva coherencia \u00fatil en el bosque y separa mejor el colapso que la banda C; las im\u00e1genes Umbra de banda X son las que mejor separan los edificios destruidos, pero solo tras corregir un desfase de 100\u2013250 m que, sin corregir, invierte el resultado; y la deformaci\u00f3n InSAR no predice el da\u00f1o por edificio dentro de la franja costera. Creemos que estos resultados son \u00fatiles para los lectores de SRL al planificar la evaluaci\u00f3n r\u00e1pida de da\u00f1o tras futuros sismos.",
+"El manuscrito es original, no ha sido publicado y no est\u00e1 en consideraci\u00f3n en otra revista. Ambos autores aprueban el env\u00edo y declaran no tener conflictos de inter\u00e9s. Todos los datos est\u00e1n en acceso abierto en sus fuentes, y el c\u00f3digo y un cuaderno reproducible est\u00e1n en https://github.com/jf-floresriera/SAR_multifrequency (el DOI de Zenodo se agregar\u00e1 antes de la publicaci\u00f3n).",
+"La Figura 9 y las Figuras S8\u2013S9 del suplemento contienen im\u00e1genes del Vantor Open Data Program liberadas bajo la licencia Creative Commons Atribuci\u00f3n-NoComercial 4.0 (CC BY-NC 4.0). Las acreditamos como \u00ab\u00a9 2026 Vantor\u00bb y agradecer\u00edamos la orientaci\u00f3n de la oficina editorial sobre si esta licencia es compatible con la modalidad de publicaci\u00f3n que elijamos.",
+"Como se indica en Datos y recursos, usamos un asistente de inteligencia artificial (Claude, Anthropic) para ayudar a escribir el c\u00f3digo de procesamiento y para redactar, traducir y dar formato a partes del texto. Volvimos a ejecutar toda la cadena de procesamiento, verificamos cada cifra del texto y de las tablas contra las salidas del c\u00f3digo y revisamos la redacci\u00f3n nosotros mismos; asumimos plena responsabilidad por el contenido.",
+"Datos para el env\u00edo: regi\u00f3n Flinn\u2013Engdahl: Near coast of Venezuela (regi\u00f3n 97); sismo: doblete de Venezuela del 24 de junio de 2026 (Mw 7,2 y Mw 7,5; eventos USGS us6000t7zc y us6000t7zp); t\u00e9rminos de clasificaci\u00f3n sugeridos (por ajustar a la lista de la revista): InSAR, teledetecci\u00f3n, da\u00f1o s\u00edsmico, fallas de rumbo.",
+"Atentamente,",
+"Jes\u00fas Enrique Flores-Riera (autor de correspondencia; ORCID 0000-0002-8167-4212) e Ivan Lizarazo (ORCID 0000-0002-9954-6921)",
+"Departamento de Agronom\u00eda, Facultad de Ciencias Agrarias, Universidad Nacional de Colombia, Bogot\u00e1, Colombia \u00b7 {correo}",
+]),
+}
+
+
+def hacer_carta(idi, salida, fecha):
+    """Carta de presentaci\u00f3n al editor / cover letter to the editor."""
+    md = (AQUI / f"manuscrito_SRL_{idi}.md").read_text(encoding="utf-8")
+    titulo = next(l[2:].strip() for l in md.splitlines() if l.startswith("# "))
+    doc = Document(); sec = doc.sections[0]
+    sec.page_width, sec.page_height = Inches(8.5), Inches(11)
+    for m in ("left_margin", "right_margin", "top_margin", "bottom_margin"):
+        setattr(sec, m, Inches(1))
+    st = doc.styles["Normal"]; st.font.name = "Times New Roman"; st.font.size = Pt(11)
+    st.paragraph_format.line_spacing = 1.15; st.paragraph_format.space_after = Pt(8)
+    for k, t in enumerate(CARTA[idi]["cuerpo"]):
+        p = doc.add_paragraph(t.format(fecha=fecha, titulo=titulo, correo=CORREO or ("[correo]" if idi == "es" else "[e-mail]")))
+        if k == 0:
+            p.alignment = WD_ALIGN_PARAGRAPH.RIGHT
+        elif len(t) > 200:
+            p.alignment = WD_ALIGN_PARAGRAPH.JUSTIFY
+    salida.mkdir(parents=True, exist_ok=True)
+    out = salida / CARTA[idi]["nombre"]
     doc.save(out)
     return out
 
@@ -448,9 +543,16 @@ if __name__ == "__main__":
     ap = argparse.ArgumentParser(description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter)
     ap.add_argument("--raiz", default=r"D:\Mi unidad\InSAR_LaGuaira_Resultados\GUAIRA-SAR")
     ap.add_argument("--salida", default=None, help="carpeta de salida (por defecto <raiz>/06_articulo/manuscrito)")
+    ap.add_argument("--fecha", default=None, help="fecha de la carta AAAA-MM-DD (por defecto hoy) / cover-letter date")
     a = ap.parse_args()
+    import datetime as _dt
+    _h = _dt.date.fromisoformat(a.fecha) if a.fecha else _dt.date.today()
+    _MES = ["enero", "febrero", "marzo", "abril", "mayo", "junio", "julio", "agosto", "septiembre", "octubre", "noviembre", "diciembre"]
+    a.fecha_carta = {"es": f"{_h.day} de {_MES[_h.month - 1]} de {_h.year}", "en": _h.strftime("%B ") + str(_h.day) + f", {_h.year}"}
     sal = Path(a.salida) if a.salida else Path(a.raiz) / "06_articulo" / "manuscrito"
     for idi in ("es", "en"):
         for f_ in (hacer, hacer_suplemento):
             o = f_(idi, a.raiz, sal)
             print(f"✅ {o}  ({o.stat().st_size / 1e6:.1f} MB)")
+        o = hacer_carta(idi, sal, a.fecha_carta[idi])
+        print(f"✅ {o}")

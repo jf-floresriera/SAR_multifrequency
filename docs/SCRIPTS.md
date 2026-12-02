@@ -62,10 +62,12 @@
 | [`descargar_opticos.py`](../src/descargar_opticos.py) | Descarga de recortes ópticos (Planet/Vantor) | Download of optical crops (Planet/Vantor) |
 | [`comparar_paletas.py`](../src/comparar_paletas.py) | Comparación de paletas de color (decisión de estilo) | Color-map comparison (style decision) |
 | [`demo_estilo.py`](../src/demo_estilo.py) | Ejemplo del estilo de figuras | Figure style demo |
+| [`zenodo_borrador.py`](../src/zenodo_borrador.py) | Sube los productos propios a un BORRADOR de Zenodo (no publica; celda E4) | Uploads this study's products to a Zenodo DRAFT (does not publish; cell E4) |
 
 ## Manuscrito / Manuscript
 
 | Script | Español | English |
 |---|---|---|
 | [`manuscrito/hacer_word.py`](../manuscrito/hacer_word.py) | Word con formato SRL (es/en): manuscrito con tablas y figuras, y suplemento aparte | SRL-formatted Word (es/en): manuscript with tables and figures, and separate supplement |
+| [`docs/hacer_bosquejo_flujo.py`](hacer_bosquejo_flujo.py) | Bosquejo del flujo metodológico (es/en), dibujado con código | Methodology workflow sketch (es/en), drawn with code |
 | [`docs/make_animations_articulo.py`](make_animations_articulo.py) | GIF animados del README en español e inglés (sin imágenes Vantor) | README animated GIFs in Spanish and English (no Vantor imagery) |

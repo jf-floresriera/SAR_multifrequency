@@ -52,7 +52,7 @@ GUAIRA-SAR/06_articulo/
 ├── figuras/        Fig01 … Fig10        (es / en · png, pdf, tiff, eps)
 ├── tablas/         Tabla1 … Tabla3      (es / en · csv, md)
 ├── suplementario/  FigS1 … FigS10, TablaS1 … TablaS9
-├── manuscrito/     SRL_manuscrito_{es,en}.docx · SRL_suplemento_{es,en}.docx
+├── manuscrito/     SRL_manuscrito_{es,en}.docx · SRL_suplemento_es.docx / SRL_supplement_en.docx · SRL_carta_editor_es.docx / SRL_cover_letter_en.docx · maqueta/SRL_maqueta_2col_{es,en}
 └── INDICE_es.md / INDEX_en.md           (what each file is and where it comes from)
 ```
 
@@ -119,7 +119,7 @@ GUAIRA-SAR/06_articulo/
 ├── figuras/        Fig01 … Fig10        (es / en · png, pdf, tiff, eps)
 ├── tablas/         Tabla1 … Tabla3      (es / en · csv, md)
 ├── suplementario/  FigS1 … FigS10, TablaS1 … TablaS9
-├── manuscrito/     SRL_manuscrito_{es,en}.docx · SRL_suplemento_{es,en}.docx
+├── manuscrito/     SRL_manuscrito_{es,en}.docx · SRL_suplemento_es.docx / SRL_supplement_en.docx · SRL_carta_editor_es.docx / SRL_cover_letter_en.docx · maqueta/SRL_maqueta_2col_{es,en}
 └── INDICE_es.md / INDEX_en.md           (qué es cada archivo y de dónde sale)
 ```
 

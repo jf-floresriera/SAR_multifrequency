@@ -3,9 +3,9 @@
      [VERIFICAR] = dato que hay que confirmar antes del envío. -->
 # De la falla a la fachada: observaciones SAR multifrecuencia (bandas C, L y X) y ópticas de alta resolución del doblete sísmico del 24 de junio de 2026 en Venezuela, a lo largo de la costa de La Guaira
 
-**Autor:** Jesús Enrique Flores Riera¹* · ¹ Universidad Nacional de Colombia [VERIFICAR sede, facultad o departamento y ORCID] · * Autor de correspondencia: [correo]; [dirección postal]
+**Autores:** Jesús Enrique Flores-Riera¹* (ORCID: https://orcid.org/0000-0002-8167-4212) e Ivan Lizarazo¹ (ORCID: https://orcid.org/0000-0002-9954-6921) · ¹ Departamento de Agronomía, Facultad de Ciencias Agrarias, Universidad Nacional de Colombia, Bogotá, Colombia · * Autor de correspondencia: [correo]; Facultad de Ciencias Agrarias, Universidad Nacional de Colombia, Carrera 30 No. 45-03, Bogotá D.C., Colombia
 
-**Conflictos de interés:** El autor declara no tener conflictos de interés.
+**Conflictos de interés:** Los autores declaran no tener conflictos de interés.
 
 ## Resumen
 El doblete sísmico de rumbo del 24 de junio de 2026 (Mw 7,2 y 7,5) en la costa central de Venezuela fue observado por radares de apertura sintética (SAR) en tres longitudes de onda y por imágenes ópticas submétricas, lo que permite comparar qué ve cada banda desde la falla hasta los edificios. Procesamos y armonizamos interferogramas cosísmicos de Sentinel-1 (banda C) y NISAR (banda L), estimamos la pérdida de coherencia con pares previos al sismo y co-registramos imágenes spotlight de Umbra (banda X) con imágenes ópticas a 0,35 m. Sentinel-1 ascendente y NISAR descendente coinciden casi línea por línea en un perfil costero, aunque la componente vertical queda mal resuelta (R² = 0,21). En bosque, la banda L conserva coherencia útil en el 60 % de los píxeles, frente al 28 % de la banda C. Con unos 55 000 edificios de referencia, la pérdida de coherencia separa el colapso mejor en banda L (área bajo la curva ROC, AUC = 0,63–0,66) que en banda C (0,57–0,60). En banda X, el coeficiente de variación local y la fracción de sombra separan los edificios destruidos con AUC de 0,67–0,70, pero solo tras corregir un desfase de 100–250 m de la imagen; sin co-registro el resultado se invierte. Dentro de la franja costera, ni la distancia a la falla ni el gradiente del desplazamiento predicen el daño (AUC = 0,47–0,53 con validación cruzada espacial). Estos resultados indican que la deformación medida por interferometría no basta para localizar el daño a escala de edificio, y sugieren combinar la coherencia en banda L para áreas amplias con radar de banda X co-registrado en los sectores críticos durante la respuesta rápida.
@@ -35,7 +35,7 @@ Para interpretar el daño usamos dos imágenes ópticas de Vantor de acceso abie
 ## Métodos
 
 ### Armonización de la interferometría
-Expresamos todos los desplazamientos en la línea de vista (LOS) en milímetros, con signo positivo hacia el satélite, y los llevamos a una grilla común de 0,0008° (≈ 88 m). Enmascaramos los píxeles con coherencia menor que 0,3 y excluimos el mar, por lo que las coberturas se informan sobre tierra. Cada producto se refirió a su campo lejano restando la mediana del LOS en los píxeles a más de 20 km de las fallas activas de la base GEM (Styron y Pagani, 2020), que para Venezuela recoge la cartografía de Audemard et al. (2000). En NISAR restamos la pantalla ionosférica estimada por división espectral (Gomba et al., 2016) que incluye el GUNW. El desenvolvimiento de fase lo realizó el proveedor sobre la escena completa; nuestros recortes son posteriores.
+Expresamos todos los desplazamientos en la línea de vista (LOS) en milímetros, con signo positivo hacia el satélite, y los llevamos a una grilla común de 0,0008° (≈ 88 m). Enmascaramos los píxeles con coherencia menor que 0,3 y excluimos el mar, por lo que las coberturas se informan sobre tierra. Cada producto se refirió a su campo lejano restando la mediana del LOS en los píxeles a más de 20 km de las fallas activas de la base GEM (Styron y Pagani, 2020), que para Venezuela recoge la cartografía de Audemard et al. (2000). En NISAR restamos la pantalla ionosférica estimada por división espectral (Gomba et al., 2016) que incluye el GUNW. La Tabla 2 resume el desfase de referencia, la corrección ionosférica y la coherencia de cada producto. El desenvolvimiento de fase lo realizó el proveedor sobre la escena completa; nuestros recortes son posteriores.
 
 Al comparar nuestros productos NISAR con los de UCSD para el mismo par y pasada encontramos una franja de ≈ 8 km en el borde este de la pasada 162A (cuadro 7) con fase mal desenvuelta: allí la diferencia con UCSD es de −43 a −77 mm, frente a ≈ 0 mm a más de 10 km del borde. Enmascaramos 10 km de ese borde (criterio geométrico, independiente de UCSD). Tras la corrección, la costura entre las pasadas 162A y 061A bajó de 148 a 28 mm (RMS de la diferencia en el solape) y el acuerdo con UCSD es R² = 0,89–0,99 y RMSE = 17,5–42 mm según la pasada (Tabla S3).
 
@@ -96,109 +96,121 @@ Las bandas C y L registran de forma consistente el desplazamiento cosísmico del
 
 ## Datos y recursos (Data and Resources)
 *(todas las URL con mes y año de último acceso)*
-- Epicentros y magnitudes: USGS, Earthquake Hazards Program, eventos us6000t7zc y us6000t7zp, https://earthquake.usgs.gov (último acceso [mes] 2026).
-- Sentinel-1 (Copernicus, ESA) procesado con HyP3 de la Alaska Satellite Facility (ASF), https://hyp3-docs.asf.alaska.edu; NISAR GUNW de NASA/ISRO distribuidos por ASF DAAC, https://search.asf.alaska.edu (último acceso [mes] 2026).
-- Umbra Open Data Program, CC BY 4.0, https://umbra.space/open-data (último acceso [mes] 2026).
+- Epicentros y magnitudes: USGS, Earthquake Hazards Program, eventos us6000t7zc y us6000t7zp, https://earthquake.usgs.gov (último acceso diciembre de 2026).
+- Sentinel-1 (Copernicus, ESA) procesado con HyP3 de la Alaska Satellite Facility (ASF), https://hyp3-docs.asf.alaska.edu; NISAR GUNW de NASA/ISRO distribuidos por ASF DAAC, https://search.asf.alaska.edu (último acceso diciembre de 2026).
+- Umbra Open Data Program, CC BY 4.0, https://umbra.space/open-data (último acceso diciembre de 2026).
 - Imágenes ópticas © 2026 Vantor (antes Maxar), Vantor Open Data Program, liberadas por la emergencia del sismo bajo licencia Creative Commons Atribución-NoComercial 4.0 (CC BY-NC 4.0; https://vantor-opendata.s3.amazonaws.com/LICENSE.TXT): escenas B160001100FF4510 (21 de marzo de 2026) y B140001100B5CA10 (29 de junio de 2026), https://vantor-opendata.s3.amazonaws.com/events/Venezuela-Earthquake-Jun-2026/ (último acceso diciembre de 2026).
-- Daño de referencia: HOTOSM, https://www.hotosm.org, y Copernicus Emergency Management Service, activación EMSR884, https://emergency.copernicus.eu (último acceso [mes] 2026).
-- Desplazamientos UCSD/Scripps (no revisados por pares): R. Garcia Gonzalez, M. Zebker, M. Brandin, B. Wu, Y. Magen, E. Tymofyeyeva y D. Sandwell, «M7.5 Venezuela Earthquake: Line of sight displacement revealed by NISAR, ALOS-2 and Sentinel-1 Interferometry», https://topex.ucsd.edu/VNZ_7.5/index.html (actualizado el 14 de agosto de 2026; último acceso [mes] 2026). [VERIFICAR el nombre «Y. Magen»]
-- Fallas activas: GEM Global Active Faults Database, https://github.com/GEMScienceTools/gem-global-active-faults; cobertura del suelo: ESA WorldCover 2021 v200, https://esa-worldcover.org (último acceso [mes] 2026).
+- Daño de referencia: HOTOSM, https://www.hotosm.org, y Copernicus Emergency Management Service, activación EMSR884, https://emergency.copernicus.eu (último acceso diciembre de 2026).
+- Desplazamientos UCSD/Scripps (no revisados por pares): R. Garcia Gonzalez, M. Zebker, M. Brandin, B. Wu, Y. Magen, E. Tymofyeyeva y D. Sandwell, «M7.5 Venezuela Earthquake: Line of sight displacement revealed by NISAR, ALOS-2 and Sentinel-1 Interferometry», https://topex.ucsd.edu/VNZ_7.5/index.html (actualizado el 14 de agosto de 2026; último acceso diciembre de 2026).
+- Fallas activas: GEM Global Active Faults Database, https://github.com/GEMScienceTools/gem-global-active-faults; cobertura del suelo: ESA WorldCover 2021 v200, https://esa-worldcover.org (último acceso diciembre de 2026).
 - Paletas de color científicas de Crameri (2018), aptas para daltónicos (Crameri et al., 2020).
+- Uso de inteligencia artificial: los autores usaron Claude (modelos de Anthropic, entre ellos Claude Opus 5.5) mediante el asistente Claude Code para escribir y depurar el código Python de procesamiento y el cuaderno reproducible, redactar y traducir (español–inglés) partes del texto del manuscrito y del suplemento, y dar formato a la lista de referencias. Las figuras las produjo el código de los autores (Matplotlib), no herramientas de generación de imágenes. Los autores ejecutaron y verificaron todo el código, las cifras y el texto, y asumen plena responsabilidad por el contenido.
 - Código y cuaderno reproducible: https://github.com/jf-floresriera/SAR_multifrequency (DOI de Zenodo en la versión de envío).
 
 ## Material suplementario
 El suplemento (archivo aparte) incluye: el desplazamiento en la línea de vista de los siete productos de UCSD (ALOS-2 y NISAR) en la región y en la costa (Figs. S1 y S2), las franjas, el desplazamiento y el perfil con los productos de UCSD (Figs. S3–S5), los mosaicos de NISAR tras recortar el borde de la pasada 162A (Fig. S6), la cronología de adquisiciones y pares usados (Fig. S7), las cinco ventanas de banda X sin y con la clasificación de daño (Figs. S8 y S9), los ocho índices de banda X por escena (Fig. S10), y las tablas de calidad por producto (Tabla S1), costuras de los mosaicos (Tabla S2), comparaciones entre bandas y con UCSD (Tabla S3), ΔCOH por pasada (Tabla S4), índices de banda X completos (Tabla S5), calidad del co-registro (Tabla S6), sensibilidad al co-registro (Tabla S7), distancia a la falla y gradientes LOS por clase de daño (Tabla S8) y regresiones logísticas (Tabla S9).
 
 ## Agradecimientos
+Agradecemos a la Alaska Satellite Facility (HyP3 y ASF DAAC), a la NASA y la ISRO (NISAR), a la Agencia Espacial Europea y al programa Copernicus (Sentinel-1 y activación EMSR884), al Umbra Open Data Program, al Vantor Open Data Program, al Equipo Humanitario de OpenStreetMap y al grupo de InSAR de UCSD/Scripps por poner sus datos y productos en acceso abierto durante la emergencia.
+<!-- Agregar aquí la financiación, si la hay. -->
 
 ## Referencias
-*Formato APA 7 (pedido del autor). Para el envío a SRL se convierte al estilo de la SSA (mismas obras; cambia solo la puntuación y la abreviatura de revistas).*
 
-Audemard, F. A., Machette, M. N., Cox, J. W., Dart, R. L., & Haller, K. M. (2000). *Map and database of Quaternary faults in Venezuela and its offshore regions* (Open-File Report 00-018). U.S. Geological Survey. https://doi.org/10.3133/ofr0018
+Audemard, F. A., M. N. Machette, J. W. Cox, R. L. Dart, and K. M. Haller (2000). Map and database of Quaternary faults in Venezuela and its offshore regions, U.S. Geol. Surv. Open-File Rept. 00-018, doi: 10.3133/ofr0018.
 
-Brunner, D., Lemoine, G., & Bruzzone, L. (2010). Earthquake damage assessment of buildings using VHR optical and SAR imagery. *IEEE Transactions on Geoscience and Remote Sensing, 48*(5), 2403–2420. https://doi.org/10.1109/TGRS.2009.2038274
+Brunner, D., G. Lemoine, and L. Bruzzone (2010). Earthquake damage assessment of buildings using VHR optical and SAR imagery, IEEE Trans. Geosci. Remote Sens. 48, no. 5, 2403–2420, doi: 10.1109/TGRS.2009.2038274.
 
-Cliff, N. (1993). Dominance statistics: Ordinal analyses to answer ordinal questions. *Psychological Bulletin, 114*(3), 494–509. https://doi.org/10.1037/0033-2909.114.3.494
+Cliff, N. (1993). Dominance statistics: Ordinal analyses to answer ordinal questions, Psychol. Bull. 114, no. 3, 494–509, doi: 10.1037/0033-2909.114.3.494.
 
-Crameri, F. (2018). *Scientific colour maps* [Software]. Zenodo. https://doi.org/10.5281/zenodo.1243862
+Crameri, F. (2018). Scientific colour maps, Zenodo, doi: 10.5281/zenodo.1243862.
 
-Crameri, F., Shephard, G. E., & Heron, P. J. (2020). The misuse of colour in science communication. *Nature Communications, 11*, Artículo 5444. https://doi.org/10.1038/s41467-020-19160-7
+Crameri, F., G. E. Shephard, and P. J. Heron (2020). The misuse of colour in science communication, Nat. Commun. 11, 5444, doi: 10.1038/s41467-020-19160-7.
 
-Dell'Acqua, F., & Gamba, P. (2012). Remote sensing and earthquake damage assessment: Experiences, limits, and perspectives. *Proceedings of the IEEE, 100*(10), 2876–2890. https://doi.org/10.1109/JPROC.2012.2196404
+Dell'Acqua, F., and P. Gamba (2012). Remote sensing and earthquake damage assessment: Experiences, limits, and perspectives, Proc. IEEE 100, no. 10, 2876–2890, doi: 10.1109/JPROC.2012.2196404.
 
-Efron, B. (1979). Bootstrap methods: Another look at the jackknife. *The Annals of Statistics, 7*(1), 1–26. https://doi.org/10.1214/aos/1176344552
+Efron, B. (1979). Bootstrap methods: Another look at the jackknife, Ann. Stat. 7, no. 1, 1–26, doi: 10.1214/aos/1176344552.
 
-Fielding, E. J., Talebian, M., Rosen, P. A., Nazari, H., Jackson, J. A., Ghorashi, M., & Walker, R. (2005). Surface ruptures and building damage of the 2003 Bam, Iran, earthquake mapped by satellite synthetic aperture radar interferometric correlation. *Journal of Geophysical Research: Solid Earth, 110*(B3), B03302. https://doi.org/10.1029/2004JB003299
+Fielding, E. J., M. Talebian, P. A. Rosen, H. Nazari, J. A. Jackson, M. Ghorashi, and R. Walker (2005). Surface ruptures and building damage of the 2003 Bam, Iran, earthquake mapped by satellite synthetic aperture radar interferometric correlation, J. Geophys. Res. 110, no. B3, B03302, doi: 10.1029/2004JB003299.
 
-Ge, P., Gokon, H., & Meguro, K. (2020). A review on synthetic aperture radar-based building damage assessment in disasters. *Remote Sensing of Environment, 240*, Artículo 111693. https://doi.org/10.1016/j.rse.2020.111693
+Ge, P., H. Gokon, and K. Meguro (2020). A review on synthetic aperture radar-based building damage assessment in disasters, Remote Sens. Environ. 240, 111693, doi: 10.1016/j.rse.2020.111693.
 
-Gomba, G., Parizzi, A., De Zan, F., Eineder, M., & Bamler, R. (2016). Toward operational compensation of ionospheric effects in SAR interferograms: The split-spectrum method. *IEEE Transactions on Geoscience and Remote Sensing, 54*(3), 1446–1461. https://doi.org/10.1109/TGRS.2015.2481079
+Gomba, G., A. Parizzi, F. De Zan, M. Eineder, and R. Bamler (2016). Toward operational compensation of ionospheric effects in SAR interferograms: The split-spectrum method, IEEE Trans. Geosci. Remote Sens. 54, no. 3, 1446–1461, doi: 10.1109/TGRS.2015.2481079.
 
-Haralick, R. M., Shanmugam, K., & Dinstein, I. (1973). Textural features for image classification. *IEEE Transactions on Systems, Man, and Cybernetics, SMC-3*(6), 610–621. https://doi.org/10.1109/TSMC.1973.4309314
+Haralick, R. M., K. Shanmugam, and I. Dinstein (1973). Textural features for image classification, IEEE Trans. Syst. Man Cybern. SMC-3, no. 6, 610–621, doi: 10.1109/TSMC.1973.4309314.
 
-Hogenson, K., Kristenson, H., Kennedy, J., Johnston, A., Rine, J., Logan, T., Zhu, J., Williams, F., Herrmann, J., Smale, J., & Meyer, F. (2020). *Hybrid Pluggable Processing Pipeline (HyP3): A cloud-native infrastructure for generic processing of SAR data* [Software]. Zenodo. https://doi.org/10.5281/zenodo.4646138
+Hogenson, K., H. Kristenson, J. Kennedy, A. Johnston, J. Rine, T. Logan, J. Zhu, F. Williams, J. Herrmann, J. Smale, and F. Meyer (2020). Hybrid Pluggable Processing Pipeline (HyP3): A cloud-native infrastructure for generic processing of SAR data, Zenodo, doi: 10.5281/zenodo.4646138.
 
-Holm, S. (1979). A simple sequentially rejective multiple test procedure. *Scandinavian Journal of Statistics, 6*(2), 65–70.
+Holm, S. (1979). A simple sequentially rejective multiple test procedure, Scand. J. Stat. 6, no. 2, 65–70.
 
-Kruskal, W. H., & Wallis, W. A. (1952). Use of ranks in one-criterion variance analysis. *Journal of the American Statistical Association, 47*(260), 583–621. https://doi.org/10.1080/01621459.1952.10483441
+Kruskal, W. H., and W. A. Wallis (1952). Use of ranks in one-criterion variance analysis, J. Am. Stat. Assoc. 47, no. 260, 583–621, doi: 10.1080/01621459.1952.10483441.
 
-Lee, J.-S. (1980). Digital image enhancement and noise filtering by use of local statistics. *IEEE Transactions on Pattern Analysis and Machine Intelligence, PAMI-2*(2), 165–168. https://doi.org/10.1109/TPAMI.1980.4766994
+Lee, J.-S. (1980). Digital image enhancement and noise filtering by use of local statistics, IEEE Trans. Pattern Anal. Mach. Intell. PAMI-2, no. 2, 165–168, doi: 10.1109/TPAMI.1980.4766994.
 
-Macchiarulo, V., Giardina, G., Milillo, P., Aktas, Y. D., & Whitworth, M. R. Z. (2024). Integrating post-event very high resolution SAR imagery and machine learning for building-level earthquake damage assessment. *Bulletin of Earthquake Engineering, 23*(12), 5021–5047. https://doi.org/10.1007/s10518-024-01877-1
+Macchiarulo, V., G. Giardina, P. Milillo, Y. D. Aktas, and M. R. Z. Whitworth (2024). Integrating post-event very high resolution SAR imagery and machine learning for building-level earthquake damage assessment, Bull. Earthq. Eng. 23, no. 12, 5021–5047, doi: 10.1007/s10518-024-01877-1.
 
-Nagaoka, S., Takada, Y., & Morishita, Y. (2025). Improved application of the split-spectrum method to L-band interferograms for ionospheric phase mitigation: A practical recipe. *Earth, Planets and Space, 77*(1), Artículo 82. https://doi.org/10.1186/s40623-025-02206-9
+Nagaoka, S., Y. Takada, and Y. Morishita (2025). Improved application of the split-spectrum method to L-band interferograms for ionospheric phase mitigation: A practical recipe, Earth Planets Space 77, no. 1, 82, doi: 10.1186/s40623-025-02206-9.
 
-O'Donnell, T. M., Zimmaro, P., Fielding, E. J., & Stewart, J. P. (2025). Quantitative validation of NASA ARIA damage proxy maps for detection of ground displacement from surface fault rupture from the 2019 Ridgecrest earthquake sequence. *Earthquake Spectra, 41*(5), 3273–3298. https://doi.org/10.1177/87552930251377727
+O'Donnell, T. M., P. Zimmaro, E. J. Fielding, and J. P. Stewart (2025). Quantitative validation of NASA ARIA damage proxy maps for detection of ground displacement from surface fault rupture from the 2019 Ridgecrest earthquake sequence, Earthq. Spectra 41, no. 5, 3273–3298, doi: 10.1177/87552930251377727.
 
-Plank, S. (2014). Rapid damage assessment by means of multi-temporal SAR—A comprehensive review and outlook to Sentinel-1. *Remote Sensing, 6*(6), 4870–4906. https://doi.org/10.3390/rs6064870
+Plank, S. (2014). Rapid damage assessment by means of multi-temporal SAR—A comprehensive review and outlook to Sentinel-1, Remote Sens. 6, no. 6, 4870–4906, doi: 10.3390/rs6064870.
 
-Rao, A., Jung, J., Silva, V., Molinario, G., & Yun, S.-H. (2023). Earthquake building damage detection based on synthetic-aperture-radar imagery and machine learning. *Natural Hazards and Earth System Sciences, 23*(2), 789–807. https://doi.org/10.5194/nhess-23-789-2023
+Rao, A., J. Jung, V. Silva, G. Molinario, and S.-H. Yun (2023). Earthquake building damage detection based on synthetic-aperture-radar imagery and machine learning, Nat. Hazards Earth Syst. Sci. 23, no. 2, 789–807, doi: 10.5194/nhess-23-789-2023.
 
-Roberts, D. R., Bahn, V., Ciuti, S., Boyce, M. S., Elith, J., Guillera-Arroita, G., Hauenstein, S., Lahoz-Monfort, J. J., Schröder, B., Thuiller, W., Warton, D. I., Wintle, B. A., Hartig, F., & Dormann, C. F. (2017). Cross-validation strategies for data with temporal, spatial, hierarchical, or phylogenetic structure. *Ecography, 40*(8), 913–929. https://doi.org/10.1111/ecog.02881
+Roberts, D. R., V. Bahn, S. Ciuti, M. S. Boyce, J. Elith, G. Guillera-Arroita, S. Hauenstein, J. J. Lahoz-Monfort, B. Schröder, W. Thuiller, D. I. Warton, B. A. Wintle, F. Hartig, and C. F. Dormann (2017). Cross-validation strategies for data with temporal, spatial, hierarchical, or phylogenetic structure, Ecography 40, no. 8, 913–929, doi: 10.1111/ecog.02881.
 
-Rosen, P. A., Hensley, S., Joughin, I. R., Li, F. K., Madsen, S. N., Rodríguez, E., & Goldstein, R. M. (2000). Synthetic aperture radar interferometry. *Proceedings of the IEEE, 88*(3), 333–382. https://doi.org/10.1109/5.838084
+Rosen, P. A., S. Hensley, I. R. Joughin, F. K. Li, S. N. Madsen, E. Rodríguez, and R. M. Goldstein (2000). Synthetic aperture radar interferometry, Proc. IEEE 88, no. 3, 333–382, doi: 10.1109/5.838084.
 
-Seppi, S. A., López-Martinez, C., & Joseau, M. J. (2022). Assessment of L-band SAOCOM InSAR coherence and its comparison with C-band: A case study over managed forests in Argentina. *Remote Sensing, 14*(22), Artículo 5652. https://doi.org/10.3390/rs14225652
+Seppi, S. A., C. López-Martinez, and M. J. Joseau (2022). Assessment of L-band SAOCOM InSAR coherence and its comparison with C-band: A case study over managed forests in Argentina, Remote Sens. 14, no. 22, 5652, doi: 10.3390/rs14225652.
 
-Studholme, C., Hill, D. L. G., & Hawkes, D. J. (1999). An overlap invariant entropy measure of 3D medical image alignment. *Pattern Recognition, 32*(1), 71–86. https://doi.org/10.1016/S0031-3203(98)00091-0
+Studholme, C., D. L. G. Hill, and D. J. Hawkes (1999). An overlap invariant entropy measure of 3D medical image alignment, Pattern Recogn. 32, no. 1, 71–86, doi: 10.1016/S0031-3203(98)00091-0.
 
-Styron, R., & Pagani, M. (2020). The GEM Global Active Faults Database. *Earthquake Spectra, 36*(1_suppl), 160–180. https://doi.org/10.1177/8755293020944182
+Styron, R., and M. Pagani (2020). The GEM Global Active Faults Database, Earthq. Spectra 36, no. 1_suppl, 160–180, doi: 10.1177/8755293020944182.
 
-Tomczak, M., & Tomczak, E. (2014). The need to report effect size estimates revisited: An overview of some recommended measures of effect size. *Trends in Sport Sciences, 1*(21), 19–25.
+Tomczak, M., and E. Tomczak (2014). The need to report effect size estimates revisited: An overview of some recommended measures of effect size, Trends Sport Sci. 21, no. 1, 19–25.
 
-Tong, X., Wang, Y., & Chen, S. (2023). Coseismic deformation of the 2023 Türkiye earthquake doublet from Sentinel-1 InSAR and implications for earthquake hazard. *Seismological Research Letters, 95*(2A), 574–583. https://doi.org/10.1785/0220230282
+Tong, X., Y. Wang, and S. Chen (2023). Coseismic deformation of the 2023 Türkiye earthquake doublet from Sentinel-1 InSAR and implications for earthquake hazard, Seismol. Res. Lett. 95, no. 2A, 574–583, doi: 10.1785/0220230282.
 
-Villarroya-Carpio, A., Lopez-Sanchez, J. M., & Engdahl, M. E. (2022). Sentinel-1 interferometric coherence as a vegetation index for agriculture. *Remote Sensing of Environment, 280*, Artículo 113208. https://doi.org/10.1016/j.rse.2022.113208
+Villarroya-Carpio, A., J. M. Lopez-Sanchez, and M. E. Engdahl (2022). Sentinel-1 interferometric coherence as a vegetation index for agriculture, Remote Sens. Environ. 280, 113208, doi: 10.1016/j.rse.2022.113208.
 
-Wang, C., Zhang, Y., Xie, T., Guo, L., Chen, S., Li, J., & Shi, F. (2022). A detection method for collapsed buildings combining post-earthquake high-resolution optical and synthetic aperture radar images. *Remote Sensing, 14*(5), Artículo 1100. https://doi.org/10.3390/rs14051100
+Wang, C., Y. Zhang, T. Xie, L. Guo, S. Chen, J. Li, and F. Shi (2022). A detection method for collapsed buildings combining post-earthquake high-resolution optical and synthetic aperture radar images, Remote Sens. 14, no. 5, 1100, doi: 10.3390/rs14051100.
 
-Wright, T. J., Parsons, B. E., & Lu, Z. (2004). Toward mapping surface deformation in three dimensions using InSAR. *Geophysical Research Letters, 31*(1), L01607. https://doi.org/10.1029/2003GL018827
+Wright, T. J., B. E. Parsons, and Z. Lu (2004). Toward mapping surface deformation in three dimensions using InSAR, Geophys. Res. Lett. 31, no. 1, L01607, doi: 10.1029/2003GL018827.
 
-Yun, S.-H., Hudnut, K., Owen, S., Webb, F., Simons, M., Sacco, P., Gurrola, E., Manipon, G., Liang, C., Fielding, E., Milillo, P., Hua, H., & Coletta, A. (2015). Rapid damage mapping for the 2015 Mw 7.8 Gorkha earthquake using synthetic aperture radar data from COSMO–SkyMed and ALOS-2 satellites. *Seismological Research Letters, 86*(6), 1549–1556. https://doi.org/10.1785/0220150152
+Yun, S.-H., K. Hudnut, S. Owen, F. Webb, M. Simons, P. Sacco, E. Gurrola, G. Manipon, C. Liang, E. Fielding, P. Milillo, H. Hua, and A. Coletta (2015). Rapid damage mapping for the 2015 Mw 7.8 Gorkha earthquake using synthetic aperture radar data from COSMO–SkyMed and ALOS-2 satellites, Seismol. Res. Lett. 86, no. 6, 1549–1556, doi: 10.1785/0220150152.
 
-Yunjun, Z., Fattahi, H., Pi, X., Rosen, P., Simons, M., Agram, P., & Aoki, Y. (2022). Range geolocation accuracy of C-/L-band SAR and its implications for operational stack coregistration. *IEEE Transactions on Geoscience and Remote Sensing, 60*, 1–19. https://doi.org/10.1109/TGRS.2022.3168509
+Yunjun, Z., H. Fattahi, X. Pi, P. Rosen, M. Simons, P. Agram, and Y. Aoki (2022). Range geolocation accuracy of C-/L-band SAR and its implications for operational stack coregistration, IEEE Trans. Geosci. Remote Sens. 60, 1–19, doi: 10.1109/TGRS.2022.3168509.
 
-Zanaga, D., Van De Kerchove, R., Daems, D., De Keersmaecker, W., Brockmann, C., Kirches, G., Wevers, J., Cartus, O., Santoro, M., Fritz, S., Lesiv, M., Herold, M., Tsendbazar, N.-E., Xu, P., Ramoino, F., & Arino, O. (2022). *ESA WorldCover 10 m 2021 v200* [Conjunto de datos]. Zenodo. https://doi.org/10.5281/zenodo.7254221
+Zanaga, D., R. Van De Kerchove, D. Daems, W. De Keersmaecker, C. Brockmann, G. Kirches, J. Wevers, O. Cartus, M. Santoro, S. Fritz, M. Lesiv, M. Herold, N.-E. Tsendbazar, P. Xu, F. Ramoino, and O. Arino (2022). ESA WorldCover 10 m 2021 v200, Zenodo, doi: 10.5281/zenodo.7254221.
 
-Zebker, H. A., & Villasenor, J. (1992). Decorrelation in interferometric radar echoes. *IEEE Transactions on Geoscience and Remote Sensing, 30*(5), 950–959. https://doi.org/10.1109/36.175330
+Zebker, H. A., and J. Villasenor (1992). Decorrelation in interferometric radar echoes, IEEE Trans. Geosci. Remote Sens. 30, no. 5, 950–959, doi: 10.1109/36.175330.
 
 ## Pies de figura
 **Figura 1.** Ubicación del doblete sísmico del 24 de junio de 2026. (a) Contexto en el norte de Sudamérica. (b) Región central de Venezuela con las fallas activas de la base GEM (Styron y Pagani, 2020) y los epicentros del USGS (Mw 7,2 y 7,5). (c) Costa de La Guaira con los sitios de daño y las poblaciones de referencia.
+Texto alternativo: Conjunto de mapas que muestra que el epicentro Mw 7,5 está en el mar, unos 20 km al oeste de Catia La Mar y junto a la falla de San Sebastián, mientras que el epicentro Mw 7,2 está en tierra unos 70 km más al oeste. En la costa de La Guaira la falla de San Sebastián corre justo mar adentro y paralela a la costa, la falla de Tacagua se separa hacia Caracas y los sitios de daño se extienden unos 30 km por una franja costera estrecha desde Catia La Mar hasta Naiguatá.
 
 **Figura 2.** Datos utilizados. (a) Ubicación. (b) Huellas de Sentinel-1 (banda C), NISAR (banda L), ALOS-2 procesado por UCSD (banda L), las escenas spotlight de Umbra (banda X) y las imágenes ópticas Vantor, con ciudades de referencia y epicentros. (c) Rumbo de vuelo (flecha continua) y dirección de mirada (flecha discontinua) de cada sensor y geometría, con el ángulo de incidencia.
+Texto alternativo: Mapa de huellas y diagramas de orientación. Las escenas de Sentinel-1 y NISAR cubren toda la región, las de ALOS-2 el interior, las huellas ópticas se agrupan entre Puerto Cabello y Caracas y las pequeñas escenas Umbra se concentran en la costa de La Guaira, donde se superponen todos los sensores. Sentinel-1 y ALOS-2 miran al este en ascendente y al oeste en descendente, mientras que NISAR mira al lado contrario, de modo que Sentinel-1 ascendente y NISAR descendente ven el terreno desde el mismo lado. La incidencia va de 27 a 48 grados.
 
 **Figura 3.** Franjas interferométricas cosísmicas en banda C (Sentinel-1) y banda L (NISAR) en las geometrías ascendente y descendente. Cada ciclo de color corresponde a media longitud de onda de desplazamiento en la línea de vista (28 mm en banda C y 119 mm en banda L). Paleta cíclica romaO (Crameri, 2018).
+Texto alternativo: Cuatro mapas de fase reenvuelta. Las franjas densas se concentran al sur de la costa entre unos 67,1 y 66,8 grados oeste, cerca de la unión de las fallas de San Sebastián y Tacagua. Los interferogramas de banda C son ruidosos y pierden las franjas en buena parte de las montañas boscosas, mientras que los de banda L muestran bandas anchas y continuas a través de las montañas, que registran varios cientos de milímetros de desplazamiento con muchos menos ciclos.
 
 **Figura 4.** Desplazamiento cosísmico en la línea de vista (LOS, mm; positivo hacia el satélite) de Sentinel-1 y NISAR en las geometrías ascendente y descendente, con la misma escala (±400 mm) y contornos cada 100 mm (continuos positivos, discontinuos negativos). Paleta roma invertida, recortada al 5–95 %.
+Texto alternativo: Cuatro mapas de desplazamiento. Los mapas de banda C muestran valores moderados con grandes vacíos sobre la vegetación. Los de banda L son casi continuos: NISAR ascendente muestra alejamiento del satélite de unos 300 a 400 mm en la costa al oeste de 67,0 grados oeste, y NISAR descendente muestra acercamiento al satélite de más de 300 mm cerca de la costa, que disminuye hacia el interior. Los signos opuestos en las dos geometrías son los esperables para un movimiento sobre todo horizontal.
 
 **Figura 5.** Componentes Este y Vertical del desplazamiento en banda C y banda L, obtenidas por mínimos cuadrados a partir de las geometrías ascendente y descendente suponiendo desplazamiento Norte nulo, y diferencia L − C en los píxeles de tierra comunes.
+Texto alternativo: Seis mapas. La componente Este en banda L muestra movimiento hacia el oeste de hasta unos 400 mm en la costa al oeste de 67,0 grados oeste; en banda C es menor y más irregular. La componente Vertical es pequeña y ruidosa en banda L, mientras que la banda C muestra un levantamiento de más de 100 mm en los cerros al sur de La Guaira que la banda L no reproduce, por lo que allí la diferencia L menos C es máxima. Esto ilustra la componente vertical mal resuelta.
 
 **Figura 6.** Perfil norte–sur del desplazamiento en la línea de vista a 66,95° O (mediana por intervalo de latitud). Sentinel-1 ascendente y NISAR descendente, que miran hacia el mismo lado en la dirección este–oeste, coinciden casi línea por línea entre 10,40° y 10,53° N.
+Texto alternativo: Gráfico de líneas de la mediana del desplazamiento frente a la latitud entre 10,40 y 10,60 grados norte. Sentinel-1 ascendente y NISAR descendente aumentan hacia el norte desde unos 50 a 100 mm hasta unos 300 mm cerca de 10,53 grados, con curvas casi superpuestas; NISAR descendente llega a unos 570 mm en la costa. Sentinel-1 descendente y NISAR ascendente son negativos y bajan hacia el norte hasta unos menos 350 y menos 700 mm. Los vacíos entre 10,54 y 10,58 grados son píxeles bajo el umbral de coherencia.
 
 **Figura 7.** Coherencia cosísmica por banda y cobertura del suelo (ESA WorldCover 2021). (a) Distribución de la coherencia en banda C (Sentinel-1, 7 días) y banda L (NISAR, 12 días) por clase, con el δ de Cliff L − C. (b) Porcentaje de píxeles con coherencia ≥ 0,3. La línea punteada en (a) marca el umbral de 0,3.
+Texto alternativo: Diagramas de caja y gráfico de barras. En la cobertura arbórea la mediana de coherencia en banda L es de unos 0,34 frente a 0,24 en banda C, y el 60 por ciento de los píxeles de banda L supera 0,3 frente al 28 por ciento en banda C; la banda L también es mayor en matorral. En zonas construidas y desnudas la coherencia de banda C es mayor (mediana de unos 0,80 frente a 0,67 en lo construido), aunque ambas bandas mantienen más del 80 por ciento de los píxeles sobre el umbral.
 
 **Figura 8.** Pérdida de coherencia (ΔCOH = coherencia previa − coherencia cosísmica) en banda C y banda L. Mapas por pasada y distribución por clase de daño de los edificios de referencia, con el δ de Cliff y el AUC de destruidos frente a sin daño.
+Texto alternativo: Cinco mapas de pérdida de coherencia de la costa con sus diagramas de caja. La pérdida es máxima en la franja costera urbanizada, donde se agrupan los edificios destruidos. Los mapas de banda C son más ruidosos y los edificios destruidos, dañados y sin daño tienen distribuciones parecidas (AUC 0,57 a 0,60). En banda L la pérdida de fondo es menor y los edificios destruidos muestran una pérdida claramente mayor que las otras clases (AUC 0,63 a 0,66). La pasada 162A solo cubre la mitad oeste de la costa tras recortar su borde.
 
 **Figura 9.** Daño a escala de edificio en banda X. (a) Ventanas S2 y S1 (700 × 700 m) en la imagen óptica Vantor antes (21 de marzo de 2026) y después del sismo (29 de junio de 2026) y en las escenas Umbra de 48° (30 de junio) y 27° (2 de julio), co-registradas con el desfase medido en cada ventana; contornos: edificios destruidos según HOTOSM y Copernicus EMS. (b) Distribución por clase de daño de los dos índices que más separan los edificios destruidos de los no dañados en cada escena, con el δ de Cliff (entre paréntesis, sin co-registro), el tamaño del efecto ε² y el valor p corregido por Holm. Cajas: intercuartil y mediana; bigotes: 1,5 veces el intercuartil. Imágenes ópticas © 2026 Vantor, Open Data Program, CC BY-NC 4.0; Umbra Open Data, CC BY 4.0.
+Texto alternativo: Arriba: dos ventanas de 700 m en ladera cerca de 67,01 grados oeste. Las imágenes ópticas posteriores muestran los edificios colapsados como manchas claras de escombros dentro de los contornos; en las imágenes de radar co-registradas los contornos caen sobre zonas de textura más uniforme y con menos sombra que las manzanas intactas vecinas. Abajo: los diagramas de caja muestran que los edificios destruidos (68) tienen menor coeficiente de variación local y fracción de sombra que los dañados (266) y sin daño (1095), sobre todo en la escena de 27 grados; en la de 48 grados el coeficiente de variación local no es significativo.
 
 **Figura 10.** Daño frente a deformación y distancia a la falla. (a) Gradiente horizontal del desplazamiento en la línea de vista en banda L (mediana de cuatro pasadas) con los edificios por clase de daño, la falla de San Sebastián (línea discontinua) y las poblaciones de referencia. (b) Porcentaje de edificios dañados y destruidos (clases excluyentes) por distancia a la falla, con intervalos de confianza de Wilson del 95 %. (c) Porcentaje de edificios con daño por intervalo de gradiente en banda C y L. (d) Curvas ROC de las regresiones logísticas con AUC por validación cruzada espacial (bloques de 2 km).
+Texto alternativo: Mapa y tres gráficos. El gradiente del desplazamiento en banda L es máximo, más de 300 mm por km, cerca de Catia La Mar, mientras que los edificios dañados y destruidos se reparten por toda la costa. La proporción de edificios dañados alcanza un máximo de cerca del 15 por ciento entre 1 y 2 km de la falla y no disminuye de forma continua con la distancia; los destruidos quedan por debajo del 2 por ciento. La proporción de dañados baja de unos 20 a 5 por ciento al aumentar el gradiente. Las curvas ROC quedan cerca de la diagonal (AUC 0,47 a 0,53), sin capacidad predictiva.

@@ -87,8 +87,18 @@ if met is not None:
 
 # ---------------------------------------------------------------- Tabla 2 · procesamiento y correcciones
 if met is not None:
-    t2 = met[["sensor", "track", "producto", "ionosfera", "offset_referencia_mm", "coh_ge_umbral_pct"]].copy()
-    t2["referencia"] = "mediana del campo lejano (> 20 km de fallas)"
+    cols2 = ["sensor", "track", "producto", "ionosfera", "offset_referencia_mm", "coh_ge_umbral_pct"]
+    cols2 += [c for c in ("referenciado", "huella_tierra_pct") if c in met.columns]
+    t2 = met[cols2].copy()
+    # 03-dic-2026: un producto sin píxeles suficientes a > 20 km de las fallas NO se refirió; antes aparecía con desfase 0,0.
+    # 3 Dec 2026: a product without enough pixels > 20 km from faults was NOT referenced; it used to show a 0.0 offset.
+    if "referenciado" in t2.columns:
+        ref_ok = t2["referenciado"].fillna(False).astype(bool)
+        t2.loc[~ref_ok, "offset_referencia_mm"] = np.nan
+        t2["referencia"] = np.where(ref_ok, "mediana del campo lejano (> 20 km de fallas)",
+                                    "sin referenciar: < 500 píxeles a > 20 km de las fallas")
+    else:
+        t2["referencia"] = "mediana del campo lejano (> 20 km de fallas)"
     if aud is not None and (aud["capa_o_correccion"].str.startswith("BANDERA")).any():
         b = aud[aud.capa_o_correccion.str.startswith("BANDERA")].drop_duplicates(["capa_o_correccion", "presente"])
         resumen_b = "; ".join(f"{r.capa_o_correccion.replace('BANDERA ', '')}={r.presente}" for r in b.itertuples())
@@ -96,7 +106,7 @@ if met is not None:
     else:
         t2["troposfera/marea (banderas GUNW)"] = np.where(t2["sensor"].eq("NISAR"), "por leer (ejecute `auditoria`)", "no aplicada")
     guardar(t2, "Tabla2_procesamiento", {"sensor": "sensor", "producto": "product", "ionosfera": "ionosphere", "offset_referencia_mm": "reference_offset_mm",
-                                         "coh_ge_umbral_pct": "coh_above_threshold_pct", "referencia": "reference",
+                                         "coh_ge_umbral_pct": "coh_above_threshold_pct", "referencia": "reference", "referenciado": "referenced", "huella_tierra_pct": "land_footprint_pct",
                                          "troposfera/marea (banderas GUNW)": "troposphere/tide (GUNW flags)"})
 
 # ---------------------------------------------------------------- Tabla S1 · calidad, con el análisis tierra/mar

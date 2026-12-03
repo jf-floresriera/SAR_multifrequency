@@ -23,7 +23,7 @@ EXT_FIG = ("png", "pdf", "tiff", "eps")
 FIGURAS = [
     ("Fig01_ubicacion",            f"{FIG}/borradores/mapa_ubicacion",          "Ubicación, fallas activas (GEM) y epicentros (USGS)", "Location, active faults (GEM) and epicentres (USGS)"),
     ("Fig02_datos_cobertura",      f"{FIG}/borradores/fig_cobertura",           "Huellas de los datos y geometrías de vuelo/mirada", "Data footprints and flight/look geometries"),
-    ("Fig03_franjas",              f"{FIG}/borradores/comparacion_franjas",     "Franjas cosísmicas C y L", "Coseismic fringes, C and L band"),
+    ("Fig03_flujo_trabajo",        f"{FIG}/borradores/flujo_metodologia",       "Flujo de trabajo por pregunta (docs/hacer_flujo_carriles.py)", "Workflow by research question (docs/hacer_flujo_carriles.py)"),
     ("Fig04_LOS_C_vs_L",           f"{FIG}/borradores/comparacion_modelos",     "Desplazamiento LOS C vs L (±400 mm)", "LOS displacement C vs L (±400 mm)"),
     ("Fig05_este_vertical",        f"{FIG}/borradores/descomposicion_C_vs_L",   "Componentes Este y Vertical, C vs L", "East and Up components, C vs L"),
     ("Fig06_perfil",               f"{FIG}/borradores/insar_perfil_comparable", "Perfil N–S a 66,95° O", "N–S profile at 66.95° W"),

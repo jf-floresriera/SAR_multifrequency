@@ -28,7 +28,8 @@ from docx.oxml.ns import qn
 from docx.shared import Inches, Pt, RGBColor
 
 import hacer_word as _hw
-from hacer_word import AQUI, FIGS, TXT, _alt_imagen, _campo, _pies_y_alt, _tablas_datos, _texto
+import ecuaciones as _ec
+from hacer_word import AQUI, FIGS, FIGS_S, PIES_S, TIT_S, TXT, _alt_imagen, _campo, _pies_y_alt, _tablas_datos, _texto
 
 AZUL = RGBColor(0x1F, 0x3A, 0x5F)
 GRIS = RGBColor(0x55, 0x55, 0x55)
@@ -196,6 +197,10 @@ def hacer(idi, raiz, salida):
             p.paragraph_format.left_indent = Inches(0.15); p.paragraph_format.first_line_indent = Inches(-0.15)
             continue
         tam = 8 if pequeño else 9.5
+        if _ec.es_ecuacion(l):                                            # ecuación editable / editable equation
+            _ec.agregar(doc, l, ancho_in=(ANCHO - 0.25) / 2, tam_pt=9.5)
+            primero = True
+            continue
         if l.startswith("- "):
             p = _par(doc, "• " + l[2:], tam=tam, alin=WD_ALIGN_PARAGRAPH.JUSTIFY, despues=1)
             p.paragraph_format.left_indent = Inches(0.12); p.paragraph_format.first_line_indent = Inches(-0.12)
@@ -213,10 +218,44 @@ def hacer(idi, raiz, salida):
             _figura(doc, idi, raiz, n, pies_fig[n - 1], alts[n - 1])
     for n in sorted(set(tablas) - puestas_t):
         _tabla(doc, idi, *tablas[n])
+    _anexos(doc, idi, raiz, pies_fig)
     salida.mkdir(parents=True, exist_ok=True)
     out = salida / f"SRL_maqueta_2col_{idi}.docx"
     doc.save(out)
     return out
+
+
+def _anexos(doc, idi, raiz, pies_fig):
+    """Al final de la maqueta: lista de pies de figura (texto principal) y material suplementario (Figs. S1–S10 y títulos
+    de las Tablas S1–S9). / At the end: list of figure captions and the supplemental material."""
+    es = idi == "es"
+    _seccion(doc, 1)
+    p = _par(doc, "PIES DE FIGURA" if es else "FIGURE CAPTIONS", tam=9, negrita=True, color=AZUL, antes=8, despues=4)
+    p.paragraph_format.page_break_before = True
+    for pf in pies_fig:
+        _par(doc, pf, tam=8.5, alin=WD_ALIGN_PARAGRAPH.JUSTIFY, despues=4)
+    p = _par(doc, "MATERIAL SUPLEMENTARIO" if es else "SUPPLEMENTAL MATERIAL", tam=11, negrita=True, color=AZUL, antes=0, despues=6)
+    p.paragraph_format.page_break_before = True
+    S = f"{raiz}/06_articulo/suplementario"
+    et = "Figura" if es else "Figure"
+    for i, (nom, pf) in enumerate(zip(FIGS_S, PIES_S[idi]), 1):
+        im = Image.open(f"{S}/{nom}_{idi}.png").convert("RGB")
+        if im.width > 2400:
+            im = im.resize((2400, round(im.height * 2400 / im.width)), Image.LANCZOS)
+        buf = io.BytesIO(); im.save(buf, "JPEG", quality=88, dpi=(300, 300)); buf.seek(0)
+        ancho = min(ANCHO, 7.6 * im.width / im.height)
+        q = doc.add_paragraph(); q.alignment = WD_ALIGN_PARAGRAPH.CENTER
+        if i > 1:
+            q.paragraph_format.page_break_before = True
+        q.paragraph_format.keep_with_next = True
+        q.add_run().add_picture(buf, width=Inches(ancho))
+        _par(doc, f"**{et} S{i}.** {pf}", tam=8.5, alin=WD_ALIGN_PARAGRAPH.JUSTIFY, despues=6)
+    p = _par(doc, "Tablas del material suplementario" if es else "Supplemental tables", tam=9, negrita=True, color=AZUL,
+             antes=10, despues=4)
+    p.paragraph_format.page_break_before = True
+    et = "Tabla" if es else "Table"
+    for i, t in enumerate(TIT_S[idi], 1):
+        _par(doc, f"**{et} S{i}.** {t}", tam=8.5, alin=WD_ALIGN_PARAGRAPH.JUSTIFY, despues=4)
 
 
 if __name__ == "__main__":

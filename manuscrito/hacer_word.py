@@ -28,6 +28,9 @@ from docx.oxml import OxmlElement
 from docx.oxml.ns import qn
 from docx.shared import Inches, Pt
 
+sys.path.insert(0, str(Path(__file__).resolve().parent))
+import ecuaciones as _ec                      # ecuaciones editables (OMML) / editable equations
+
 for _s in (sys.stdout, sys.stderr):
     try:
         _s.reconfigure(encoding="utf-8")
@@ -36,14 +39,15 @@ for _s in (sys.stdout, sys.stderr):
 AQUI = Path(__file__).resolve().parent
 Image.MAX_IMAGE_PIXELS = None
 
-FIGS = ["Fig01_ubicacion", "Fig02_datos_cobertura", "Fig03_franjas", "Fig04_LOS_C_vs_L", "Fig05_este_vertical", "Fig06_perfil",
+FIGS = ["Fig01_ubicacion", "Fig02_datos_cobertura", "Fig03_flujo_trabajo", "Fig04_LOS_C_vs_L", "Fig05_este_vertical", "Fig06_perfil",
         "Fig07_coherencia_cobertura", "Fig08_perdida_coherencia", "Fig09_banda_X_compuesta", "Fig10_danio_deformacion"]
 TXT = {
     "es": dict(tablas="Tablas", figuras="Figuras", tabla="Tabla", figura="Figura", pies="## Pies de figura", refs="## Referencias",
                t1="Pares interferométricos cosísmicos utilizados. Las imágenes Umbra (banda X) y Vantor (ópticas) se describen en el texto.",
                t2="Procesamiento y referencia de cada producto interferométrico. Desfase: valor restado para referir al campo lejano "
-                  "(mediana de los píxeles a más de 20 km de las fallas activas); coherencia: porcentaje de píxeles de tierra con "
-                  "coherencia ≥ 0,3 (no disponible para los productos de UCSD).",
+                  "(mediana de los píxeles a más de 20 km de las fallas activas); «sin ref.»: producto sin píxeles suficientes (< 500) "
+                  "en el campo lejano, que no se refirió. Coherencia: porcentaje de los píxeles de tierra dentro de la huella del "
+                  "producto con coherencia ≥ 0,3 (no disponible para los productos de UCSD).",
                t3="Detección de daño por banda: δ de Cliff de edificios destruidos frente a sin daño (IC 95 % por bootstrap), AUC de "
                   "separación y δ de edificios dañados frente a sin daño. Banda X: los dos índices que más separan en cada escena, "
                   "con la imagen co-registrada; p de Kruskal–Wallis (corregido por Holm en banda X).",
@@ -54,7 +58,8 @@ TXT = {
     "en": dict(tablas="Tables", figuras="Figures", tabla="Table", figura="Figure", pies="## Figure Captions", refs="## References",
                t1="Coseismic interferometric pairs used. The Umbra (X-band) and Vantor (optical) images are described in the text.",
                t2="Processing and referencing of each interferometric product. Offset: value subtracted to reference to the far field "
-                  "(median of pixels more than 20 km from active faults); coherence: percentage of land pixels with coherence ≥ 0.3 "
+                  "(median of pixels more than 20 km from active faults); not ref.: product with too few (< 500) far-field pixels, "
+                  "which was not referenced. Coherence: percentage of land pixels within the product footprint with coherence ≥ 0.3 "
                   "(not available for UCSD products).",
                t3="Damage detection by band: Cliff's δ of destroyed versus undamaged buildings (95% bootstrap confidence interval), "
                   "separation AUC, and δ of damaged versus undamaged buildings. X-band: the two indices that best separate the classes "
@@ -182,7 +187,8 @@ def _tablas_datos(idi, raiz):
     t2 = pd.read_csv(f"{T}/Tabla2_procesamiento_es.csv")
     filas = [[r.sensor, r.track + (" " + r.producto.split("_")[2] if r.producto.startswith("NISAR") else ""),
               r.ionosfera if idi == "es" else IONO_EN.get(r.ionosfera, r.ionosfera),
-              f"{r.offset_referencia_mm:.1f}".replace(".", "," if idi == "es" else "."),
+              (("sin ref." if idi == "es" else "not ref.") if pd.isna(r.offset_referencia_mm)
+               else f"{r.offset_referencia_mm:.1f}".replace(".", "," if idi == "es" else ".")),
               "—" if pd.isna(r.coh_ge_umbral_pct) else f"{r.coh_ge_umbral_pct:.1f}".replace(".", "," if idi == "es" else ".")]
              for _, r in t2.iterrows()]
     out.append((2, TX["t2"], TX["c2"], filas, [1.1, 0.9, 2.6, 0.9, 1.0]))
@@ -221,9 +227,13 @@ def hacer(idi, raiz, salida):
     pie = sec.footer.paragraphs[0]; pie.alignment = WD_ALIGN_PARAGRAPH.CENTER; _campo(pie, "PAGE")
 
     en_refs = False
+    tras_ecuacion = False
     for linea in cuerpo.splitlines():
         l = linea.rstrip()
         if not l.strip():
+            continue
+        if _ec.es_ecuacion(l):                                             # ecuación editable de Word / editable Word equation
+            _ec.agregar(doc, l, ancho_in=6.5); tras_ecuacion = True
             continue
         if l.startswith("# "):
             p = doc.add_paragraph(); p.alignment = WD_ALIGN_PARAGRAPH.CENTER; r = p.add_run(l[2:]); r.bold = True; r.font.size = Pt(14)
@@ -248,8 +258,9 @@ def hacer(idi, raiz, salida):
             p = doc.add_paragraph(); _texto(p, l.strip())
             if en_refs:                                                  # sangría francesa / hanging indent
                 p.paragraph_format.left_indent = Inches(0.5); p.paragraph_format.first_line_indent = Inches(-0.5)
-            elif not l.startswith("**"):
+            elif not l.startswith("**") and not tras_ecuacion:
                 p.paragraph_format.first_line_indent = Inches(0.5)
+        tras_ecuacion = False
 
     # ---- tablas / tables
     _salto(doc)

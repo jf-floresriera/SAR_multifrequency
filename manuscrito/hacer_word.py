@@ -98,9 +98,9 @@ def _texto(par, s, cursiva_base=False):
     for trozo in re.split(r"(\*\*[^*]+\*\*|\*[^*]+\*)", s):
         if not trozo:
             continue
-        if trozo.startswith("**"):
+        if re.fullmatch(r"\*\*[^*]+\*\*", trozo):
             r = par.add_run(trozo[2:-2]); r.bold = True
-        elif trozo.startswith("*"):
+        elif re.fullmatch(r"\*[^*]+\*", trozo):                     # solo si cierra: «* Autor…» no es cursiva (perdía la última letra del correo)
             r = par.add_run(trozo[1:-1]); r.italic = not cursiva_base
         else:
             r = par.add_run(trozo); r.italic = cursiva_base

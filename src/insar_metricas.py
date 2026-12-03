@@ -154,18 +154,30 @@ cache = {}
 OFF = {}                      # desfase de referencia por producto (mm) / reference offset per product (mm)
 met = []
 dist = _dist_falla_km(VR)
+# Máscara de tierra de la ventana (para el % de coherencia: solo tierra dentro de la huella de cada producto).
+# Land mask of the window (coherence %: only land pixels inside each product's footprint). Corregido 03-dic-2026.
+try:
+    from mascaras import mascara_tierra
+    TIERRA = mascara_tierra(RAIZ, _grilla(VR)[2], (_grilla(VR)[1], _grilla(VR)[0]))
+except Exception:
+    TIERRA = None
+if TIERRA is None:
+    TIERRA = np.ones((_grilla(VR)[1], _grilla(VR)[0]), bool)
+TIERRA = np.asarray(TIERRA, bool)
 for i, p in prod.iterrows():
-    los = _a_ll(p.los, VR) * ESC                      # cm
+    los = _a_ll(p.los, VR) * ESC                      # mm
     coh = _a_ll(p.pref + "_coh.tif", VR)
     if np.isfinite(coh).any():
         los = np.where(coh >= COH_MIN, los, np.nan)
     # REFERENCIA: la fase desenvuelta tiene un desfase constante ARBITRARIO; sin restarlo los mapas no son comparables.
     # REFERENCE: unwrapped phase has an ARBITRARY constant offset; without removing it maps are not comparable.
     off = 0.0
+    referenciado, n_lejos = False, 0
     if REFERENCIAR and dist is not None:
         lj = np.isfinite(los) & (dist > KM_FALLA)
-        if lj.sum() > 500:
-            off = float(np.nanmedian(los[lj])); los = los - off
+        n_lejos = int(lj.sum())
+        if n_lejos > 500:
+            off = float(np.nanmedian(los[lj])); los = los - off; referenciado = True
         else:
             print(f"   [!] {p.nombre}: sin píxeles de campo lejano para referenciar / no far-field pixels to reference")
     OFF[p.nombre] = off
@@ -180,7 +192,15 @@ for i, p in prod.iterrows():
         cobertura_pct=round(100 * v.mean(), 1),
         offset_referencia_mm=round(off, 2),
         coh_media=round(float(np.nanmean(coh)), 3) if np.isfinite(coh).any() else np.nan,
-        coh_ge_umbral_pct=round(100 * float(np.nanmean(coh >= COH_MIN)), 1) if np.isfinite(coh).any() else np.nan,
+        # % de píxeles de TIERRA con dato (dentro de la huella) con coherencia ≥ umbral. Antes (hasta 02-dic) el denominador era
+        # toda la ventana regional, incluido el mar y lo que queda fuera de la huella, y los valores salían artificialmente bajos.
+        # % of LAND pixels with data (inside the footprint) with coherence ≥ threshold. Until 2 Dec the denominator was the whole
+        # regional window, including sea and areas outside the footprint, which made the values artificially low.
+        coh_ge_umbral_pct=(round(100 * float(np.mean(coh[np.isfinite(coh) & TIERRA] >= COH_MIN)), 1)
+                           if (np.isfinite(coh) & TIERRA).any() else np.nan),
+        huella_tierra_pct=round(100 * float((np.isfinite(coh) & TIERRA).sum() / max(TIERRA.sum(), 1)), 1) if np.isfinite(coh).any() else np.nan,
+        referenciado=referenciado,
+        pix_campo_lejano=n_lejos,
         los_p2_mm=round(float(np.nanpercentile(los[v], 2)), 2) if v.any() else np.nan,
         los_p98_mm=round(float(np.nanpercentile(los[v], 98)), 2) if v.any() else np.nan,
         los_abs_p99_mm=round(float(np.nanpercentile(np.abs(los[v]), 99)), 2) if v.any() else np.nan,
@@ -192,7 +212,7 @@ for i, p in prod.iterrows():
 M = pd.DataFrame(met)
 COLS_EN = {"offset_referencia_mm": "reference_offset_mm", "ionosfera": "ionosphere", "fuente": "source", "sensor": "sensor", "banda": "band", "track": "track", "fecha_ref": "ref_date", "fecha_sec": "sec_date",
            "linea_base_dias": "baseline_days", "relacion_sismo": "relation_to_quake", "cobertura_pct": "coverage_pct",
-           "coh_media": "mean_coherence", "coh_ge_umbral_pct": f"coh_ge_{COH_MIN}_pct", "los_p2_mm": "los_p2_mm",
+           "coh_media": "mean_coherence", "referenciado": "referenced", "huella_tierra_pct": "land_footprint_pct", "pix_campo_lejano": "far_field_pixels_used", "coh_ge_umbral_pct": f"coh_ge_{COH_MIN}_pct", "los_p2_mm": "los_p2_mm",
            "los_p98_mm": "los_p98_mm", "los_abs_p99_mm": "los_abs_p99_mm",
            "ruido_campo_lejano_mm": "far_field_noise_mm", "n_pix_campo_lejano": "n_far_field_pixels",
            "mirada_E_media": "look_E_mean", "mirada_U_media": "look_U_mean", "producto": "product"}

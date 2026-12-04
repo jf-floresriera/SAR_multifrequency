@@ -8,7 +8,7 @@ Parte de la maqueta v22 (editada por el autor) y:
   3) añade las Tablas S10 y S11 (sin corrección vs fase–altura vs GACOS);
   4) actualiza el texto (Métodos, Resultados, Discusión, Limitaciones, Datos y recursos, Suplemento y Texto S1).
 Uso en Colab:  !python "{REPO}/manuscrito/actualizar_maqueta_v23.py" --raiz "{RAIZ}"
-Busca SRL_maqueta_2col_{es,en}_v22.docx en Drive y escribe *_v23.docx en la misma carpeta.
+Busca SRL_maqueta_2col_{es,en}_v22.docx en {RAIZ}/07_articulo/{Español,English}/ y escribe *_v23.docx en la misma carpeta.
 """
 import argparse
 import copy
@@ -34,14 +34,17 @@ SUP, TAB, FIGD = f"{ART}/suplementario", f"{ART}/tablas", f"{ART}/figuras"
 
 
 def buscar(nombre):
-    for base in (f"{ART}/manuscrito/maqueta", f"{ART}/manuscrito", ART, "/content/drive/My Drive"):
+    """Busca la maqueta solo en carpetas conocidas del proyecto (recorrer todo Drive es lentísimo)."""
+    carpetas = [f"{RAIZ}/07_articulo/Español", f"{RAIZ}/07_articulo/English", f"{RAIZ}/07_articulo",
+                f"{ART}/manuscrito/maqueta", f"{ART}/manuscrito", ART]
+    for base in carpetas:
         if os.path.exists(f"{base}/{nombre}"):
             return f"{base}/{nombre}"
-    salta = {"01_datos_crudos", "02_procesados", "03_resultados", "04_figuras", "05_documentacion", ".Trash", "Colab Notebooks"}
-    for d, sub, fs in os.walk("/content/drive/My Drive"):
-        sub[:] = [s for s in sub if s not in salta]
-        if nombre in fs:
-            return f"{d}/{nombre}"
+    for base in (f"{RAIZ}/07_articulo", f"{ART}/manuscrito"):      # un nivel más, nunca todo Drive
+        if os.path.isdir(base):
+            for d in os.listdir(base):
+                if os.path.exists(f"{base}/{d}/{nombre}"):
+                    return f"{base}/{d}/{nombre}"
     return None
 
 

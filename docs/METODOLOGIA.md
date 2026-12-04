@@ -50,7 +50,7 @@ flowchart TD
 |---|---|---|---|---|
 | Referencia a campo lejano (> 20 km de fallas) | sí | sí | sí | ✅ |
 | Ionosfera | despreciable | pantalla GUNW | **no** (declarado) | ✅ / ⚠️ |
-| Troposfera estratificada (fase–elevación) o ERA5/GACOS | pendiente | según banderas del GUNW | — | ⬜ |
+| Troposfera: GACOS (ECMWF, ΔZTD / cos θ) adoptada; fase–elevación probada y descartada (Texto S1) | `gacos` (C1g–C1h) | `tropo` (C1f) | Tablas S10–S11 | ✅ |
 | Marea terrestre | ≲ 1 cm | capa en el GUNW | — | ⬜ |
 | Rampa orbital | pendiente | pendiente | — | ⬜ |
 | Saltos de desenvolvimiento (componentes conexas) | — | `_concomp.tif` sin usar aún | — | ⬜ (prioridad: costura NISAR ASC con RMS 147–171 mm vs MAD 3–33 mm) |

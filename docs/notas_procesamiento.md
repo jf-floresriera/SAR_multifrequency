@@ -135,3 +135,6 @@
 ### 04-dic-2026 · Maqueta v23 con GACOS (`manuscrito/actualizar_maqueta_v23.py`, celda E3b)
 - Parte de la v22 editada por el autor: reemplaza Figs. 4, 5, 6, 10 y S3–S6; actualiza la Tabla 2 (desfases; columna «Ionosfera y troposfera»); rehace S1, S2, S3, S8 y S9; añade S10 y S11; actualiza resumen, Métodos, Resultados, Discusión, Limitaciones, Datos y recursos, Suplemento y Texto S1.
 - Elimina una tabla ajena (ResNet/Xception/YOLO) que estaba pegada al final de la v22.
+
+### 04-dic-2026 · Documentación de reproducibilidad
+- `docs/REPRODUCE.md` (ES/EN) y la guía del cuaderno (celda 1) incluyen la troposfera con GACOS: cómo pedir los 6 mapas, dónde ponerlos, el orden C1f → C1g-0 → C1g → C1h, valores de comprobación (Tabla S11) y que E3b solo actualiza la maqueta del autor. Cuaderno 2026-12-04.08.

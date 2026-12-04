@@ -25,9 +25,19 @@ COH_MIN = 0.3
 USAR_IONO = globals().get("USAR_IONO", True)    # NISAR: usar *_los_iono_m.tif (división espectral del GUNW) si existe
 
 
+USAR_TROPO = globals().get("USAR_TROPO", False)   # usar *_los_tropo_m.tif (paso `tropo`, regresión fase–altura) si existe
+TROPO_ARTICULO = globals().get("TROPO_ARTICULO", False)   # True = la corrección se adopta en el artículo (escribe en la carpeta normal)
+SUF = "_tropo" if (USAR_TROPO and not TROPO_ARTICULO) else ""   # prueba: las salidas van a OTRA carpeta y no pisan las del artículo
+SAL_DESC = f"{RAIZ}/02_procesados/descomposicion{SUF}"
+
+
 def _ruta_los(pref):
     """OBSERVACIÓN: la ionosfera DEBE corregirse en banda L (NISAR/ALOS-2). Se usa la capa de pantalla ionosférica del GUNW
     (frecuencias A y B) cuando existe; si no, se avisa. / Ionosphere MUST be corrected in L-band; uses the GUNW screen when present."""
+    t = f"{pref}_los_tropo_m.tif"
+    if USAR_TROPO and os.path.exists(t):
+        print(f"   troposfera CORREGIDA (fase–altura) / troposphere CORRECTED: {os.path.basename(pref)}")
+        return t
     c = f"{pref}_los_iono_m.tif"
     if USAR_IONO and os.path.exists(c):
         print(f"   ionosfera CORREGIDA / ionosphere CORRECTED: {os.path.basename(pref)}")
@@ -146,12 +156,12 @@ import glob
 pref_n = sorted({p.rsplit("_los_m.tif", 1)[0] for p in glob.glob(f"{RAIZ}/02_procesados/nisar/*_los_m.tif")
                  if any(t in p for t in globals().get("NISAR_TRACKS", ("T061A", "T162A", "T054D", "T126D")))})
 print("NISAR:", [os.path.basename(p) for p in pref_n])
-E_L, U_L, tr = descomponer(pref_n, "NISAR_L", f"{RAIZ}/02_procesados/descomposicion")
+E_L, U_L, tr = descomponer(pref_n, "NISAR_L", SAL_DESC)
 
 # --- Sentinel-1: 033A + 025D
 pref_c = sorted({p.rsplit("_los_m.tif", 1)[0] for p in glob.glob(f"{RAIZ}/02_procesados/sentinel1/*_los_m.tif")})
 print("Sentinel-1:", [os.path.basename(p) for p in pref_c])
-E_C, U_C, _ = descomponer(pref_c, "S1_C", f"{RAIZ}/02_procesados/descomposicion")
+E_C, U_C, _ = descomponer(pref_c, "S1_C", SAL_DESC)
 
 # --- Comparación C vs L en la zona COMÚN y solo sobre TIERRA / C vs L on COMMON pixels, LAND only
 # Las LOS de sensores distintos no se comparan directamente (miran en direcciones distintas): se comparan Este y Vertical.
@@ -177,7 +187,7 @@ for comp, L_, C_ in (("Este", E_L, E_C), ("Vertical", U_L, U_C)):
     filas_cl.append(fila)
 import pandas as _pd
 CL = _pd.DataFrame(filas_cl)
-_sal = f"{RAIZ}/02_procesados/descomposicion"
+_sal = SAL_DESC
 CL.to_csv(f"{_sal}/comparacion_C_vs_L_es.csv", index=False)
 CL.rename(columns={"componente": "component", "pix_tierra": "land_pixels", "cobertura_C_tierra_pct": "C_land_coverage_pct",
                    "cobertura_L_tierra_pct": "L_land_coverage_pct", "comun_tierra_pct": "common_land_pct", "n_comun": "n_common",
@@ -281,5 +291,5 @@ def _fig(idioma):
 os.makedirs(f"{RAIZ}/04_figuras/borradores", exist_ok=True)
 for _i in ("es", "en"):
     _f = _fig(_i)
-    print(exportar(_f, f"descomposicion_C_vs_L_{_i}", f"{RAIZ}/04_figuras/borradores", formatos=("pdf", "tiff", "png")))
+    print(exportar(_f, f"descomposicion_C_vs_L{SUF}_{_i}", f"{RAIZ}/04_figuras/borradores", formatos=("pdf", "tiff", "png")))
     plt.close(_f)

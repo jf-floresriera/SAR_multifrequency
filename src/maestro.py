@@ -27,6 +27,7 @@ PASOS = [
     ("nisar_tif",   "C InSAR",      "nisar_gunw_a_geotiff.py",      "NISAR GUNW → GeoTIFF (LOS, coherencia)",             "NISAR GUNW → GeoTIFF (LOS, coherence)"),
     ("s1_tif",      "C InSAR",      "s1_hyp3_a_geotiff.py",         "Sentinel-1 HyP3 → GeoTIFF (LOS, coherencia)",        "Sentinel-1 HyP3 → GeoTIFF (LOS, coherence)"),
     ("presismico",  "C InSAR",      "presismico.py",                "Pares PRE-sísmicos (control): S-1 por HyP3 (confirmar) y NISAR GUNW", "Pre-seismic control pairs: S-1 via HyP3 (confirm) and NISAR GUNW"),
+    ("tropo",       "C InSAR",      "correccion_troposferica.py",   "Troposfera estratificada: regresión fase–altura con el DEM de HyP3 y su validación (solo S1 y NISAR)", "Stratified troposphere: phase–elevation regression with the HyP3 DEM and its validation (S1 and NISAR only)"),
     ("descomp",     "C InSAR",      "descomposicion_C_L.py",        "Este/Vertical C y L, L − C, validación GNSS",        "East/Up C and L, L − C, GNSS validation"),
     ("verif_iono",  "C InSAR",      "verificar_ionosfera.py",       "Punto B: ¿el GUNW ya trae la ionosfera aplicada? (banderas + prueba de campo lejano)", "Is the ionosphere already applied in the GUNW?"),
     ("ucsd_los",    "C InSAR",      "ucsd_los_a_geotiff.py",        "ALOS-2 y NISAR procesados por UCSD → GeoTIFF (7 tracks)",  "UCSD-processed ALOS-2 and NISAR → GeoTIFF (7 tracks)"),
@@ -53,7 +54,7 @@ PASOS = [
     ("exportar",    "E Salida",     "exportar_figuras_github.py",   "Preparar figuras para GitHub (sin Planet/Esri)",     "Prepare figures for GitHub (no Planet/Esri)"),
 ]
 IDS = [p[0] for p in PASOS]
-SIEMPRE = {"hyp3_estado", "descargas", "exportar", "auditoria", "qc", "mosaico", "comparacion", "insar_metricas", "tablas", "inventario", "cobertura", "presismico", "verif_iono", "optico", "indices_x", "danio_coh", "banda_x", "nisar_borde", "cobertura_coh", "danio_deform", "tabla3", "paquete"}     # idempotentes por diseño: se pueden correr siempre / idempotent: safe to always run
+SIEMPRE = {"hyp3_estado", "descargas", "exportar", "auditoria", "qc", "mosaico", "comparacion", "insar_metricas", "tablas", "inventario", "cobertura", "presismico", "verif_iono", "optico", "indices_x", "danio_coh", "banda_x", "nisar_borde", "cobertura_coh", "danio_deform", "tabla3", "paquete", "tropo"}     # idempotentes por diseño: se pueden correr siempre / idempotent: safe to always run
 
 # Hecho ANTES de este cuaderno (19-nov-2026), con la evidencia encontrada en Drive. Es evidencia de que el paso
 # se ejecutó, no una verificación del contenido de sus salidas. / Done BEFORE this notebook, with Drive evidence.

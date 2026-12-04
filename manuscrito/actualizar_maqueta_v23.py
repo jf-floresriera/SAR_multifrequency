@@ -348,9 +348,15 @@ def cambiar_figuras(doc, idi):
         m = re.match(r"(Figura|Figure) (S?\d+)\.", texto(p))
         if m and ult:
             fid = m.group(2); rid, ult = ult, None
-            if fid not in FIGS:
+            if fid in ("5", "6"):                       # por contenido: el perfil y la descomposición cambiaron de número
+                base_ = "figuras/Fig05_perfil" if re.search(r"Perfil|profile", texto(p)) else "figuras/Fig06_este_vertical"
+                if not os.path.exists(f"{ART}/{base_}_{idi}.png"):
+                    base_ = FIGS[fid]
+            elif fid in FIGS:
+                base_ = FIGS[fid]
+            else:
                 continue
-            nueva = f"{ART}/{FIGS[fid]}_{idi}.png"
+            nueva = f"{ART}/{base_}_{idi}.png"
             if not os.path.exists(nueva):
                 print(f"   [!] falta {nueva}"); continue
             parte = doc.part.related_parts[rid]

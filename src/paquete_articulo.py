@@ -17,6 +17,10 @@ import shutil
 RAIZ = globals().get("RAIZ", "/content/drive/My Drive/InSAR_LaGuaira_Resultados/GUAIRA-SAR")
 FIG, DOC, RES = f"{RAIZ}/04_figuras", f"{RAIZ}/05_documentacion", f"{RAIZ}/03_resultados"
 OUT = f"{RAIZ}/06_articulo"
+import glob as _glob
+for _viejo in ("Fig05_este_vertical", "Fig06_perfil"):   # nombres anteriores (04-dic-2026: el perfil pasó a Fig. 5 por el orden de citas)
+    for _f in _glob.glob(f"{OUT}/figuras/{_viejo}_*"):
+        os.remove(_f)
 EXT_FIG = ("png", "pdf", "tiff", "eps")
 
 # (nombre destino, ruta fuente sin _idioma.ext, descripción es, descripción en)
@@ -25,8 +29,8 @@ FIGURAS = [
     ("Fig02_datos_cobertura",      f"{FIG}/borradores/fig_cobertura",           "Huellas de los datos y geometrías de vuelo/mirada", "Data footprints and flight/look geometries"),
     ("Fig03_flujo_trabajo",        f"{FIG}/borradores/flujo_metodologia",       "Flujo de trabajo por pregunta (docs/hacer_flujo_carriles.py)", "Workflow by research question (docs/hacer_flujo_carriles.py)"),
     ("Fig04_LOS_C_vs_L",           f"{FIG}/borradores/comparacion_modelos",     "Desplazamiento LOS C vs L (±400 mm)", "LOS displacement C vs L (±400 mm)"),
-    ("Fig05_este_vertical",        f"{FIG}/borradores/descomposicion_C_vs_L",   "Componentes Este y Vertical, C vs L", "East and Up components, C vs L"),
-    ("Fig06_perfil",               f"{FIG}/borradores/insar_perfil_comparable", "Perfil N–S a 66,95° O", "N–S profile at 66.95° W"),
+    ("Fig05_perfil",               f"{FIG}/borradores/insar_perfil_comparable", "Perfil N–S a 66,95° O (se cita antes que la descomposición)", "N–S profile at 66.95° W (cited before the decomposition)"),
+    ("Fig06_este_vertical",        f"{FIG}/borradores/descomposicion_C_vs_L",   "Componentes Este y Vertical, C vs L", "East and Up components, C vs L"),
     ("Fig07_coherencia_cobertura", f"{FIG}/fig7_coherencia_cobertura",          "Coherencia por banda y cobertura del suelo", "Coherence by band and land cover"),
     ("Fig08_perdida_coherencia",   f"{FIG}/fig8_dcoh_C_vs_L",                   "Pérdida de coherencia ΔCOH y daño, C vs L", "Coherence loss ΔCOH and damage, C vs L"),
     ("Fig09_banda_X_compuesta",    f"{FIG}/fig9_banda_x_compuesta",            "Óptico antes/después y Umbra co-registrado (S2, S1) + índices X que más separan", "Pre/post optical and co-registered Umbra (S2, S1) + most separating X indices"),

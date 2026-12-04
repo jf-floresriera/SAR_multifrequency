@@ -138,3 +138,8 @@
 
 ### 04-dic-2026 · Documentación de reproducibilidad
 - `docs/REPRODUCE.md` (ES/EN) y la guía del cuaderno (celda 1) incluyen la troposfera con GACOS: cómo pedir los 6 mapas, dónde ponerlos, el orden C1f → C1g-0 → C1g → C1h, valores de comprobación (Tabla S11) y que E3b solo actualiza la maqueta del autor. Cuaderno 2026-12-04.08.
+
+### 04-dic-2026 · Orden de las figuras y maqueta v24
+- El texto cita el perfil (66,95° O) antes que la descomposición Este/Vertical; para cumplir el orden de citas de SRL, el perfil pasa a **Fig. 5** y la descomposición a **Fig. 6** (paquete `Fig05_perfil`, `Fig06_este_vertical`; los nombres viejos se borran del paquete).
+- Con GACOS, las curvas que miran al este ya no se superponen entre 10,47° y 10,53° N: tienen la misma forma y convergen hacia la costa (diferencia de ~100 mm en 10,40° N a casi cero en 10,52–10,53° N). Texto del perfil, su pie y la discusión actualizados (v24); también NISAR ascendente −450/−720 mm y Sentinel-1 descendente −265/−350 mm.
+- EN: «presented to Ivan Lizarazo» y ortografía estadounidense «facade». Script `manuscrito/actualizar_maqueta_v24.py`, celda E3c.

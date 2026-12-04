@@ -386,7 +386,7 @@ COL_EN = {"cobertura_coh0.1_pct": "coverage_coh0.1_pct", "cobertura_coh0.2_pct":
           "cobertura_coh0.4_pct": "coverage_coh0.4_pct", "id_en_mosaico": "id_in_mosaic", "familia": "family", "direccion": "direction",
           "mirada_E_media": "mean_look_E", "mirada_U_media": "mean_look_U", "metodo_desfase": "offset_method", "pix_tierra": "land_pixels",
           "cobertura_C_tierra_pct": "C_land_coverage_pct", "cobertura_L_tierra_pct": "L_land_coverage_pct", "comun_tierra_pct": "common_land_pct",
-          "n_comun": "n_common", "par": "pair", "n_celdas": "n_cells", "sesgo_UCSD_menos_propio_cm": "bias_UCSD_minus_own_cm",
+          "n_comun": "n_common", "par": "pair", "n_celdas": "n_cells", "sesgo_UCSD_menos_propio_mm": "bias_UCSD_minus_own_mm",
           "dentro_20mm_pct": "within_20mm_pct", "indice": "index", "alineado": "aligned", "sin_alinear": "unaligned", "cambio": "change_abs_delta"}
 VAL_EN = {"Este": "East", "Vertical": "Up", "alineado": "aligned", "sin_alinear": "unaligned", "arrastre-local": "manual drag (PC)",
           "CV local": "local CV", "fracción de sombra": "shadow fraction", "fracción brillante": "bright fraction", "σ medio (dB)": "mean σ (dB)",

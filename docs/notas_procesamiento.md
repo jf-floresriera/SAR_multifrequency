@@ -127,3 +127,7 @@
 - Código: `src/troposfera_modo.py` (CORR_TROPO = "gacos" | "empirica" | "ninguna", fijado en la celda 0). GACOS escribe `*_los_gacos_m.tif`; la regresión fase–altura sigue en `*_los_tropo_m.tif` (ya no se pisan). `descomp` escribe en `descomposicion/` (GACOS), `descomposicion_tropo/` (fase–altura) y `descomposicion_sin_tropo/` (sin corrección).
 - Nuevo paso `tropo_tabla` → Tablas S10 (por producto) y S11 (C vs L) con las tres variantes. La fase–altura se valida con damero (se ajusta a los datos); GACOS en todo el campo lejano (no usa el interferograma).
 - Celda C1h: rehace mosaico, comparacion, insar_metricas, danio_deform, tablas, tropo_tabla y paquete con GACOS.
+
+### 04-dic-2026 · Comparación propio vs UCSD con y sin troposfera
+- Tras adoptar GACOS, la Tabla S3 compara UCSD con nuestros NISAR corregidos (columnas sin sufijo) y, de igual a igual, sin corrección troposférica (sufijo `_sin_tropo`), porque la diferencia con UCSD incluye ahora el retraso de GACOS.
+- Corrección de etiqueta: el sesgo UCSD − propio estaba en mm aunque la columna decía «cm»; ahora `sesgo_UCSD_menos_propio_mm`.

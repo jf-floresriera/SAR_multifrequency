@@ -327,27 +327,55 @@ for _, u in prod[(prod.fuente == "ucsd") & prod.sensor.str.startswith("NISAR")].
     q = prod[(prod.fuente == "propio") & (prod.sensor == "NISAR") & (prod.track == u.track) & (prod.ref == u.ref) & (prod.sec == u.sec)]
     if len(q):
         pares.append((q, u))
-for q, u in pares:
-    a = None
-    for _n in q.nombre:                                  # unir los frames del mismo track / merge the frames of the same track
-        a = cache[_n] if a is None else np.where(np.isfinite(a), a, cache[_n])
-    q = q.iloc[0]
-    b = cache[u.nombre]
+def _propio_sin_tropo(nombre):
+    """El mismo producto propio SIN corrección troposférica (comparación con UCSD de igual a igual) y con la misma referencia."""
+    p = prod[prod.nombre == nombre].iloc[0]
+    r = p.pref + "_los_iono_m.tif" if os.path.exists(p.pref + "_los_iono_m.tif") else p.pref + "_los_m.tif"
+    los = _a_ll(r, VR) * ESC
+    coh = _a_ll(p.pref + "_coh.tif", VR)
+    if np.isfinite(coh).any():
+        los = np.where(coh >= COH_MIN, los, np.nan)
+    if REFERENCIAR and dist is not None:
+        lj = np.isfinite(los) & (dist > KM_FALLA)
+        if lj.sum() > 500:
+            los = los - float(np.nanmedian(los[lj]))
+    return los
+
+
+def _met_ucsd(a, b, suf=""):
     v = np.isfinite(a) & np.isfinite(b)
     if v.sum() < 1000:
-        continue
+        return None
     x, y = a[v], b[v]                                  # x = propio, y = UCSD (mm)
     sl, ic = np.polyfit(x, y, 1)
-    cmp_f.append(dict(track=q.track, par=f"{q.ref.date()}→{q.sec.date()}", n_celdas=int(v.sum()),
-                      sesgo_UCSD_menos_propio_cm=round(float(np.mean(y - x)), 2),
-                      rmse_mm=round(float(np.sqrt(np.mean((y - x) ** 2))), 2),
-                      r2=round(float(np.corrcoef(x, y)[0, 1] ** 2), 3), pendiente=round(float(sl), 3),
-                      dentro_20mm_pct=round(100 * float(np.mean(np.abs(y - x) <= 20)), 1)))
+    return {"n_celdas" + suf: int(v.sum()), "sesgo_UCSD_menos_propio_mm" + suf: round(float(np.mean(y - x)), 1),
+            "rmse_mm" + suf: round(float(np.sqrt(np.mean((y - x) ** 2))), 2), "r2" + suf: round(float(np.corrcoef(x, y)[0, 1] ** 2), 3),
+            "pendiente" + suf: round(float(sl), 3), "dentro_20mm_pct" + suf: round(100 * float(np.mean(np.abs(y - x) <= 20)), 1)}
+
+
+for q, u in pares:
+    a = a0 = None
+    for _n in q.nombre:                                  # unir los frames del mismo track / merge the frames of the same track
+        a = cache[_n] if a is None else np.where(np.isfinite(a), a, cache[_n])
+        s0 = _propio_sin_tropo(_n)
+        a0 = s0 if a0 is None else np.where(np.isfinite(a0), a0, s0)
+    q = q.iloc[0]
+    b = cache[u.nombre]
+    m = _met_ucsd(a, b)
+    if m is None:
+        continue
+    fila = dict(track=q.track, par=f"{q.ref.date()}→{q.sec.date()}", **m)
+    m0 = _met_ucsd(a0, b, "_sin_tropo")                # igual a igual: UCSD frente a nuestro producto sin troposfera
+    if m0:
+        fila.update({k: v_ for k, v_ in m0.items() if not k.startswith("n_celdas")})
+    cmp_f.append(fila)
 if cmp_f:
     C_ = pd.DataFrame(cmp_f)
     C_.to_csv(f"{OUT}/comparacion_propio_vs_ucsd_es.csv", index=False)
-    C_.rename(columns={"par": "pair", "n_celdas": "n_cells", "sesgo_UCSD_menos_propio_cm": "bias_UCSD_minus_ours_cm",
-                       "pendiente": "slope", "dentro_20mm_pct": "within_20mm_pct"}).to_csv(f"{OUT}/comparacion_propio_vs_ucsd_en.csv", index=False)
+    C_.rename(columns={"par": "pair", "n_celdas": "n_cells", "sesgo_UCSD_menos_propio_mm": "bias_UCSD_minus_ours_mm",
+                       "pendiente": "slope", "dentro_20mm_pct": "within_20mm_pct", "sesgo_UCSD_menos_propio_mm_sin_tropo": "bias_UCSD_minus_ours_mm_no_tropo",
+                       "rmse_mm_sin_tropo": "rmse_mm_no_tropo", "r2_sin_tropo": "r2_no_tropo", "pendiente_sin_tropo": "slope_no_tropo",
+                       "dentro_20mm_pct_sin_tropo": "within_20mm_pct_no_tropo"}).to_csv(f"{OUT}/comparacion_propio_vs_ucsd_en.csv", index=False)
     print("\n=== NUESTRO NISAR vs UCSD (mismo track y par) ===")
     print(C_.to_string(index=False))
 else:

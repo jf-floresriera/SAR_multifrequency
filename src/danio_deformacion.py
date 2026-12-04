@@ -118,6 +118,8 @@ for b_, lst in PRODUCTOS.items():
     capas, ref = [], None
     for pref, suf in lst:
         fl, fc = f"{RAIZ}/02_procesados/{pref}{suf}", f"{RAIZ}/02_procesados/{pref}_coh.tif"
+        if globals().get("USAR_TROPO", False) and os.path.exists(f"{RAIZ}/02_procesados/{pref}_los_tropo_m.tif"):
+            fl = f"{RAIZ}/02_procesados/{pref}_los_tropo_m.tif"
         if not os.path.exists(fl):
             continue
         g, tr, crs = gradiente(fl, fc)

@@ -25,18 +25,19 @@ COH_MIN = 0.3
 USAR_IONO = globals().get("USAR_IONO", True)    # NISAR: usar *_los_iono_m.tif (división espectral del GUNW) si existe
 
 
-USAR_TROPO = globals().get("USAR_TROPO", False)   # usar *_los_tropo_m.tif (paso `tropo`, regresión fase–altura) si existe
-TROPO_ARTICULO = globals().get("TROPO_ARTICULO", False)   # True = la corrección se adopta en el artículo (escribe en la carpeta normal)
-SUF = "_tropo" if (USAR_TROPO and not TROPO_ARTICULO) else ""   # prueba: las salidas van a OTRA carpeta y no pisan las del artículo
+import troposfera_modo as _tm
+MODO_TROPO = _tm.modo(globals())   # "gacos" (artículo), "empirica" o "ninguna" (pruebas): ver src/troposfera_modo.py
+SUF = _tm.CARPETA_DESCOMP[MODO_TROPO]   # las pruebas escriben en OTRA carpeta y no pisan las del artículo / tests use another folder
+print(f"Troposfera / troposphere: {MODO_TROPO} → 02_procesados/descomposicion{SUF}")
 SAL_DESC = f"{RAIZ}/02_procesados/descomposicion{SUF}"
 
 
 def _ruta_los(pref):
     """OBSERVACIÓN: la ionosfera DEBE corregirse en banda L (NISAR/ALOS-2). Se usa la capa de pantalla ionosférica del GUNW
     (frecuencias A y B) cuando existe; si no, se avisa. / Ionosphere MUST be corrected in L-band; uses the GUNW screen when present."""
-    t = f"{pref}_los_tropo_m.tif"
-    if USAR_TROPO and os.path.exists(t):
-        print(f"   troposfera CORREGIDA (último paso tropo o gacos corrido) / troposphere CORRECTED (last tropo or gacos run): {os.path.basename(pref)}")
+    t = _tm.ruta_corregida(pref, globals())
+    if t:
+        print(f"   troposfera CORREGIDA ({MODO_TROPO}) / troposphere CORRECTED: {os.path.basename(pref)}")
         return t
     c = f"{pref}_los_iono_m.tif"
     if USAR_IONO and os.path.exists(c):

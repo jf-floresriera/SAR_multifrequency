@@ -30,6 +30,7 @@ PASOS = [
     ("tropo",       "C InSAR",      "correccion_troposferica.py",   "Troposfera estratificada: regresión fase–altura con el DEM de HyP3 y su validación (solo S1 y NISAR)", "Stratified troposphere: phase–elevation regression with the HyP3 DEM and its validation (S1 and NISAR only)"),
     ("gacos_descarga", "C InSAR",   "descarga_gacos.py",            "Baja los resultados de GACOS (enlaces del correo, 72 h) a 01_datos_crudos/gacos/", "Downloads the GACOS results (e-mailed links, 72 h) to 01_datos_crudos/gacos/"),
     ("gacos",       "C InSAR",      "correccion_gacos.py",          "Troposfera con GACOS (modelo ECMWF, independiente del interferograma) y su validación (solo S1 y NISAR)", "Troposphere with GACOS (ECMWF model, independent of the interferogram) and its validation (S1 and NISAR only)"),
+    ("tropo_tabla", "C InSAR",      "tabla_troposfera.py",          "Tablas S10–S11: sin corrección vs fase–altura vs GACOS", "Tables S10–S11: none vs phase–elevation vs GACOS"),
     ("descomp",     "C InSAR",      "descomposicion_C_L.py",        "Este/Vertical C y L, L − C, validación GNSS",        "East/Up C and L, L − C, GNSS validation"),
     ("verif_iono",  "C InSAR",      "verificar_ionosfera.py",       "Punto B: ¿el GUNW ya trae la ionosfera aplicada? (banderas + prueba de campo lejano)", "Is the ionosphere already applied in the GUNW?"),
     ("ucsd_los",    "C InSAR",      "ucsd_los_a_geotiff.py",        "ALOS-2 y NISAR procesados por UCSD → GeoTIFF (7 tracks)",  "UCSD-processed ALOS-2 and NISAR → GeoTIFF (7 tracks)"),
@@ -56,7 +57,7 @@ PASOS = [
     ("exportar",    "E Salida",     "exportar_figuras_github.py",   "Preparar figuras para GitHub (sin Planet/Esri)",     "Prepare figures for GitHub (no Planet/Esri)"),
 ]
 IDS = [p[0] for p in PASOS]
-SIEMPRE = {"hyp3_estado", "descargas", "exportar", "auditoria", "qc", "mosaico", "comparacion", "insar_metricas", "tablas", "inventario", "cobertura", "presismico", "verif_iono", "optico", "indices_x", "danio_coh", "banda_x", "nisar_borde", "cobertura_coh", "danio_deform", "tabla3", "paquete", "tropo", "gacos", "gacos_descarga"}     # idempotentes por diseño: se pueden correr siempre / idempotent: safe to always run
+SIEMPRE = {"hyp3_estado", "descargas", "exportar", "auditoria", "qc", "mosaico", "comparacion", "insar_metricas", "tablas", "inventario", "cobertura", "presismico", "verif_iono", "optico", "indices_x", "danio_coh", "banda_x", "nisar_borde", "cobertura_coh", "danio_deform", "tabla3", "paquete", "tropo", "gacos", "gacos_descarga", "tropo_tabla"}     # idempotentes por diseño: se pueden correr siempre / idempotent: safe to always run
 
 # Hecho ANTES de este cuaderno (19-nov-2026), con la evidencia encontrada en Drive. Es evidencia de que el paso
 # se ejecutó, no una verificación del contenido de sus salidas. / Done BEFORE this notebook, with Drive evidence.

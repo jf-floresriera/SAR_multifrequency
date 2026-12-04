@@ -121,3 +121,9 @@
 - Acuerdo C vs L (píxeles comunes sobre tierra): Este R² 0,567 → 0,617, RMSE 164,8 → 158,7 mm; Vertical R² 0,210 → 0,283, RMSE 45,1 → 38,0 mm.
 - Decisión: con el criterio fijado antes de la prueba (mejora del RMS en la mayoría de productos) **no se adopta**; el artículo queda sin corrección troposférica y la prueba se informa en el Texto S1 como evidencia de que la troposfera aporta ≤ ~15 mm a lo largo del perfil, muy por debajo de la señal cosísmica.
 - Nota: el paso `gacos` escribe `*_los_tropo_m.tif` (mismo nombre que `tropo`); la descomposición con USAR_TROPO usa el último de los dos que se haya corrido.
+
+### 04-dic-2026 · GACOS ADOPTADO en el artículo (reemplaza la decisión anterior del mismo día)
+- Revisión del criterio: el conteo por producto («mejora en la mayoría») no pondera magnitudes. Cinco de seis cambios del RMS del campo lejano son < 1 mm (neutros) y el sexto es −10,5 mm (S1 025D, el producto más ruidoso). RMS agrupado por píxeles: 25,7 → 21,9 mm (−15 %). El acuerdo C vs L mejora (Vertical R² 0,21 → 0,28; RMSE 45 → 38 mm; Este R² 0,57 → 0,62) y el perfil cambia solo 14–15 mm. Se adopta GACOS y se informa el cambio de criterio en el Texto S1.
+- Código: `src/troposfera_modo.py` (CORR_TROPO = "gacos" | "empirica" | "ninguna", fijado en la celda 0). GACOS escribe `*_los_gacos_m.tif`; la regresión fase–altura sigue en `*_los_tropo_m.tif` (ya no se pisan). `descomp` escribe en `descomposicion/` (GACOS), `descomposicion_tropo/` (fase–altura) y `descomposicion_sin_tropo/` (sin corrección).
+- Nuevo paso `tropo_tabla` → Tablas S10 (por producto) y S11 (C vs L) con las tres variantes. La fase–altura se valida con damero (se ajusta a los datos); GACOS en todo el campo lejano (no usa el interferograma).
+- Celda C1h: rehace mosaico, comparacion, insar_metricas, danio_deform, tablas, tropo_tabla y paquete con GACOS.

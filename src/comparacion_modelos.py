@@ -87,8 +87,11 @@ _CARPETA = {"S1": "sentinel1", "NISAR": "nisar", "NISARUCSD": "ucsd", "ALOS2UCSD
 
 def _ruta_individual(fam, nombre):
     base = f"{RAIZ}/02_procesados/{_CARPETA[fam]}/{nombre}"
-    if globals().get("USAR_TROPO", False) and os.path.exists(base + "_los_tropo_m.tif"):
-        return base + "_los_tropo_m.tif"
+    if fam in ("S1", "NISAR"):
+        import troposfera_modo as _tm
+        t = _tm.ruta_corregida(base, globals())
+        if t:
+            return t
     return base + "_los_iono_m.tif" if os.path.exists(base + "_los_iono_m.tif") else base + "_los_m.tif"
 
 

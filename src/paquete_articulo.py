@@ -6,7 +6,7 @@ Copia (no regenera) las salidas definitivas a una sola carpeta con la numeració
   <RAIZ>/06_articulo/
       figuras/        Fig01…Fig10  (es/en · png, pdf, tiff, eps)
       tablas/         Tabla1…Tabla3 (es/en · csv, md)
-      suplementario/  FigS1…FigS10 y TablaS1…TablaS9
+      suplementario/  FigS1…FigS11 y TablaS1…TablaS11
       INDICE_es.md / INDEX_en.md   (qué es cada archivo y de dónde sale)
 Correr al final (después de E1/E2). Si falta una fuente, la lista como FALTA y sigue.
 Copies (does not regenerate) the final outputs into one folder numbered as in the manuscript; run last.
@@ -43,6 +43,7 @@ FIGURAS_S = [
     ("FigS8_ventanas_X_crudo",       f"{FIG}/suplemento/lamina_zonas_crudo",             "Ventanas S1–S5: óptico pre/post y Umbra co-registrado", "Windows S1–S5: pre/post optical and co-registered Umbra"),
     ("FigS10_indices_X_completos",   f"{FIG}/suplemento/fig_indices_banda_x_completo",   "Los 8 índices X (4 por escena) por clase de daño", "All X indices (4 per scene) by damage class"),
     ("FigS9_ventanas_X_clases",      f"{FIG}/suplemento/lamina_zonas_clasificacion",     "Ventanas S1–S5 con la clase de daño por edificio", "Windows S1–S5 with building damage class"),
+    ("FigS11_troposfera_fase_altura", f"{FIG}/suplemento/troposfera_fase_altura",        "Prueba de la regresión fase–altura (no adoptada)", "Phase–elevation regression test (not adopted)"),
 ]
 TABLAS = [
     ("Tabla1_datos",            f"{DOC}/tablas/Tabla1_datos",            "Datos SAR y ópticos", "SAR and optical data"),
@@ -59,6 +60,8 @@ TABLAS_S = [
     ("TablaS7_sensibilidad_X",       f"{RES}/banda_x/sensibilidad_alineacion",             "Sensibilidad de δ al co-registro", "Sensitivity of δ to co-registration"),
     ("TablaS8_danio_por_distancia",  f"{RES}/danio_deformacion/tabla_clases",              "Distancia a la falla y gradientes LOS por clase de daño", "Fault distance and LOS gradients by damage class"),
     ("TablaS9_regresion_logistica",  f"{RES}/danio_deformacion/tabla_logistica",           "Regresiones logísticas y AUC espacial", "Logistic regressions and spatial AUC"),
+    ("TablaS10_troposfera_productos", f"{RAIZ}/02_procesados/troposfera/tabla_troposfera_productos", "Troposfera por producto: sin corrección, fase–altura y GACOS", "Troposphere per product: none, phase–elevation and GACOS"),
+    ("TablaS11_troposfera_C_vs_L",   f"{RAIZ}/02_procesados/troposfera/tabla_troposfera_C_vs_L", "Acuerdo C vs L con cada corrección troposférica", "C vs L agreement with each tropospheric correction"),
 ]
 
 

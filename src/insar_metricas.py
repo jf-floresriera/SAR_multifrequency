@@ -78,12 +78,13 @@ for banda, origen, carpeta in (("C", "Sentinel-1", "sentinel1"), ("L", "NISAR", 
         los_f = f
         if origen in ("NISAR",) and USAR_IONO and os.path.exists(pref + "_los_iono_m.tif"):
             los_f = pref + "_los_iono_m.tif"
-        if origen in ("NISAR", "Sentinel-1") and globals().get("USAR_TROPO", False) and os.path.exists(pref + "_los_tropo_m.tif"):
-            los_f = pref + "_los_tropo_m.tif"          # troposfera corregida (paso `tropo`), ya parte del archivo iono en NISAR
+        if origen in ("NISAR", "Sentinel-1"):
+            import troposfera_modo as _tm
+            los_f = _tm.ruta_corregida(pref, globals()) or los_f   # troposfera corregida (GACOS en el artículo), sobre el archivo iono en NISAR
         if fuente == "ucsd":
             iono = "NO corregida (UCSD)" if "ALOS2" in nombre else "corregida (UCSD, frecuencias A y B)"
         elif origen == "Sentinel-1":
-            iono = "no aplica (banda C); troposfera sin corregir"
+            iono = "no aplica (banda C); troposfera: " + ("GACOS" if los_f.endswith("_gacos_m.tif") else "fase–altura" if los_f.endswith("_tropo_m.tif") else "sin corregir")
         elif origen == "MOSAICO":
             iono = "según los productos que lo forman (ver mosaico_costuras)"
         else:

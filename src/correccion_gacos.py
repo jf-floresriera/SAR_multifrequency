@@ -14,10 +14,10 @@ Método / method, por producto (Sentinel-1 y NISAR propios):
   retraso en LOS = dZTD / cos(θ), con cos(θ) = componente vertical del vector de mirada (*_losU.tif)
   Un retraso alarga el camino = aparente alejamiento del satélite; con LOS + = hacia el satélite:
   LOS corregida = LOS + SIGNO · dZTD / cos(θ), SIGNO = +1 (se informa también el resultado con −1 como control).
-Salida / output: *_los_tropo_m.tif (los pasos siguientes la usan SOLO con USAR_TROPO=True) y
+Salida / output: *_los_gacos_m.tif (ADOPTADA: los pasos la usan con CORR_TROPO="gacos", ver troposfera_modo.py) y
   02_procesados/troposfera/gacos_validacion_{es,en}.csv
 Validación: RMS del campo lejano (> 20 km de fallas, tierra, coh ≥ 0,3) antes y después; cambio del perfil a 66,95° O;
-  el acuerdo C vs L lo da `descomp` con USAR_TROPO=True (celda C1g del cuaderno).
+  el acuerdo C vs L lo da `descomp` con CORR_TROPO="gacos" frente a "ninguna" (celda C1g del cuaderno).
 """
 import glob
 import os
@@ -149,7 +149,7 @@ for sensor, carpeta in (("Sentinel-1", "sentinel1"), ("NISAR", "nisar")):
         corr = dz / cu                                                      # m, retraso en LOS / LOS delay
         out = np.where(np.isfinite(corr), los + SIGNO * corr, los)
         prof.update(dtype="float32", nodata=np.nan, compress="deflate")
-        with rasterio.open(pref + "_los_tropo_m.tif", "w", **prof) as d:
+        with rasterio.open(pref + "_los_gacos_m.tif", "w", **prof) as d:
             d.write(out.astype("float32"), 1)
         # validación en la grilla común / validation on the common grid
         with MemoryFile() as mf:

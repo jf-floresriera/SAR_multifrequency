@@ -79,7 +79,7 @@ Ninguna escena cubre toda la zona (p. ej. NISAR 061A solo el este; 162A el oeste
 2. **Comparaciones solo en píxeles comunes**: C vs L se compara en Este/Vertical (no en LOS, porque cada sensor mira en otra dirección) y únicamente donde **ambas** bandas tienen dato sobre tierra; se informa el % común (Tabla S3).
 3. **Este/Vertical solo con geometría ascendente + descendente** en el mismo píxel. Dos ascendentes (NISAR 162A + 061A) no separan Este de Vertical: producían ±1–2 m sin sentido; corregido el 27-nov.
 4. **Mosaicos** (misma familia y dirección, desfase igualado en el solape, procedencia por pieza) **solo para mostrar** el patrón completo; las métricas se calculan en los productos individuales.
-5. Literatura: la unión por solape y la corrección de desfases entre tracks son práctica común (ver HANDOFF §0.38 y las fuentes citadas allí); no encontramos un protocolo publicado específico para comparar sensores con cobertura parcial, por eso la regla se declara explícitamente en el artículo.
+5. Literatura: la unión por solape y la corrección de desfases entre tracks son práctica común (p. ej., los productos de UCSD unen tracks vecinos de la misma dirección de órbita); no encontramos un protocolo publicado específico para comparar sensores con cobertura parcial, por eso la regla se declara explícitamente en el artículo.
 
 > 🇪🇸 **La lista vigente y detallada está en [`LISTA_FIGURAS.md`](LISTA_FIGURAS.md)** (reemplaza la tabla de abajo). 🇬🇧 Current list: `LISTA_FIGURAS.md`.
 

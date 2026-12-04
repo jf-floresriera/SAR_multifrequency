@@ -203,9 +203,7 @@ Los nombres de los scripts están en español; [`docs/SCRIPTS.md`](docs/SCRIPTS.
 | | |
 |---|---|
 | ▶️ [`docs/REPRODUCE.md`](docs/REPRODUCE.md) | **Cómo reproducir el artículo desde cero** (cuentas, orden de los pasos, qué necesita cada paso) |
-| 🎨 [`docs/FLUJO_PROMPT.md`](docs/FLUJO_PROMPT.md) | Bosquejo del flujo metodológico (estilo BioRender) y prompt detallado para ideas de diseño |
 | 🧾 [`docs/SCRIPTS.md`](docs/SCRIPTS.md) | Qué hace cada script, en español e inglés |
-| ⭐ [`docs/ESTADO_2026-12-02.md`](docs/ESTADO_2026-12-02.md) | Estado, decisiones y pendientes |
 | 🎯 [`docs/ALINEACION_LOCAL.md`](docs/ALINEACION_LOCAL.md) | Co-registro Umbra ↔ óptico: método, desfases y limitaciones |
 | 📝 [`docs/notas_procesamiento.md`](docs/notas_procesamiento.md) | Bitácora de todas las decisiones de procesamiento |
 | 🗺️ [`docs/REFERENCIAS_MAPA.md`](docs/REFERENCIAS_MAPA.md) | Fuentes de mapas y cita de UCSD |

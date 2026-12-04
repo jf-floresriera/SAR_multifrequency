@@ -109,3 +109,7 @@
 - Se enviaron 6 solicitudes a GACOS (región lat 10,0–11,0, lon −68,3 a −66,1; GeoTIFF; una por hora de paso: S1 025D 10:16, S1 033A 22:42, N061A 09:58, N162A 10:06, N126D 22:54, N054D 23:02 UTC). Llegaron los 6 enlaces (.tar.gz de ~11 MB, guardados 72 h en el servidor).
 - `src/descarga_gacos.py` baja cada enlace y deja los `AAAAMMDD.ztd.tif` en `01_datos_crudos/gacos/<subcarpeta>/`; si la carpeta ya tiene .tif no descarga (reproducible aunque los enlaces caduquen). La celda C1g-0 va antes de C1g.
 - GACOS download step: six requests sent on 4 Dec 2026; links last 72 h; step is idempotent.
+
+### 04-dic-2026 · Limpieza del repositorio
+- Se retiraron los documentos de traspaso de trabajo (`AGENTS.md`, `docs/HANDOFF.md`, `docs/ESTADO_*.md`, `docs/RESUMEN_PROCESO_2026-11-26.md`, `docs/FLUJO_PROMPT.md`); siguen en el historial de git. La documentación vigente es `README`, `docs/PROYECTO.md`, `docs/METODOLOGIA.md`, `docs/REPRODUCE.md` y esta bitácora.
+- La declaración de uso de IA del manuscrito (Data and Resources) se mantiene, como exige la revista.

@@ -37,7 +37,7 @@ Catia La Mar (10,6055; −67,0324) · Playa Grande/Urimare (10,6100; −67,0103)
 | Cobertura del suelo | ESA WorldCover | CC BY 4.0 | *pendiente* (Fig. 6) |
 | GNSS | CCS1 y vecinas (NGL / IGVSB) | citado | *pendiente* |
 
-Contexto adicional que citar/consultar: el trabajo de Scripps/UCSD (`topex.ucsd.edu/VNZ_7.5`) como **referencia de estilo y de comparación**, no como base del análisis. El artículo de la BBC Mundo (`cpv38w3zg2ko`) **no pudo leerse** desde el entorno del asistente; si se usa, extraer manualmente fecha, cifras y zonas, y tratarlo como contexto periodístico, no como validación.
+Contexto adicional que citar/consultar: el trabajo de Scripps/UCSD (`topex.ucsd.edu/VNZ_7.5`) como **referencia de estilo y de comparación**, no como base del análisis. El artículo de la BBC Mundo (`cpv38w3zg2ko`) **no se pudo consultar**; si se usa, extraer manualmente fecha, cifras y zonas, y tratarlo como contexto periodístico, no como validación.
 
 
 ---

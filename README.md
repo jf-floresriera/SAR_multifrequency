@@ -203,8 +203,6 @@ Script names are in Spanish; [`docs/SCRIPTS.md`](docs/SCRIPTS.md) gives an Engli
 | | |
 |---|---|
 | ▶️ [`docs/REPRODUCE.md`](docs/REPRODUCE.md) | **How to reproduce the article from scratch** (accounts, order of steps, what each step needs) |
-| ⭐ [`docs/ESTADO_2026-12-02.md`](docs/ESTADO_2026-12-02.md) | Status, decisions and pending items (Spanish) |
-| 🎨 [`docs/FLUJO_PROMPT.md`](docs/FLUJO_PROMPT.md) | Methodology workflow sketch (BioRender style) and a detailed prompt for design ideas |
 | 🧾 [`docs/SCRIPTS.md`](docs/SCRIPTS.md) | What each script does, in English and Spanish |
 | 🎯 [`docs/ALINEACION_LOCAL.md`](docs/ALINEACION_LOCAL.md) | Umbra ↔ optical co-registration: method, offsets and limitations |
 | 📝 [`docs/notas_procesamiento.md`](docs/notas_procesamiento.md) | Log of every processing decision |

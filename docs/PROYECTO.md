@@ -1,9 +1,9 @@
 # GUAIRA-SAR · Documento maestro del proyecto / Project master document
 
-> 🇪🇸 **Léase primero.** Este documento resume TODO el proyecto: objetivo, datos, método, decisiones, estado, reglas de la revista y plan del manuscrito. Está pensado para que cualquier persona (o asistente de IA) que abra el repositorio pueda continuar el trabajo sin el historial de conversaciones.
-> 🇬🇧 **Read first.** This document summarises the WHOLE project: goal, data, method, decisions, status, journal rules and manuscript plan, so that anyone (or any AI assistant) opening the repository can continue the work without the conversation history.
+> 🇪🇸 **Léase primero.** Este documento resume TODO el proyecto: objetivo, datos, método, decisiones, estado, reglas de la revista y plan del manuscrito. Está pensado para que cualquier persona que abra el repositorio entienda y pueda reproducir el trabajo.
+> 🇬🇧 **Read first.** This document summarises the WHOLE project: goal, data, method, decisions, status, journal rules and manuscript plan, so that anyone opening the repository can understand and reproduce the work.
 
-Última actualización / Last update: 2026-11-26 · **ver / see [`HANDOFF.md`](HANDOFF.md)** · cuaderno maestro / master notebook: `notebooks/00_Maestro.ipynb`
+Última actualización / Last update: 2026-11-26 · cuaderno maestro / master notebook: `notebooks/00_Maestro.ipynb`
 
 ---
 
@@ -122,8 +122,8 @@ Lista oficial / official checklist: [`manuscrito/CHECKLIST_SRL.md`](../manuscrit
 - [ ] Figuras 6, 7, 9, 10 y Tabla 3
 - [ ] Manuscrito en inglés (y versión en español), Data and Resources, Zenodo, envío ≤ 18-dic-2026
 
-## 7. Para asistentes de IA / For AI assistants
-- Lea este archivo, `README.md`, `docs/notas_procesamiento.md` y `manuscrito/`. Read these first.
+## 7. Convenciones del código / Code conventions
+- Documentos de referencia: este archivo, `README.md`, `docs/notas_procesamiento.md` y `manuscrito/`.
 - No cambie la convención de signo, la grilla común ni los nombres de archivo sin anotarlo en `notas_procesamiento.md`.
 - Todo texto visible al usuario y toda figura/tabla deben salir en **español e inglés** (use `src/comun.py`: `T()`, `csv_bilingue()`, `guardar_bilingue()`).
 - Nuevas funciones → nuevo script en `src/` + una celda `correr("...")` en el notebook correspondiente.

@@ -45,5 +45,5 @@ for carpeta, url in ENLACES.items():
             for m in t.getmembers():
                 if m.isfile():
                     m.name = os.path.basename(m.name)  # sin subcarpetas ni rutas / no subfolders or paths
-                    t.extract(m, dest)
+                    t.extract(m, dest, **({"filter": "data"} if hasattr(tarfile, "data_filter") else {}))
     print(f"✅ {carpeta}: {sorted(os.listdir(dest))}")

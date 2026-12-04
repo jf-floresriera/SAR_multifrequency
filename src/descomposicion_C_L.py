@@ -36,7 +36,7 @@ def _ruta_los(pref):
     (frecuencias A y B) cuando existe; si no, se avisa. / Ionosphere MUST be corrected in L-band; uses the GUNW screen when present."""
     t = f"{pref}_los_tropo_m.tif"
     if USAR_TROPO and os.path.exists(t):
-        print(f"   troposfera CORREGIDA (fase–altura) / troposphere CORRECTED: {os.path.basename(pref)}")
+        print(f"   troposfera CORREGIDA (último paso tropo o gacos corrido) / troposphere CORRECTED (last tropo or gacos run): {os.path.basename(pref)}")
         return t
     c = f"{pref}_los_iono_m.tif"
     if USAR_IONO and os.path.exists(c):

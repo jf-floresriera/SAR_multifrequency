@@ -113,3 +113,11 @@
 ### 04-dic-2026 · Limpieza del repositorio
 - Se retiraron los documentos de traspaso de trabajo (`AGENTS.md`, `docs/HANDOFF.md`, `docs/ESTADO_*.md`, `docs/RESUMEN_PROCESO_2026-11-26.md`, `docs/FLUJO_PROMPT.md`); siguen en el historial de git. La documentación vigente es `README`, `docs/PROYECTO.md`, `docs/METODOLOGIA.md`, `docs/REPRODUCE.md` y esta bitácora.
 - La declaración de uso de IA del manuscrito (Data and Resources) se mantiene, como exige la revista.
+
+### 04-dic-2026 · Resultado de GACOS (celda C1g) — no se adopta; se informa como prueba de sensibilidad
+- RMS del campo lejano (> 20 km de fallas) antes → después: S1 025D 50,1 → 39,6 mm (−21 %); S1 033A 8,1 → 7,5 (−7 %); N061A 19,2 → 18,5 (−4 %); N054D 6,4 → 6,5 (+2 %); N126D F083 12,6 → 13,1 (+4 %); N162A F007 7,3 → 7,9 (+8 %). Mejora en 3 de 6 (mediana 1 %). N126D F084 y N162A F006 sin píxeles de campo lejano (no validables).
+- Control de signo: con el signo opuesto el RMS empeora en 4 de 6 (p. ej., 025D 61,0 mm): la convención LOS + dZTD/cos θ es correcta.
+- Cambio a lo largo del perfil 66,95° O: 13,6–15,3 mm (< 40 mm): la corrección no altera la señal cosísmica.
+- Acuerdo C vs L (píxeles comunes sobre tierra): Este R² 0,567 → 0,617, RMSE 164,8 → 158,7 mm; Vertical R² 0,210 → 0,283, RMSE 45,1 → 38,0 mm.
+- Decisión: con el criterio fijado antes de la prueba (mejora del RMS en la mayoría de productos) **no se adopta**; el artículo queda sin corrección troposférica y la prueba se informa en el Texto S1 como evidencia de que la troposfera aporta ≤ ~15 mm a lo largo del perfil, muy por debajo de la señal cosísmica.
+- Nota: el paso `gacos` escribe `*_los_tropo_m.tif` (mismo nombre que `tropo`); la descomposición con USAR_TROPO usa el último de los dos que se haya corrido.

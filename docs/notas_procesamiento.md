@@ -131,3 +131,7 @@
 ### 04-dic-2026 · Comparación propio vs UCSD con y sin troposfera
 - Tras adoptar GACOS, la Tabla S3 compara UCSD con nuestros NISAR corregidos (columnas sin sufijo) y, de igual a igual, sin corrección troposférica (sufijo `_sin_tropo`), porque la diferencia con UCSD incluye ahora el retraso de GACOS.
 - Corrección de etiqueta: el sesgo UCSD − propio estaba en mm aunque la columna decía «cm»; ahora `sesgo_UCSD_menos_propio_mm`.
+
+### 04-dic-2026 · Maqueta v23 con GACOS (`manuscrito/actualizar_maqueta_v23.py`, celda E3b)
+- Parte de la v22 editada por el autor: reemplaza Figs. 4, 5, 6, 10 y S3–S6; actualiza la Tabla 2 (desfases; columna «Ionosfera y troposfera»); rehace S1, S2, S3, S8 y S9; añade S10 y S11; actualiza resumen, Métodos, Resultados, Discusión, Limitaciones, Datos y recursos, Suplemento y Texto S1.
+- Elimina una tabla ajena (ResNet/Xception/YOLO) que estaba pegada al final de la v22.

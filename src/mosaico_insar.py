@@ -122,7 +122,9 @@ for fam, carpeta, patron in (("NISAR", "nisar", "NISAR_T*_los_m.tif"), ("Sentine
             continue
         iono = pref + "_los_iono_m.tif"
         familia = ("ALOS-2 (UCSD)" if "ALOS2" in nombre else "NISAR (UCSD)") if fam == "UCSD" else fam
-        prods.append(dict(nombre=nombre, fam=familia, dir=direc, track=track, pref=pref, ruta=iono if os.path.exists(iono) else f,
+        tropo = pref + "_los_tropo_m.tif"             # paso `tropo` (solo si USAR_TROPO=True)
+        ruta = tropo if (globals().get("USAR_TROPO", False) and os.path.exists(tropo)) else (iono if os.path.exists(iono) else f)
+        prods.append(dict(nombre=nombre, fam=familia, dir=direc, track=track, pref=pref, ruta=ruta,
                           ref=fechas[0], sec=fechas[-1]))
 PROD = pd.DataFrame(prods)       # NO llamar P: pisaba la función P() del cuaderno / must not be named P: it clobbered the notebook's P()
 if PROD.empty:

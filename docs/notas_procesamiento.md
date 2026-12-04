@@ -94,3 +94,10 @@
 | 2026-12-03 | **Tabla 2 recalculada (Colab)** | Coherencia ≥ 0,3 sobre tierra en la huella: Sentinel-1 21–39 %, NISAR 48–78 % (4 pasadas principales); sin referenciar: S1 033A, S1 mosaico ASC, NISAR 126D F084 y 162A F006, UCSD 061A y 126D. Texto: Resultados (perfil y coherencia) actualizados | Corrida del 03-dic |
 | 2026-12-03 | Correcciones del autor sobre la maqueta | «La Guaira (antes llamado Vargas)»; pie de la Fig. 3 declara el código escrito con ayuda de Claude Opus 5.5; limitaciones redactadas como restricciones de los datos de la emergencia | Revisión del autor |
 | 2026-12-03 | Correo truncado en los Word | `_texto` trataba «* Autor…» como cursiva y cortaba la última letra del correo («.c»); ahora solo marca cursiva si el asterisco cierra | Error visible en la maqueta |
+
+## 04-dic-2026 · Corrección troposférica estratificada (paso `tropo`)
+- **Qué:** regresión fase–altura (Doin et al., 2009) por producto Sentinel-1 y NISAR, con el DEM que ya trae HyP3 (`*_dem.tif`); ajuste robusto solo en campo lejano (> 20 km de fallas GEM, tierra, coherencia ≥ 0,3); se resta k·h y se escribe `*_los_tropo_m.tif` en la grilla original (desde `*_los_iono_m.tif` en NISAR).
+- **Umbra no se corrige:** amplitud de una sola fecha, sin interferometría; el retraso troposférico solo movería la imagen unos metros, despreciable frente a los 100–250 m de desfase ya corregidos.
+- **Validación:** RMS del campo lejano en bloques de 10 km no usados para ajustar (damero), acuerdo C vs L (Este/Vertical) antes/después con `descomp` en `02_procesados/descomposicion_tropo/`, y cambio del perfil a 66,95° O (< 40 mm para no alterar la señal del sismo).
+- **Adopción:** solo si las tres condiciones se cumplen (celda T1). Los pasos `mosaico`, `comparacion`, `insar_metricas`, `descomp` y `danio_deform` usan la corrección solo con `USAR_TROPO=True` (celda T2); por defecto nada cambia.
+- Prueba sintética (pendientes conocidas −20 y +10 mm/km, ruido 10 mm): recupera el signo y el orden de magnitud y baja el RMS del campo lejano ~25 %.

@@ -152,3 +152,6 @@
 - Fig. 10c comprobada con `edificios_variables.csv`: % con daño por octil de gradiente L 20,1 → 5,0 y C 13,6 → 7,2 (el texto «≈20 % → ≈5 %» y «≈14 % → ≈7 %» se mantiene).
 - Perfil: Sentinel-1 ascendente no está referenciado (nivel arbitrario); la curva de banda C sube ~300 mm entre 10,40° y 10,53° N frente a ~190 mm en L. Se reemplaza «validación cruzada independiente» por «respalda» y se matiza que el desenvolvimiento de C explicaría solo parte de la diferencia de amplitud.
 - Introducción: párrafo nuevo sobre la armonización entre bandas (geometría, ionosfera, troposfera, geolocalización); texto principal EN ≈ 5350 palabras (< 6000).
+
+### 04-dic-2026 · Ecuaciones (v26)
+- Las ecuaciones se numeran «(Ec. 1)»–«(Ec. 3)» / «(Eq. 1)»–«(Eq. 3)» y se citan en el texto en orden (Métodos y primera mención en Resultados).

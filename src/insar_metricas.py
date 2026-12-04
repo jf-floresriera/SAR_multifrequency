@@ -78,6 +78,8 @@ for banda, origen, carpeta in (("C", "Sentinel-1", "sentinel1"), ("L", "NISAR", 
         los_f = f
         if origen in ("NISAR",) and USAR_IONO and os.path.exists(pref + "_los_iono_m.tif"):
             los_f = pref + "_los_iono_m.tif"
+        if origen in ("NISAR", "Sentinel-1") and globals().get("USAR_TROPO", False) and os.path.exists(pref + "_los_tropo_m.tif"):
+            los_f = pref + "_los_tropo_m.tif"          # troposfera corregida (paso `tropo`), ya parte del archivo iono en NISAR
         if fuente == "ucsd":
             iono = "NO corregida (UCSD)" if "ALOS2" in nombre else "corregida (UCSD, frecuencias A y B)"
         elif origen == "Sentinel-1":

@@ -143,3 +143,7 @@
 - El texto cita el perfil (66,95° O) antes que la descomposición Este/Vertical; para cumplir el orden de citas de SRL, el perfil pasa a **Fig. 5** y la descomposición a **Fig. 6** (paquete `Fig05_perfil`, `Fig06_este_vertical`; los nombres viejos se borran del paquete).
 - Con GACOS, las curvas que miran al este ya no se superponen entre 10,47° y 10,53° N: tienen la misma forma y convergen hacia la costa (diferencia de ~100 mm en 10,40° N a casi cero en 10,52–10,53° N). Texto del perfil, su pie y la discusión actualizados (v24); también NISAR ascendente −450/−720 mm y Sentinel-1 descendente −265/−350 mm.
 - EN: «presented to Ivan Lizarazo» y ortografía estadounidense «facade». Script `manuscrito/actualizar_maqueta_v24.py`, celda E3c.
+
+### 04-dic-2026 · Fig. 3 y [VERIFICAR]
+- Fig. 3 (flujo): la fila 1 incluye «Troposfera: GACOS»; resultados actualizados (R² Este 0,62; AUC 0,47–0,54). `docs/hacer_flujo_carriles.py` y `docs/img/flujo_metodologia_*`.
+- La frase marcada [VERIFICAR] (mayor error de co-registro de la escena de 48°) era falsa según la Tabla S6: el RMSE del registro de la escena de 48° es igual o menor que el de 27° en las cinco ventanas (2,5–28,5 m frente a 7,5–28,8 m). Se reescribió en la v24.

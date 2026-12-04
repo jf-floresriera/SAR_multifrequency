@@ -6,6 +6,7 @@ Maqueta v24 (ES y EN) a partir de la v23 / Layout v24 from v23
    intercambian los números 5 ↔ 6 en los pies y en todas las citas del texto (el orden de las imágenes ya queda 4, 5, 6).
 2) Texto del perfil, de su pie y de la discusión, con las cifras de la figura corregida con GACOS.
 3) EN: «presented to Ivan Lizarazo» (como en ES) y ortografía estadounidense «facade» (también en encabezados y pies).
+4) Fig. 3 (flujo) con la troposfera GACOS, R² Este 0,62 y AUC 0,47–0,54; y la frase [VERIFICAR] sobre el co-registro, resuelta con la Tabla S6.
 Uso en Colab:  !python "{REPO}/manuscrito/actualizar_maqueta_v24.py" --raiz "{RAIZ}"
 """
 import argparse
@@ -22,6 +23,8 @@ ap = argparse.ArgumentParser()
 ap.add_argument("--raiz", default="/content/drive/My Drive/InSAR_LaGuaira_Resultados/GUAIRA-SAR")
 ap.add_argument("--es", default=None)
 ap.add_argument("--en", default=None)
+ap.add_argument("--flujo", default=os.path.join(os.path.dirname(os.path.abspath(__file__)), "..", "docs", "img"),
+                help="carpeta con flujo_metodologia_{es,en}.png (Fig. 3 con la troposfera GACOS)")
 A = ap.parse_args()
 CARP = {"es": f"{A.raiz}/07_articulo/Español", "en": f"{A.raiz}/07_articulo/English"}
 
@@ -89,6 +92,8 @@ TXT = {"es": [
     ("NISAR ascendente llega a unos −430 mm en 10,53° N y a unos −700 mm en la costa, frente a unos −270 y −350 mm en Sentinel-1 descendente.",
      "NISAR ascendente llega a unos −450 mm en 10,53° N y a unos −720 mm en la costa, frente a unos −265 y −350 mm en Sentinel-1 descendente."),
     ("coinciden casi línea por línea entre 10,47° y 10,53° N;", "tienen la misma forma y convergen hacia la costa hasta coincidir entre 10,52° y 10,53° N;"),
+    (", o a su mayor error residual de co-registro en las laderas [VERIFICAR].",
+     "; no se explica por el co-registro, porque el error residual de la escena de 48° es igual o menor que el de la de 27° en las cinco ventanas (2,5–28,5 m frente a 7,5–28,8 m; Tabla S6)."),
     ("El acuerdo casi exacto, en forma y gradiente, entre Sentinel-1 ascendente y NISAR descendente",
      "El acuerdo en la forma, y la convergencia hacia la costa, entre Sentinel-1 ascendente y NISAR descendente"),
 ], "en": [
@@ -97,12 +102,34 @@ TXT = {"es": [
     ("ascending NISAR reaches about −430 mm at 10.53° N and about −700 mm at the coast, versus about −270 and −350 mm for descending Sentinel-1.",
      "ascending NISAR reaches about −450 mm at 10.53° N and about −720 mm at the coast, versus about −265 and −350 mm for descending Sentinel-1."),
     ("agree almost line by line between 10.47° and 10.53° N;", "have the same shape and converge toward the coast, matching between 10.52° and 10.53° N;"),
+    (", or to its larger residual co-registration error on slopes [VERIFY].",
+     "; it is not explained by co-registration, because the residual error of the 48° scene is equal to or smaller than that of the 27° scene in all five windows (2.5–28.5 m versus 7.5–28.8 m; Table S6)."),
     ("The almost exact agreement, in shape and gradient, between ascending Sentinel-1 and descending NISAR",
      "The agreement in shape, and the convergence toward the coast, between ascending Sentinel-1 and descending NISAR"),
     ("Flores-Riera¹* and Ivan Lizarazo", "Flores-Riera¹* presented to Ivan Lizarazo"),
     ("Flores-Riera¹ * and Ivan Lizarazo", "Flores-Riera¹ * presented to Ivan Lizarazo"),
     ("Façade", "Facade"), ("façade", "facade"),
 ]}
+
+
+def figura3(doc, idi):
+    """Reemplaza la imagen de la Fig. 3 (diagrama de flujo) por la versión con la troposfera GACOS."""
+    import io
+    from PIL import Image
+    nueva = os.path.join(A.flujo, f"flujo_metodologia_{idi}.png")
+    if not os.path.exists(nueva):
+        print(f"   [!] falta {nueva}"); return
+    ult = None
+    for p in doc.element.body.iter(qn("w:p")):
+        for b in p.iter("{http://schemas.openxmlformats.org/drawingml/2006/main}blip"):
+            ult = b.get(qn("r:embed"))
+        if re.match(r"(Figura|Figure) 3\.", "".join(t.text or "" for t in p.iter(qn("w:t")))) and ult:
+            parte = doc.part.related_parts[ult]
+            viejo = Image.open(io.BytesIO(parte.blob))
+            im = Image.open(nueva).convert("RGB").resize(viejo.size, Image.LANCZOS)
+            buf = io.BytesIO(); fmt = "PNG" if parte.partname.endswith(".png") else "JPEG"
+            im.save(buf, fmt, **({"quality": 92} if fmt == "JPEG" else {})); parte._blob = buf.getvalue()
+            print(f"   figura 3 ← {os.path.basename(nueva)}"); return
 
 
 def primera_cita(doc):
@@ -132,6 +159,7 @@ for idi in ("es", "en"):
             print(f"   [!] NO ENCONTRADO: {a[:80]}")
         elif k:
             print(f"   ✓ {a[:50]}… ({k})")
+    figura3(doc, idi)
     print(f"   números de figura 5 ↔ 6 intercambiados: {intercambiar_5_6(doc)}")
     print(f"   orden de primera cita: {primera_cita(doc)}")
     sal = ent.replace("_v23.docx", "_v24.docx")

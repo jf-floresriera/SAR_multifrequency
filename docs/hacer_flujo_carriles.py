@@ -151,9 +151,9 @@ T = {
   head=["Pregunta", "Datos", "Procesamiento", "Análisis", "Resultado"],
   lanes=[
    ("1", "¿C y L miden\nlo mismo?", [("C", "Sentinel-1 (C)", "sat"), ("L", "NISAR (L)", "sat")],
-    ("fr", "Armonización InSAR", ["LOS (mm), grilla 0,0008°", "Coh ≥ 0,3; ionosfera (L)"]),
+    ("fr", "Armonización InSAR", ["LOS (mm), grilla 0,0008°", "Coh ≥ 0,3; ionosfera (L)", "Troposfera: GACOS"]),
     ("ln", "C frente a L", ["Perfil a 66,95° O", "R², RMSE"]),
-    ("≈ 400 mm al oeste", "Dextral; R² Este 0,57"), "L"),
+    ("≈ 400 mm al oeste", "Dextral; R² Este 0,62"), "L"),
    ("2", "¿Dónde hay\nseñal útil?", [("C", "Sentinel-1 (C)", "sat"), ("L", "NISAR (L)", "sat")],
     ("sp", "Coherencia", ["Cosísmica, por píxel", "Clases ESA WorldCover"]),
     ("bx", "Por cobertura", ["Kruskal–Wallis", "δ de Cliff"]),
@@ -169,15 +169,15 @@ T = {
    ("4", "¿La deformación\npredice el daño?", [("L", "LOS de la fila 1", "fr"), ("R", "Daño de referencia", "bld")],
     ("grd", "Gradiente y distancia", ["|∇LOS|; distancia a la falla"]),
     ("roc", "Regresión logística", ["VC espacial", "bloques de 2 km"]),
-    ("AUC 0,47–0,53", "igual que el azar"), "R")],
+    ("AUC 0,47–0,54", "igual que el azar"), "R")],
   rep_title="Flujo reproducible", rep=["Cuaderno Colab", "Resultados en Drive", "Código en GitHub", "Archivo en Zenodo"]),
  "en": dict(
   head=["Question", "Data", "Processing", "Analysis", "Result"],
   lanes=[
    ("1", "Do C and L see\nthe same motion?", [("C", "Sentinel-1 (C)", "sat"), ("L", "NISAR (L)", "sat")],
-    ("fr", "InSAR harmonization", ["LOS (mm), 0.0008° grid", "Coh ≥ 0.3; ionosphere (L)"]),
+    ("fr", "InSAR harmonization", ["LOS (mm), 0.0008° grid", "Coh ≥ 0.3; ionosphere (L)", "Troposphere: GACOS"]),
     ("ln", "C versus L", ["Profile at 66.95° W", "R², RMSE"]),
-    ("≈ 400 mm westward", "Dextral; East R² 0.57"), "L"),
+    ("≈ 400 mm westward", "Dextral; East R² 0.62"), "L"),
    ("2", "Where is the\nsignal usable?", [("C", "Sentinel-1 (C)", "sat"), ("L", "NISAR (L)", "sat")],
     ("sp", "Coherence", ["Coseismic, per pixel", "ESA WorldCover classes"]),
     ("bx", "By land cover", ["Kruskal–Wallis", "Cliff's δ"]),
@@ -193,7 +193,7 @@ T = {
    ("4", "Does deformation\npredict damage?", [("L", "LOS from row 1", "fr"), ("R", "Reference damage", "bld")],
     ("grd", "Gradient and distance", ["|∇LOS|; distance to fault"]),
     ("roc", "Logistic regression", ["Spatial CV", "2 km blocks"]),
-    ("AUC 0.47–0.53", "no better than chance"), "R")],
+    ("AUC 0.47–0.54", "no better than chance"), "R")],
   rep_title="Reproducible workflow", rep=["Colab notebook", "Results on Drive", "Code on GitHub", "Archive on Zenodo"]),
 }
 

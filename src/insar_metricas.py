@@ -158,7 +158,7 @@ OFF = {}                      # desfase de referencia por producto (mm) / refere
 met = []
 dist = _dist_falla_km(VR)
 # Máscara de tierra de la ventana (para el % de coherencia: solo tierra dentro de la huella de cada producto).
-# Land mask of the window (coherence %: only land pixels inside each product's footprint). Corregido 03-dic-2026.
+# Land mask of the window (coherence %: only land pixels inside each product's footprint).
 try:
     from mascaras import mascara_tierra
     TIERRA = mascara_tierra(RAIZ, _grilla(VR)[2], (_grilla(VR)[1], _grilla(VR)[0]))
@@ -195,10 +195,8 @@ for i, p in prod.iterrows():
         cobertura_pct=round(100 * v.mean(), 1),
         offset_referencia_mm=round(off, 2),
         coh_media=round(float(np.nanmean(coh)), 3) if np.isfinite(coh).any() else np.nan,
-        # % de píxeles de TIERRA con dato (dentro de la huella) con coherencia ≥ umbral. Antes (hasta 02-dic) el denominador era
-        # toda la ventana regional, incluido el mar y lo que queda fuera de la huella, y los valores salían artificialmente bajos.
-        # % of LAND pixels with data (inside the footprint) with coherence ≥ threshold. Until 2 Dec the denominator was the whole
-        # regional window, including sea and areas outside the footprint, which made the values artificially low.
+        # % de píxeles de TIERRA dentro de la huella con coherencia ≥ umbral (sin contar mar ni zonas fuera de la huella).
+        # % of LAND pixels inside the footprint with coherence ≥ threshold (sea and areas outside the footprint excluded).
         coh_ge_umbral_pct=(round(100 * float(np.mean(coh[np.isfinite(coh) & TIERRA] >= COH_MIN)), 1)
                            if (np.isfinite(coh) & TIERRA).any() else np.nan),
         huella_tierra_pct=round(100 * float((np.isfinite(coh) & TIERRA).sum() / max(TIERRA.sum(), 1)), 1) if np.isfinite(coh).any() else np.nan,

@@ -212,7 +212,7 @@ def _fig(idioma, modo="los", familias=None):
     return fig
 
 
-# 30-nov: texto PRINCIPAL = solo productos propios (Sentinel-1 y NISAR); SUPLEMENTO = con ALOS-2 de UCSD (otros autores).
+# Texto PRINCIPAL = solo productos propios (Sentinel-1 y NISAR); SUPLEMENTO = con ALOS-2 de UCSD (otros autores).
 # Main text = our own products only; supplement = including UCSD ALOS-2 (other authors).
 FIG_SUP = f"{RAIZ}/04_figuras/suplemento"; os.makedirs(FIG_SUP, exist_ok=True)
 for idioma in ("es", "en"):

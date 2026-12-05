@@ -38,7 +38,7 @@
 | `tablas` | E Salida | [`tablas_articulo.py`](../src/tablas_articulo.py) | Tablas del artículo ES/EN (datos, procesamiento, calidad tierra/mar, mosaicos, comparaciones) | Paper tables ES/EN |
 | `danio_ref` | D Daño | [`danio_referencia.py`](../src/danio_referencia.py) | Daño de referencia HOTOSM + Copernicus EMS | Reference damage HOTOSM + Copernicus EMS |
 | `optico` | D Daño | [`optico_explorar.py`](../src/optico_explorar.py) | E: zonas más dañadas y exploración de Vantor/Planet; el autor elige (seleccion_optico.csv) | E: most damaged zones; author picks optical scenes |
-| `vantor` | D Daño | [`vantor_buscar.py`](../src/vantor_buscar.py) | Óptico ~0,4 m ANTES/DESPUÉS (Vantor abierto) por sitio | ~0.4 m optical PRE/POST (Vantor open data) per site |
+| `vantor` | D Daño | [`vantor_buscar.py`](../src/vantor_buscar.py) | Óptico de ≈0,4 m ANTES/DESPUÉS (Vantor abierto) por sitio | ≈0.4 m optical PRE/POST (Vantor open data) per site |
 | `danio_sitios` | D Daño | [`umbra_planet_sitios.py`](../src/umbra_planet_sitios.py) | Umbra × Planet por sitio (Fig. 8 y suplemento) | Umbra × Planet per site (Fig. 8 and supplement) |
 | `nisar_borde` | C InSAR | [`nisar_borde.py`](../src/nisar_borde.py) | Recorte de 10 km del borde este de NISAR T162A F007 (desenvolvimiento erróneo; quita el escalón del mosaico ASC) | Trim 10 km NISAR T162A F007 east swath edge (unwrapping error; removes the ASC mosaic step) |
 | `danio_coh` | D Daño | [`danio_coherencia.py`](../src/danio_coherencia.py) | Fig. 8 / Tabla 4: ΔCOH = coh pre − coh co, banda C vs L, por clase de daño (δ de Cliff, AUC) | Fig. 8 / Table 4: ΔCOH C vs L by damage class |

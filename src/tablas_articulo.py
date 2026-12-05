@@ -57,7 +57,7 @@ pu = leer(f"{PROC}/metricas_insar/comparacion_propio_vs_ucsd_es.csv")
 aud = leer(f"{RAIZ}/05_documentacion/auditoria_correcciones.csv")
 
 # ---------------------------------------------------------------- Tabla 1 · datos
-# 30-nov: los mosaicos van SOLO en la Tabla S2 (antes se colaban en 1, 2 y S1 con banda/dirección/fuente erróneas) y el
+# Los mosaicos van SOLO en la Tabla S2 y el
 # track de Sentinel-1 se toma del id de HyP3. Mosaics only in Table S2; S-1 track from the HyP3 job id.
 S1_TRACK = {"9346": "033A", "0B32": "025D", "BC66": "033A", "268C": "025D"}
 def _sin_mosaicos(df, col="producto"):
@@ -90,8 +90,8 @@ if met is not None:
     cols2 = ["sensor", "track", "producto", "ionosfera", "offset_referencia_mm", "coh_ge_umbral_pct"]
     cols2 += [c for c in ("referenciado", "huella_tierra_pct") if c in met.columns]
     t2 = met[cols2].copy()
-    # 03-dic-2026: un producto sin píxeles suficientes a > 20 km de las fallas NO se refirió; antes aparecía con desfase 0,0.
-    # 3 Dec 2026: a product without enough pixels > 20 km from faults was NOT referenced; it used to show a 0.0 offset.
+    # Un producto sin píxeles suficientes a > 20 km de las fallas NO se refiere: se marca «sin referenciar».
+    # A product without enough pixels > 20 km from the faults is NOT referenced and is marked as such.
     if "referenciado" in t2.columns:
         ref_ok = t2["referenciado"].fillna(False).astype(bool)
         t2.loc[~ref_ok, "offset_referencia_mm"] = np.nan

@@ -68,9 +68,9 @@ if um is not None:
 for v in glob.glob(f"{TRAB}/vantor/vantor_escenas_*.csv"):
     for f_ in pd.to_datetime(pd.read_csv(v).fecha):
         escenas.append(dict(fila="OPT", fecha=f_))
-inv = leer(f"{TRAB}/inventario/inventario_multisensor.csv")      # inventario del 19-nov (Planet antes/después, etc.)
+inv = leer(f"{TRAB}/inventario/inventario_multisensor.csv")      # inventario multisensor (paso inv_tabla)
 if inv is not None and "sensor" in inv:
-    # todo el inventario del 19-nov: escenas S-1 (70), GUNW de NISAR (44: pre, co y post) y Planet (17 post + 41 pre)
+    # inventario completo: escenas S-1 (70), GUNW de NISAR (44: pre, co y post) y Planet (17 post + 41 pre)
     _f = lambda c: pd.to_datetime(c, utc=True, errors="coerce").dt.tz_localize(None)
     s1i = inv[inv.sensor.astype(str).str.startswith("Sentinel-1") & ~inv.sensor.astype(str).str.contains("par")]
     for f_ in _f(s1i.fecha).dropna():

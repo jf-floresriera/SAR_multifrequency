@@ -8,10 +8,10 @@ Uso / Usage
     fig, axs = nueva_figura("2col", 1, 3)          # 180 mm de ancho, tamaño final real
     ...
     etiqueta_panel(axs[0], "a")                    # (a) fuera, arriba-izquierda
-    exportar(fig, "fig05_este_vertical_es")        # PDF + EPS + TIFF(LZW) + PNG
+    exportar(fig, "fig06_este_vertical_es")        # PDF + EPS + TIFF(LZW) + PNG
 
 Reglas aplicadas / rules applied
-  · Ancho final real (sin reducir después): 1 columna 88 mm, 2 columnas 180 mm. VERIFICAR con SRL.
+  · Ancho final real (sin reducir después): 1 columna 88 mm, 2 columnas 180 mm.
   · Arial (sustituye a Helvetica), 7 pt base, sin cursivas, sin título interno, (a)(b) fuera arriba-izquierda.
   · Paletas perceptuales (Crameri / viridis / Okabe-Ito), nunca jet; legibles en gris.
   · Ticks externos con EPSG declarado, sin rejilla sobre el ráster, barra de escala métrica, norte discreto.
@@ -25,7 +25,7 @@ import matplotlib.pyplot as plt
 from matplotlib.colors import ListedColormap
 
 MM = 1 / 25.4
-ANCHOS_MM = {"1col": 88, "1.5col": 130, "2col": 180}   # SRL: confirmar en las guías finales / confirm
+ANCHOS_MM = {"1col": 88, "1.5col": 130, "2col": 180}
 
 # Okabe-Ito (daltónicos): clases discretas, p. ej. daño / discrete classes, e.g. damage
 OKABE_ITO = ["#000000", "#E69F00", "#56B4E9", "#009E73", "#F0E442", "#0072B2", "#D55E00", "#CC79A7"]
@@ -39,14 +39,9 @@ def recortar(cmap, a=0.15, b=0.85, n=256):
 try:
     from cmcrameri import cm as _cm
     CMAPS = {
-        # LOS, L − C, residuos (centro en 0). UCSD/Scripps usa marrón–blanco–azul (≈ vik) y arcoíris para la fase: aquí se usa
-        # OTRA familia perceptual (Crameri «bam», magenta-marrón → verde), recortada 10–90 %; cambiar con PALETA_DIV=nombre.
-        # UCSD uses brown–white–blue (≈ vik) and a rainbow for phase: we deliberately use another perceptual family (bam).
-        # 30-nov: se adopta lo que pide docs/ESTILO_FIGURAS.md: «vik» recortada 15–85 % (azul = −, rojo = +; apta para
-        # daltónicos) y «romaO» para la fase. Pie: "colour map truncated 15–85 %". Adopt vik 15–85 % and romaO (CVD-safe).
-        # PALETA_DIV=roma_r (multicolor), bam (diseño inicial), cork… · vik se recorta 15–85 %; las demás 5–95 %
-        # 01-dic: DECISIÓN FINAL del autor = opción B (roma_r 5–95 % · romaO · batlow), elegida comparando con datos reales
-        # (04_figuras/variantes/comparacion_paletas/opciones_paletas_completas). Pie: "colour map roma (reversed), truncated 5–95 %".
+        # Paletas del artículo (Crameri, aptas para daltónicos): «roma_r» recortada 5–95 % para LOS, Este/Vertical y L − C
+        # (centro en 0), «romaO» para la fase envuelta y «batlow» para coherencia. Otra divergente: PALETA_DIV=nombre
+        # («vik» se recorta 15–85 %). / Article colour maps: roma_r (5–95 %) for displacement, romaO for phase, batlow for coherence.
         "divergente": recortar(getattr(_cm, os.environ.get("PALETA_DIV", "roma_r")),
                                *((0.15, 0.85) if os.environ.get("PALETA_DIV", "roma_r") == "vik" else (0.05, 0.95))),
         "secuencial": _cm.batlow,    # coherencia, retrodispersión, elevación

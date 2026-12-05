@@ -37,7 +37,7 @@ RAIZ = globals().get("RAIZ", "/content/drive/My Drive/InSAR_LaGuaira_Resultados/
 TRAB = globals().get("TRABAJO", os.path.join(os.path.dirname(RAIZ), "inventario_2026"))
 FIG = f"{RAIZ}/04_figuras/borradores"
 os.makedirs(FIG, exist_ok=True)
-WIN = globals().get("VENTANA_COBERTURA", (-69.9, -64.9, 9.5, 12.3))   # 01-dic: recorte fijo 9,5–12,3°N (antes: todas las huellas)
+WIN = globals().get("VENTANA_COBERTURA", (-69.9, -64.9, 9.5, 12.3))   # recorte fijo 9,5–12,3° N / fixed window
 CIUDADES = {"Caracas": (-66.904, 10.488), "La Guaira": (-66.934, 10.601), "Puerto Cabello": (-68.012, 10.473),
             "Valencia": (-68.004, 10.162), "Maracay": (-67.596, 10.247), "Higuerote": (-66.099, 10.484)}
 ZONA = (-67.32, -66.62, 10.46, 10.70)                       # costa de La Guaira (zona de estudio)
@@ -258,7 +258,7 @@ def _fig(idioma):
         CTX["venezuela_estados"].plot(ax=b, facecolor="#efefec", edgecolor="none", zorder=1)
     contexto_mapa(b, CTX, sitios=False)
     vistos = set()
-    # 01-dic: sin las huellas ALOS-2 de ASF (no se usan en el artículo; recargaban el mapa)
+    # sin las huellas ALOS-2 de ASF (no se usan en el artículo) / ASF ALOS-2 footprints omitted
     if "planet" in EXTRA:
         EXTRA["planet"].plot(ax=b, facecolor="#CC79A7", edgecolor="#8e3f6f", lw=0.3, alpha=0.45, zorder=5)
     if "vantor" in EXTRA:

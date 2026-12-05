@@ -9,7 +9,7 @@ la celda se puede volver a correr aunque los enlaces hayan caducado.
 GACOS emails a .tar.gz link kept for 72 h; this step stores the GeoTIFFs where step `gacos` reads them.
 
 Variable: ENLACES_GACOS = {"1_S1_025D": "http://...tar.gz", ...}
-Solicitudes del 04-dic-2026 (región lat 10,0–11,0, lon −68,3 a −66,1; hora UTC de paso de cada órbita):
+Solicitudes (región lat 10,0–11,0, lon −68,3 a −66,1; hora UTC de paso de cada órbita):
   1_S1_025D 10:16 (18/25-jun) · 2_S1_033A 22:42 (18/25-jun) · 3_N061A 09:58 (18-jun/30-jun)
   4_N162A 10:06 (13/25-jun)   · 5_N126D 22:54 (22-jun/04-jul) · 6_N054D 23:02 (17/29-jun)
 """

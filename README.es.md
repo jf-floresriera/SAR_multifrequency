@@ -23,7 +23,7 @@
 </p>
 <p align="center">
   <img src="https://img.shields.io/badge/SRL-Focus%20Section%202026-8A2BE2?style=for-the-badge" alt="SRL"/>
-  <a href="https://doi.org/10.5281/zenodo.24792900"><img src="https://img.shields.io/badge/DOI-10.5281%2Fzenodo.24792900-1682D4?style=for-the-badge" alt="DOI"/></a>
+  <a href="https://doi.org/10.5281/zenodo.24792899"><img src="https://img.shields.io/badge/DOI-10.5281%2Fzenodo.24792899-1682D4?style=for-the-badge" alt="DOI"/></a>
   <img src="https://img.shields.io/badge/licencia-MIT-2a9d8f?style=for-the-badge" alt="MIT"/>
 </p>
 
@@ -215,7 +215,7 @@ Contiene datos Copernicus Sentinel modificados (2026) procesados por ESA y ASF H
 
 ## 📄 Cita y licencia
 
-Código bajo licencia MIT ([`LICENSE`](LICENSE)) · citar con [`CITATION.cff`](CITATION.cff) o el DOI de Zenodo [10.5281/zenodo.24792900](https://doi.org/10.5281/zenodo.24792900) · los datos conservan la licencia de cada proveedor.
+Código bajo licencia MIT ([`LICENSE`](LICENSE)) · citar con [`CITATION.cff`](CITATION.cff) o el DOI de Zenodo [10.5281/zenodo.24792899](https://doi.org/10.5281/zenodo.24792899) · los datos conservan la licencia de cada proveedor.
 
 <p align="center">
   <img src="https://capsule-render.vercel.app/api?type=waving&color=0:1d7874,50:13315c,100:0b2545&height=120&section=footer" width="100%" alt=""/>

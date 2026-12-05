@@ -18,7 +18,7 @@ RAIZ = globals().get("RAIZ", "/content/drive/My Drive/InSAR_LaGuaira_Resultados/
 FIG, DOC, RES = f"{RAIZ}/04_figuras", f"{RAIZ}/05_documentacion", f"{RAIZ}/03_resultados"
 OUT = f"{RAIZ}/06_articulo"
 import glob as _glob
-for _viejo in ("Fig05_este_vertical", "Fig06_perfil"):   # nombres anteriores (04-dic-2026: el perfil pasó a Fig. 5 por el orden de citas)
+for _viejo in ("Fig05_este_vertical", "Fig06_perfil"):   # nombres anteriores de las Figs. 5 y 6 / former names
     for _f in _glob.glob(f"{OUT}/figuras/{_viejo}_*"):
         os.remove(_f)
 EXT_FIG = ("png", "pdf", "tiff", "eps")

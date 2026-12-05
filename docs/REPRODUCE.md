@@ -2,7 +2,7 @@
 
 # ▶️ Reproduce the article from scratch
 
-Everything in the article (Figs. 1–10, Tables 1–3, supplement Figs. S1–S11, Tables S1–S11 and Text S1, and the Word files) comes out of one
+Everything in the article (Figs. 1–10, Tables 1–3, supplement Figs. S1–S11, Tables S1–S11 and Text S1) comes out of one
 notebook, [`notebooks/00_Maestro.ipynb`](../notebooks/00_Maestro.ipynb), run in Google Colab with the results saved to your Google Drive.
 All input data are open. You do not need the author's computer or Drive.
 
@@ -31,9 +31,8 @@ Store the Earthdata user and password in **Colab Secrets** (🔑 icon, left bar)
 | **B** HyP3 and downloads | `hyp3_envio` (`confirmar=True`), `hyp3_estado`, `descargas` | Submits the Sentinel-1 pairs to HyP3 (only what does not exist), downloads NISAR, Umbra and the finished HyP3 products | Earthdata, HyP3 credits; wait until jobs are `SUCCEEDED` |
 | **C** InSAR C and L | `auxiliares`, `nisar_tif`, `s1_tif`, `presismico` (`confirmar=True` sends the pre-event S-1 pairs), `auditoria`, `verif_iono`, `nisar_borde`, `ucsd_los`, `mosaico`, `descomp`; troposphere: C1f `tropo` (test, not adopted), C1g-0 `gacos_descarga`, C1g `gacos`, C1h (re-runs `mosaico`, `comparacion`, `insar_metricas`, `danio_deform`, `tablas`, `tropo_tabla`, `paquete` with GACOS); then `qc`, `comparacion`, `insar_metricas`, `tablas`, `inventario`, `cobertura` | GeoTIFFs, ionosphere, NISAR edge trim, UCSD products, mosaics, troposphere (GACOS), East/Up, Figs. 2–6, Tables 1–2, S1–S3 and S10–S11, Fig. S11 | GACOS maps in Drive (§3) |
 | **D** Damage | `danio_ref`, D1a (`banda_x`), `danio_coh` | Reference damage (HOTOSM + Copernicus EMS), X-band (Fig. 9, plates, Table S5–S7), coherence loss (Fig. 8) | see notes below |
-| **E** Final outputs | E1 (re-make with the final color maps), E2: `cobertura_coh`, `danio_deform`, `tabla3`, `paquete`; E3: Word | Figs. 7 and 10, Table 3, the `06_articulo/` package and the Word files | — |
+| **E** Final outputs | E1 (re-make with the final color maps), E2: `cobertura_coh`, `danio_deform`, `tabla3`, `paquete`; `exportar` (gallery images) | Figs. 7 and 10, Table 3 and the `06_articulo/` package | — |
 
-Appendix **F** (review tools and history) is **not** needed.
 
 ## 3. Notes on specific steps
 
@@ -45,6 +44,7 @@ Appendix **F** (review tools and history) is **not** needed.
   then repeat `P("danio_ref", forzar=True)`.
 - **Vantor and Planet imagery** (CC BY-NC 4.0) are read from their public open-data buckets; they are not redistributed in this repository.
 - **RAM.** If Colab runs out of memory, restart the session, run cell 0 and repeat only the missing step (C1h is the heaviest cell).
+- **Data folder.** The Drive structure and what each folder holds are described in [`DATOS_DRIVE.md`](DATOS_DRIVE.md); the author's folder with all computed products is available on request.
 - **Troposphere (GACOS).** Cell 0 sets `CORR_TROPO = "gacos"`, so every InSAR step uses the GACOS-corrected LOS (`*_los_gacos_m.tif`);
   the tests write to separate folders and never overwrite the article (`"empirica"` → `descomposicion_tropo/`, `"ninguna"` →
   `descomposicion_sin_tropo/`; see `src/troposfera_modo.py`). GACOS links expire after 72 h, so you need **your own** maps: submit six
@@ -62,9 +62,6 @@ Appendix **F** (review tools and history) is **not** needed.
   Paste each e-mailed link into the `ENLACES_GACOS` dictionary of cell **C1g-0** (or unpack the `.ztd.tif` files into those subfolders by
   hand). C1g-0 skips folders that already contain the maps. If the site's buttons do not respond (an outdated script library), use another
   browser or fill the form fields N, S, W, E directly.
-- **Author's two-column layout (E3b).** `manuscrito/actualizar_maqueta_v23.py` updates the author's hand-edited layout
-  (`07_articulo/{Español,English}/SRL_maqueta_2col_*_v22.docx`). It is not needed to reproduce the results; E3 builds the Word files from
-  the repository text.
 
 ## 4. What you get
 
@@ -73,7 +70,6 @@ GUAIRA-SAR/06_articulo/
 ├── figuras/        Fig01 … Fig10        (es / en · png, pdf, tiff, eps)
 ├── tablas/         Tabla1 … Tabla3      (es / en · csv, md)
 ├── suplementario/  FigS1 … FigS11, TablaS1 … TablaS11
-├── manuscrito/     SRL_manuscrito_{es,en}.docx · SRL_suplemento_es.docx / SRL_supplement_en.docx · SRL_carta_editor_es.docx / SRL_cover_letter_en.docx · maqueta/SRL_maqueta_2col_{es,en}
 └── INDICE_es.md / INDEX_en.md           (what each file is and where it comes from)
 ```
 
@@ -91,7 +87,7 @@ To check your run, compare Table 3 with the article: AUC of destroyed vs undamag
 
 # ▶️ Reproducir el artículo desde cero
 
-Todo el artículo (Figs. 1–10, Tablas 1–3, suplemento con Figs. S1–S11, Tablas S1–S11 y Texto S1, y los Word) sale de un solo cuaderno,
+Todo el artículo (Figs. 1–10, Tablas 1–3, suplemento con Figs. S1–S11, Tablas S1–S11 y Texto S1) sale de un solo cuaderno,
 [`notebooks/00_Maestro.ipynb`](../notebooks/00_Maestro.ipynb), que corre en Google Colab y guarda los resultados en su Google Drive.
 Todos los datos de entrada son abiertos. No hace falta la computadora ni el Drive del autor.
 
@@ -120,9 +116,8 @@ Guarde el usuario y la clave de Earthdata en **Secretos de Colab** (ícono 🔑,
 | **B** HyP3 y descargas | `hyp3_envio` (`confirmar=True`), `hyp3_estado`, `descargas` | Envía los pares Sentinel-1 a HyP3 (solo lo que no existe), baja NISAR, Umbra y los productos HyP3 terminados | Earthdata, créditos HyP3; esperar a que los trabajos digan `SUCCEEDED` |
 | **C** InSAR C y L | `auxiliares`, `nisar_tif`, `s1_tif`, `presismico` (`confirmar=True` envía los pares S-1 previos), `auditoria`, `verif_iono`, `nisar_borde`, `ucsd_los`, `mosaico`, `descomp`; troposfera: C1f `tropo` (prueba, no adoptada), C1g-0 `gacos_descarga`, C1g `gacos`, C1h (repite `mosaico`, `comparacion`, `insar_metricas`, `danio_deform`, `tablas`, `tropo_tabla`, `paquete` con GACOS); después `qc`, `comparacion`, `insar_metricas`, `tablas`, `inventario`, `cobertura` | GeoTIFF, ionosfera, recorte del borde NISAR, productos UCSD, mosaicos, troposfera (GACOS), Este/Vertical, Figs. 2–6, Tablas 1–2, S1–S3 y S10–S11, Fig. S11 | Mapas GACOS en Drive (§3) |
 | **D** Daño | `danio_ref`, D1a (`banda_x`), `danio_coh` | Daño de referencia (HOTOSM + Copernicus EMS), banda X (Fig. 9, láminas, Tablas S5–S7), pérdida de coherencia (Fig. 8) | ver notas abajo |
-| **E** Salidas finales | E1 (rehacer con las paletas finales), E2: `cobertura_coh`, `danio_deform`, `tabla3`, `paquete`; E3: Word | Figs. 7 y 10, Tabla 3, el paquete `06_articulo/` y los Word | — |
+| **E** Salidas finales | E1 (rehacer con las paletas finales), E2: `cobertura_coh`, `danio_deform`, `tabla3`, `paquete`; `exportar` (imágenes de la galería) | Figs. 7 y 10, Tabla 3 y el paquete `06_articulo/` | — |
 
-El anexo **F** (herramientas de revisión e histórico) **no** es necesario.
 
 ## 3. Notas sobre pasos concretos
 
@@ -134,6 +129,7 @@ El anexo **F** (herramientas de revisión e histórico) **no** es necesario.
   luego repita `P("danio_ref", forzar=True)`.
 - **Imágenes Vantor y Planet** (CC BY-NC 4.0): se leen de sus repositorios abiertos; no se redistribuyen en este repositorio.
 - **RAM.** Si Colab se queda sin memoria, reinicie la sesión, corra la celda 0 y repita solo el paso que faltó (C1h es la celda más pesada).
+- **Carpeta de datos.** La estructura en Drive y qué contiene cada carpeta están en [`DATOS_DRIVE.md`](DATOS_DRIVE.md); la carpeta del autor con todos los productos calculados está disponible por solicitud.
 - **Troposfera (GACOS).** La celda 0 fija `CORR_TROPO = "gacos"`, así que todos los pasos de InSAR usan el LOS corregido con GACOS
   (`*_los_gacos_m.tif`); las pruebas escriben en carpetas aparte y nunca pisan el artículo (`"empirica"` → `descomposicion_tropo/`,
   `"ninguna"` → `descomposicion_sin_tropo/`; ver `src/troposfera_modo.py`). Los enlaces de GACOS caducan a las 72 h, así que necesita
@@ -152,9 +148,6 @@ El anexo **F** (herramientas de revisión e histórico) **no** es necesario.
   Pegue el enlace de cada correo en el diccionario `ENLACES_GACOS` de la celda **C1g-0** (o descomprima a mano los `.ztd.tif` en esas
   subcarpetas). C1g-0 se salta las carpetas que ya tienen los mapas. Si los botones del sitio no responden (usa una librería que ya no
   carga), use otro navegador o llene directamente los campos N, S, W y E del formulario.
-- **Maqueta a dos columnas del autor (E3b).** `manuscrito/actualizar_maqueta_v23.py` actualiza la maqueta editada a mano por el autor
-  (`07_articulo/{Español,English}/SRL_maqueta_2col_*_v22.docx`). No hace falta para reproducir los resultados; E3 arma los Word desde el
-  texto del repositorio.
 
 ## 4. Qué obtiene
 
@@ -163,7 +156,6 @@ GUAIRA-SAR/06_articulo/
 ├── figuras/        Fig01 … Fig10        (es / en · png, pdf, tiff, eps)
 ├── tablas/         Tabla1 … Tabla3      (es / en · csv, md)
 ├── suplementario/  FigS1 … FigS11, TablaS1 … TablaS11
-├── manuscrito/     SRL_manuscrito_{es,en}.docx · SRL_suplemento_es.docx / SRL_supplement_en.docx · SRL_carta_editor_es.docx / SRL_cover_letter_en.docx · maqueta/SRL_maqueta_2col_{es,en}
 └── INDICE_es.md / INDEX_en.md           (qué es cada archivo y de dónde sale)
 ```
 

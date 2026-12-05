@@ -1,10 +1,14 @@
 cff-version: 1.2.0
 message: "If you use this software, please cite it as below."
-title: "GUAIRA-SAR: multi-frequency SAR (C-, L-, X-band) and optical workflow for the 24 June 2026 Venezuela earthquake doublet"
+title: "GUAIRA-SAR: reproducible multi-frequency SAR (C-, L- and X-band) and optical workflow for the 24 June 2026 Venezuela earthquake doublet (From fault to facade)"
 authors:
-  - name: "jf-floresriera"
+  - family-names: "Flores-Riera"
+    given-names: "Jesús Enrique"
+    orcid: "https://orcid.org/0000-0002-8167-4212"
+    affiliation: "Universidad Nacional de Colombia"
 repository-code: "https://github.com/jf-floresriera/SAR_multifrequency"
+doi: "10.5281/zenodo.24792900"
 license: MIT
-version: 0.1.0
-date-released: 2026-11-19
-keywords: [InSAR, NISAR, Sentinel-1, ALOS-2, Umbra, Planet, earthquake, Venezuela, San Sebastián fault]
+version: 1.0.0
+date-released: 2026-12-04
+keywords: [InSAR, NISAR, Sentinel-1, ALOS-2, Umbra, GACOS, earthquake damage, coherence, Venezuela, San Sebastián fault]

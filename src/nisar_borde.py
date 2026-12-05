@@ -2,7 +2,7 @@
 """
 RECORTE DEL BORDE DE PASADA EN NISAR / NISAR swath-edge trimming
 =================================================================
-Diagnóstico (01-dic-2026, docs/notas_procesamiento.md): en NISAR T162A F007 la franja de ~8 km junto al BORDE ESTE de la pasada
+Diagnóstico: en NISAR T162A F007 la franja de ~8 km junto al BORDE ESTE de la pasada
 está mal desenvuelta (diferencia con UCSD −43 a −77 mm en 0–8 km del borde; ≈ 0 a más de 10 km; UCSD tampoco la cubre en un
 72 %). Al unirse con T061A en el mosaico ascendente producía el escalón de ~300 mm del perfil en lat 10,47.
 Corrección (criterio geométrico, independiente de UCSD): se enmascaran los píxeles a menos de BORDE_KM del borde indicado del área

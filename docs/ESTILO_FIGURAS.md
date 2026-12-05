@@ -70,5 +70,5 @@ Nota / Note: los GeoTIFF "visual" de Planet son RGB; **el análisis multiespectr
 > 🇬🇧 **Supplement = many panels.** The electronic supplement has no figure limit: use **multi-panel** figures (grids a–z) for the inventory, all 6 damage sites, every LOS geometry (Sentinel-1, NISAR, ALOS-2) and sensitivity tests; keep the main text for the key results (≤ 10 figures).
 
 
-> 🇪🇸 **Actualización 26-nov-2026:** paleta divergente por defecto = Crameri **bam** (10–90 %) y cíclica **bamO**, para NO parecerse a UCSD/Scripps (marrón–azul y arcoíris). LOS en **mm**. Ver `FIGURAS_TABLAS_ESTADO.md`.
-> 🇬🇧 **Update 26 Nov 2026:** default diverging palette = Crameri **bam** (10–90 %), cyclic **bamO**, deliberately different from UCSD/Scripps (brown–blue and rainbow). LOS in **mm**. See `FIGURAS_TABLAS_ESTADO.md`.
+> 🇪🇸 Paletas del artículo (Crameri): **roma_r** para desplazamiento, **romaO** para fase y **batlow** para coherencia. LOS en **mm**.
+> 🇬🇧 Article color maps (Crameri): **roma_r** for displacement, **romaO** for phase and **batlow** for coherence. LOS in **mm**.

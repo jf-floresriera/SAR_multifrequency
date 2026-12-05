@@ -21,6 +21,10 @@
 | `nisar_tif` | C InSAR | [`nisar_gunw_a_geotiff.py`](../src/nisar_gunw_a_geotiff.py) | NISAR GUNW → GeoTIFF (LOS, coherencia) | NISAR GUNW → GeoTIFF (LOS, coherence) |
 | `s1_tif` | C InSAR | [`s1_hyp3_a_geotiff.py`](../src/s1_hyp3_a_geotiff.py) | Sentinel-1 HyP3 → GeoTIFF (LOS, coherencia) | Sentinel-1 HyP3 → GeoTIFF (LOS, coherence) |
 | `presismico` | C InSAR | [`presismico.py`](../src/presismico.py) | Pares PRE-sísmicos (control): S-1 por HyP3 (confirmar) y NISAR GUNW | Pre-seismic control pairs: S-1 via HyP3 (confirm) and NISAR GUNW |
+| `tropo` | C InSAR | [`correccion_troposferica.py`](../src/correccion_troposferica.py) | Troposfera estratificada: regresión fase–altura con el DEM de HyP3 y su validación (solo S1 y NISAR) | Stratified troposphere: phase–elevation regression with the HyP3 DEM and its validation (S1 and NISAR only) |
+| `gacos_descarga` | C InSAR | [`descarga_gacos.py`](../src/descarga_gacos.py) | Baja los resultados de GACOS (enlaces del correo, 72 h) a 01_datos_crudos/gacos/ | Downloads the GACOS results (e-mailed links, 72 h) to 01_datos_crudos/gacos/ |
+| `gacos` | C InSAR | [`correccion_gacos.py`](../src/correccion_gacos.py) | Troposfera con GACOS (modelo ECMWF, independiente del interferograma) y su validación (solo S1 y NISAR) | Troposphere with GACOS (ECMWF model, independent of the interferogram) and its validation (S1 and NISAR only) |
+| `tropo_tabla` | C InSAR | [`tabla_troposfera.py`](../src/tabla_troposfera.py) | Tablas S10–S11: sin corrección vs fase–altura vs GACOS | Tables S10–S11: none vs phase–elevation vs GACOS |
 | `descomp` | C InSAR | [`descomposicion_C_L.py`](../src/descomposicion_C_L.py) | Este/Vertical C y L, L − C, validación GNSS | East/Up C and L, L − C, GNSS validation |
 | `verif_iono` | C InSAR | [`verificar_ionosfera.py`](../src/verificar_ionosfera.py) | Punto B: ¿el GUNW ya trae la ionosfera aplicada? (banderas + prueba de campo lejano) | Is the ionosphere already applied in the GUNW? |
 | `ucsd_los` | C InSAR | [`ucsd_los_a_geotiff.py`](../src/ucsd_los_a_geotiff.py) | ALOS-2 y NISAR procesados por UCSD → GeoTIFF (7 tracks) | UCSD-processed ALOS-2 and NISAR → GeoTIFF (7 tracks) |
@@ -62,12 +66,11 @@
 | [`descargar_opticos.py`](../src/descargar_opticos.py) | Descarga de recortes ópticos (Planet/Vantor) | Download of optical crops (Planet/Vantor) |
 | [`comparar_paletas.py`](../src/comparar_paletas.py) | Comparación de paletas de color (decisión de estilo) | Color-map comparison (style decision) |
 | [`demo_estilo.py`](../src/demo_estilo.py) | Ejemplo del estilo de figuras | Figure style demo |
-| [`zenodo_borrador.py`](../src/zenodo_borrador.py) | Sube los productos propios a un BORRADOR de Zenodo (no publica; celda E4) | Uploads this study's products to a Zenodo DRAFT (does not publish; cell E4) |
+| [`troposfera_modo.py`](../src/troposfera_modo.py) | Elige la corrección troposférica (CORR_TROPO: gacos, empirica o ninguna) | Selects the tropospheric correction (CORR_TROPO: gacos, empirica or none) |
 
-## Manuscrito / Manuscript
+## Figuras auxiliares / Auxiliary figures
 
 | Script | Español | English |
 |---|---|---|
-| [`manuscrito/hacer_word.py`](../manuscrito/hacer_word.py) | Word con formato SRL (es/en): manuscrito con tablas y figuras, y suplemento aparte | SRL-formatted Word (es/en): manuscript with tables and figures, and separate supplement |
-| [`docs/hacer_bosquejo_flujo.py`](hacer_bosquejo_flujo.py) | Bosquejo del flujo metodológico (es/en), dibujado con código | Methodology workflow sketch (es/en), drawn with code |
+| [`docs/hacer_flujo_carriles.py`](hacer_flujo_carriles.py) | Fig. 3: flujo de trabajo por pregunta (es/en), dibujado con código | Fig. 3: workflow by research question (es/en), drawn with code |
 | [`docs/make_animations_articulo.py`](make_animations_articulo.py) | GIF animados del README en español e inglés (sin imágenes Vantor) | README animated GIFs in Spanish and English (no Vantor imagery) |

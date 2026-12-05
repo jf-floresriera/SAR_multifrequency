@@ -14,8 +14,8 @@ datos*/
 .ipynb_checkpoints/
 __pycache__/
 
-# Word del manuscrito (contiene imágenes Vantor CC BY-NC): solo en Drive
-manuscrito/*.docx
+# documentos Word (pueden contener imágenes Vantor CC BY-NC): solo en Drive
+*.docx
 
-# correo del autor de correspondencia (solo local)
-manuscrito/contacto_local.json
+# datos de contacto locales
+contacto_local.json

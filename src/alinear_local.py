@@ -12,7 +12,7 @@ Lee por internet SOLO un recorte (~17 km², 1 m/píxel) de las 4 imágenes públ
   python alinear_local.py revisar              → lámina de verificación (antes | después | U1 | U2 | verificación) de todos los sitios
 
 Salida: <carpeta>/alineacion_manual_local.json, MISMO formato que GUAIRA-SAR/05_documentacion/alineacion_manual.json
-(sitio → url de la Umbra → dE, dN en m, variante «sin»). Se fusiona en Drive con la celda de docs/notas_procesamiento.md (30-nov).
+(sitio → url de la Umbra → dE, dN en m, variante «sin»). Se fusiona en Drive con la celda D1a del cuaderno maestro.
 Si copia el alineacion_manual.json de Drive a <carpeta>, se usa como punto de partida.
 Licencias: Vantor CC BY-NC (no subir a GitHub); Umbra CC BY 4.0. La carpeta de trabajo queda FUERA del repositorio.
 Dependencias: rasterio, pyproj, numpy, scipy, matplotlib (TkAgg).

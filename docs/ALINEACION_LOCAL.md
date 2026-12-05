@@ -26,7 +26,7 @@ Las URL exactas están en `src/alinear_local.py` (`CAPAS`); son las mismas que e
 - Las correcciones de relieve probadas en Colab (`dem`, `dem_inv`) dieron desfases contradictorios; por eso se usa la imagen sin corregir + desfase manual validado visualmente.
 - Los edificios altos no coinciden del todo: en radar se inclinan hacia el satélite (*layover*). Es físico, no un error de alineación; se alinea con calles, espigones, pistas y edificios bajos.
 
-## 3. Resultado (01-dic-2026) / Result
+## 3. Resultado / Result
 
 | Zona | Lat, lon | Ventana | Umbra 48° izq. ΔE, ΔN (m) | Umbra 27° der. ΔE, ΔN (m) |
 |---|---|---|---|---|

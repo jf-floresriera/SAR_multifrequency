@@ -22,7 +22,7 @@ OTROS = [  # (script, español, English) — no son pasos de P(): módulos, util
     ("descargar_opticos.py", "Descarga de recortes ópticos (Planet/Vantor)", "Download of optical crops (Planet/Vantor)"),
     ("comparar_paletas.py", "Comparación de paletas de color (decisión de estilo)", "Color-map comparison (style decision)"),
     ("demo_estilo.py", "Ejemplo del estilo de figuras", "Figure style demo"),
-    ("zenodo_borrador.py", "Sube los productos propios a un BORRADOR de Zenodo (no publica; celda E4)", "Uploads this study's products to a Zenodo DRAFT (does not publish; cell E4)"),
+    ("troposfera_modo.py", "Elige la corrección troposférica (CORR_TROPO: gacos, empirica o ninguna)", "Selects the tropospheric correction (CORR_TROPO: gacos, empirica or none)"),
 ]
 
 L = ["# Scripts de `src/` / `src/` scripts", "",
@@ -41,9 +41,8 @@ L += ["", "## Módulos y utilidades / Modules and utilities", "", "| Script | Es
 for script, es, en in OTROS:
     if (RAIZ / "src" / script).exists():
         L.append(f"| [`{script}`](../src/{script}) | {es} | {en} |")
-L += ["", "## Manuscrito / Manuscript", "", "| Script | Español | English |", "|---|---|---|",
-      "| [`manuscrito/hacer_word.py`](../manuscrito/hacer_word.py) | Word con formato SRL (es/en): manuscrito con tablas y figuras, y suplemento aparte | SRL-formatted Word (es/en): manuscript with tables and figures, and separate supplement |",
-      "| [`docs/hacer_bosquejo_flujo.py`](hacer_bosquejo_flujo.py) | Bosquejo del flujo metodológico (es/en), dibujado con código | Methodology workflow sketch (es/en), drawn with code |",
+L += ["", "## Figuras auxiliares / Auxiliary figures", "", "| Script | Español | English |", "|---|---|---|",
+      "| [`docs/hacer_flujo_carriles.py`](hacer_flujo_carriles.py) | Fig. 3: flujo de trabajo por pregunta (es/en), dibujado con código | Fig. 3: workflow by research question (es/en), drawn with code |",
       "| [`docs/make_animations_articulo.py`](make_animations_articulo.py) | GIF animados del README en español e inglés (sin imágenes Vantor) | README animated GIFs in Spanish and English (no Vantor imagery) |", ""]
 (RAIZ / "docs" / "SCRIPTS.md").write_text("\n".join(L), encoding="utf-8")
 print(f"docs/SCRIPTS.md: {len(PASOS)} pasos + {len(OTROS)} módulos")

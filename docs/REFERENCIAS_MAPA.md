@@ -10,7 +10,7 @@
 | Sismo (UTC) | 2026-06-24 22:04:33 (local = UTC − 4 h) | `s1_pares_hyp3.py` |
 | Falla principal | San Sebastián (con Boconó en la ruptura multifalla) | Seismic Record 6(4) 2026 |
 
-## 2. Sitios de daño (de `PROYECTO.md`)
+## 2. Sitios de daño
 Catia La Mar (10,6055; −67,0324) · Playa Grande/Urimare (10,6100; −67,0103) · La Guaira (10,6000; −66,9331) · Caraballeda (10,6122; −66,8519) · Tanaguarena (10,6150; −66,8200) · Naiguatá (10,6200; −66,7400). Umbra cubre solo los tres primeros.
 
 ## 3. Referencias geográficas sugeridas (verificar)
@@ -33,11 +33,9 @@ Catia La Mar (10,6055; −67,0324) · Playa Grande/Urimare (10,6100; −67,0103)
 | Fallas activas | GEM Global Active Faults | CC BY-SA 4.0 | `mapas_base.py` |
 | Vías, puertos, aeropuertos, costa | OpenStreetMap | ODbL | `mapas_base.py` |
 | Epicentros | USGS | dominio público | `mapas_base.py` |
-| Relieve (sombreado gris) | SRTM / Copernicus DEM | verificar | *pendiente* |
-| Cobertura del suelo | ESA WorldCover | CC BY 4.0 | *pendiente* (Fig. 6) |
-| GNSS | CCS1 y vecinas (NGL / IGVSB) | citado | *pendiente* |
+| Cobertura del suelo | ESA WorldCover 2021 v200 | CC BY 4.0 | `coherencia_cobertura.py` (Fig. 7) |
 
-Contexto adicional que citar/consultar: el trabajo de Scripps/UCSD (`topex.ucsd.edu/VNZ_7.5`) como **referencia de estilo y de comparación**, no como base del análisis. El artículo de la BBC Mundo (`cpv38w3zg2ko`) **no se pudo consultar**; si se usa, extraer manualmente fecha, cifras y zonas, y tratarlo como contexto periodístico, no como validación.
+Los productos de Scripps/UCSD (`topex.ucsd.edu/VNZ_7.5`) se usan como comparación externa, no como base del análisis.
 
 
 ---
@@ -58,7 +56,7 @@ So maps are not left empty: what to label and where to get it. Coordinates marke
 
 Additional context: the Scripps/UCSD work (`topex.ucsd.edu/VNZ_7.5`) is a **style and comparison reference**, not the basis of our analysis. The BBC Mundo article (`cpv38w3zg2ko`) **could not be read** from the assistant's environment; if used, extract date, figures and zones manually and treat it as journalistic context, not validation.
 
-## Cita UCSD/Scripps (verificada el 30-nov-2026) / UCSD citation (checked 2026-11-30)
+## Cita UCSD/Scripps / UCSD citation
 
 **Data and Resources (SRL: las URL van aquí, no en la lista de referencias / URLs go here, not in References):**
 > Line-of-sight displacements from NISAR (T162A, T061A, T054D, T126D; ionosphere corrected with frequencies A and B) and ALOS-2 ScanSAR (T040A, T134D, T135D; **no ionospheric correction**) processed with GMTSAR by R. Garcia Gonzalez, M. Zebker, M. Brandin, B. Wu, Y. Magen, E. Tymofyeyeva, and D. Sandwell (Institute of Geophysics and Planetary Physics, UC San Diego; NASA JPL), "M7.5 Venezuela Earthquake: Line of sight displacement revealed by NISAR, ALOS-2 and Sentinel-1 Interferometry", https://topex.ucsd.edu/VNZ_7.5/index.html (last updated 14 August 2026; last accessed DD Month 2026).

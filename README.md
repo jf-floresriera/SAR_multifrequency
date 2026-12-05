@@ -144,7 +144,32 @@ flowchart LR
 |---|---|
 | <img src="docs/img/linea_tiempo_sensores_es.gif" width="420" alt="Línea de tiempo animada"> | <img src="docs/img/linea_tiempo_sensores_en.gif" width="420" alt="Animated timeline"> |
 
-**Data availability.** Input data, intermediate products and results live in a Google Drive folder that the notebook builds from open data; they are not stored on GitHub or Zenodo because of their size. Their structure and use are described in [`docs/DATOS_DRIVE.md`](docs/DATOS_DRIVE.md). The author's folder with all computed products is available on request from the corresponding author (jfloresr@unal.edu.co).
+## 🗂️ Data on Google Drive (access on request)
+
+Input data, intermediate products and results are **not on GitHub or Zenodo** because of their size (several GB). The notebook regenerates them from open data in a Google Drive folder with this structure; what each subfolder holds, and which step creates and uses it, is in [`docs/DATOS_DRIVE.md`](docs/DATOS_DRIVE.md).
+
+```text
+InSAR_LaGuaira_Resultados/GUAIRA-SAR/
+├── 01_datos_crudos/     Input data as downloaded
+│   ├── sentinel1_hyp3/      Sentinel-1 pairs (ASF HyP3, INSAR_GAMMA)
+│   ├── nisar_gunw/ · nisar_gunw_pre/   NISAR GUNW coseismic and pre-seismic (HDF5)
+│   ├── ucsd_los/            ALOS-2 and NISAR LOS from Scripps/UCSD
+│   ├── umbra_gec/           Umbra GEC (X-band)
+│   ├── gacos/               Zenith tropospheric delay (GACOS), one folder per track
+│   ├── danio_referencia/    Building damage (HOTOSM + Copernicus EMS)
+│   ├── mapas_base/          Faults (GEM), roads and coast (OSM), epicentres (USGS)
+│   └── vantor/ · planet/    CC BY-NC optical imagery (not redistributed)
+├── 02_procesados/       GeoTIFFs on the common grid: LOS (m), coherence, GACOS,
+│                        mosaics, East/Up decomposition, metrics, troposphere
+├── 03_resultados/       coherencia/ · banda_x/ · danio_deformacion/
+├── 04_figuras/          Main-text and supplementary figures (es/en)
+├── 05_documentacion/    Tables, run logs and correction audit
+└── 06_articulo/         Final package: figures/, tables/, supplement/ (es/en)
+```
+
+The author's folder, with every product already computed, **is available on request**: open the link and click *Request access*, or write to the corresponding author (Jesús Enrique Flores-Riera, jfloresr@unal.edu.co).
+
+📁 **Data folder (access on request):** <https://drive.google.com/drive/folders/1qtUlaHGB8_O0BUFPDRS8Tqaao61fjExb>
 
 ---
 

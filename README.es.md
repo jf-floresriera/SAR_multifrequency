@@ -144,7 +144,32 @@ flowchart LR
 |---|---|
 | <img src="docs/img/linea_tiempo_sensores_es.gif" width="420" alt="Línea de tiempo animada"> | <img src="docs/img/linea_tiempo_sensores_en.gif" width="420" alt="Animated timeline"> |
 
-**Disponibilidad de datos.** Los datos de entrada, los productos intermedios y los resultados están en una carpeta de Google Drive que el cuaderno construye a partir de datos abiertos; no se guardan en GitHub ni en Zenodo por su tamaño. Su estructura y uso se describen en [`docs/DATOS_DRIVE.md`](docs/DATOS_DRIVE.md). La carpeta del autor con todos los productos calculados está disponible por solicitud al autor de correspondencia (jfloresr@unal.edu.co).
+## 🗂️ Datos en Google Drive (acceso por solicitud)
+
+Los datos de entrada, los productos intermedios y los resultados **no están en GitHub ni en Zenodo** por su tamaño (varios GB). El cuaderno los regenera desde datos abiertos en una carpeta de Google Drive con esta estructura; el detalle de cada subcarpeta, el paso que la crea y el que la usa está en [`docs/DATOS_DRIVE.md`](docs/DATOS_DRIVE.md).
+
+```text
+InSAR_LaGuaira_Resultados/GUAIRA-SAR/
+├── 01_datos_crudos/     Datos de entrada tal como se descargan
+│   ├── sentinel1_hyp3/      Pares Sentinel-1 (ASF HyP3, INSAR_GAMMA)
+│   ├── nisar_gunw/ · nisar_gunw_pre/   NISAR GUNW cosísmicos y presísmicos (HDF5)
+│   ├── ucsd_los/            LOS ALOS-2 y NISAR de Scripps/UCSD
+│   ├── umbra_gec/           Umbra GEC (banda X)
+│   ├── gacos/               Retraso troposférico cenital (GACOS), una carpeta por pasada
+│   ├── danio_referencia/    Daño por edificio (HOTOSM + Copernicus EMS)
+│   ├── mapas_base/          Fallas (GEM), vías y costa (OSM), epicentros (USGS)
+│   └── vantor/ · planet/    Ópticas CC BY-NC (no se redistribuyen)
+├── 02_procesados/       GeoTIFF en la grilla común: LOS (m), coherencia, GACOS,
+│                        mosaicos, descomposición Este/Vertical, métricas, troposfera
+├── 03_resultados/       coherencia/ · banda_x/ · danio_deformacion/
+├── 04_figuras/          Figuras del texto y del suplemento (es/en)
+├── 05_documentacion/    Tablas, registros de ejecución y auditoría de correcciones
+└── 06_articulo/         Paquete final: figuras/, tablas/, suplementario/ (es/en)
+```
+
+La carpeta del autor, con todos los productos ya calculados, **está disponible por solicitud**: abra el enlace y pulse *Solicitar acceso*, o escriba al autor de correspondencia (Jesús Enrique Flores-Riera, jfloresr@unal.edu.co).
+
+📁 **Carpeta de datos (acceso por solicitud):** <https://drive.google.com/drive/folders/1qtUlaHGB8_O0BUFPDRS8Tqaao61fjExb>
 
 ---
 

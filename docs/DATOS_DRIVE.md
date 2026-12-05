@@ -1,8 +1,10 @@
 # Estructura de datos en Google Drive / Data structure on Google Drive
 
-🇪🇸 El cuaderno maestro trabaja sobre una carpeta de Google Drive, `My Drive/InSAR_LaGuaira_Resultados/GUAIRA-SAR/`, que la celda 0 crea vacía. Los datos de entrada, los productos intermedios y los resultados **no están en GitHub ni en Zenodo** por su tamaño; todos se regeneran desde datos abiertos con el cuaderno (ver [`REPRODUCE.md`](REPRODUCE.md)). La carpeta del autor, con todos los productos ya calculados, **está disponible por solicitud** al autor de correspondencia (Jesús Enrique Flores-Riera, jfloresr@unal.edu.co).
+🇪🇸 El cuaderno maestro trabaja sobre una carpeta de Google Drive, `My Drive/InSAR_LaGuaira_Resultados/GUAIRA-SAR/`, que la celda 0 crea vacía. Los datos de entrada, los productos intermedios y los resultados **no están en GitHub ni en Zenodo** por su tamaño; todos se regeneran desde datos abiertos con el cuaderno (ver [`REPRODUCE.md`](REPRODUCE.md)). La carpeta del autor, con todos los productos ya calculados, **está disponible por solicitud** al autor de correspondencia (Jesús Enrique Flores-Riera, jfloresr@unal.edu.co); también se puede pedir desde el enlace de la carpeta con *Solicitar acceso*.
 
-🇬🇧 The master notebook works on a Google Drive folder, `My Drive/InSAR_LaGuaira_Resultados/GUAIRA-SAR/`, which cell 0 creates empty. Input data, intermediate products and results are **not on GitHub or Zenodo** because of their size; all of them are regenerated from open data with the notebook (see [`REPRODUCE.md`](REPRODUCE.md)). The author's folder, with every product already computed, **is available on request** from the corresponding author (Jesús Enrique Flores-Riera, jfloresr@unal.edu.co).
+🇬🇧 The master notebook works on a Google Drive folder, `My Drive/InSAR_LaGuaira_Resultados/GUAIRA-SAR/`, which cell 0 creates empty. Input data, intermediate products and results are **not on GitHub or Zenodo** because of their size; all of them are regenerated from open data with the notebook (see [`REPRODUCE.md`](REPRODUCE.md)). The author's folder, with every product already computed, **is available on request** from the corresponding author (Jesús Enrique Flores-Riera, jfloresr@unal.edu.co); it can also be requested from the folder link with *Request access*.
+
+📁 <https://drive.google.com/drive/folders/1qtUlaHGB8_O0BUFPDRS8Tqaao61fjExb>
 
 ## Estructura / Structure
 
